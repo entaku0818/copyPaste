@@ -5,7 +5,7 @@ import Foundation
 struct SaveToClipKitIntent: AppIntent {
     static let title = LocalizedStringResource("Save to ClipKit", table: "Shortcuts")
     static let description = IntentDescription(
-        LocalizedStringResource("Save shared text or a link to your ClipKit history.", table: "Shortcuts")
+        LocalizedStringResource("Save copied or shared text and links to your ClipKit history.", table: "Shortcuts")
     )
 
     @available(iOS 26.0, *)
@@ -60,9 +60,9 @@ struct SaveToClipKitIntent: AppIntent {
         var errorDescription: String? {
             switch self {
             case .emptyInput:
-                return String(localized: "Share some text or a link to save to ClipKit.", table: "Shortcuts")
+                return String(localized: "Pass text or a link to Save to ClipKit.", table: "Shortcuts")
             case .storageUnavailable:
-                return String(localized: "ClipKit couldn’t save the shared item. Try again.", table: "Shortcuts")
+                return String(localized: "ClipKit couldn’t save the item. Try again.", table: "Shortcuts")
             }
         }
     }

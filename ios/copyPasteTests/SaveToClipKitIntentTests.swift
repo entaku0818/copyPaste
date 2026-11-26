@@ -40,15 +40,22 @@ final class SaveToClipKitIntentTests: XCTestCase {
     }
 
     @MainActor
-    func testPerformWritesInputToHistory() async throws {
+    func testPerformWritesTextAndURLToHistory() async throws {
         try await storage.clearAll()
-        let intent = SaveToClipKitIntent()
-        intent.text = "Shared from Shortcuts"
+        let text = "Copied before running Shortcuts"
+        let url = "https://example.com/shortcut"
+        let saveText = SaveToClipKitIntent()
+        saveText.text = text
+        let saveURL = SaveToClipKitIntent()
+        saveURL.text = url
 
-        _ = try await intent.perform()
+        _ = try await saveText.perform()
+        _ = try await saveURL.perform()
 
         let items = try await storage.load()
-        XCTAssertEqual(items.map(\.textContent), ["Shared from Shortcuts"])
+        XCTAssertEqual(items.count, 2)
+        XCTAssertEqual(items.first(where: { $0.type == .text })?.textContent, text)
+        XCTAssertEqual(items.first(where: { $0.type == .url })?.url?.absoluteString, url)
     }
 
     @MainActor
