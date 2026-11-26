@@ -1,0 +1,10 @@
+"Set Up Back Tap" = "Set Up Back Tap";
+"Create a shortcut" = "Create a shortcut";
+"In Shortcuts, add Get Clipboard, then add Save to ClipKit. Set the Text or link field to the Clipboard output." = "In Shortcuts, add Get Clipboard, then add Save to ClipKit. Set the Text or link field to the Clipboard output.";
+"Assign it to Back Tap" = "Assign it to Back Tap";
+"In iPhone Settings, go to Accessibility → Touch → Back Tap → Double Tap, then select your shortcut." = "In iPhone Settings, go to Accessibility → Touch → Back Tap → Double Tap, then select your shortcut.";
+"Copy and save" = "Copy and save";
+"Copy text or a web link in another app, then double-tap the back of your iPhone to save it to ClipKit history." = "Copy text or a web link in another app, then double-tap the back of your iPhone to save it to ClipKit history.";
+"iOS may ask for permission when Shortcuts reads the clipboard." = "iOS may ask for permission when Shortcuts reads the clipboard.";
+"You can also save text and web links from supported apps by configuring a share sheet shortcut that passes Shortcut Input to Save to ClipKit." = "You can also save text and web links from supported apps by configuring a share sheet shortcut that passes Shortcut Input to Save to ClipKit.";
+"Create Shortcut" = "Create Shortcut";

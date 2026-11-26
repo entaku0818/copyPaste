@@ -1,0 +1,10 @@
+"Set Up Back Tap" = "背面タップの設定";
+"Create a shortcut" = "ショートカットを作る";
+"In Shortcuts, add Get Clipboard, then add Save to ClipKit. Set the Text or link field to the Clipboard output." = "「ショートカット」アプリで「クリップボードを取得」、次に「ClipKitに保存」を追加します。「テキストまたはリンク」には、取得結果の「クリップボード」を指定します。";
+"Assign it to Back Tap" = "背面タップに割り当てる";
+"In iPhone Settings, go to Accessibility → Touch → Back Tap → Double Tap, then select your shortcut." = "iPhoneの「設定 → アクセシビリティ → タッチ → 背面タップ → ダブルタップ」で、作成したショートカットを選びます。";
+"Copy and save" = "コピーして保存する";
+"Copy text or a web link in another app, then double-tap the back of your iPhone to save it to ClipKit history." = "他のアプリでテキストやWebリンクをコピーし、iPhoneの背面を2回タップするとClipKitの履歴に保存できます。";
+"iOS may ask for permission when Shortcuts reads the clipboard." = "ショートカットがクリップボードを読み取る際に、iOSが許可を求めることがあります。";
+"You can also save text and web links from supported apps by configuring a share sheet shortcut that passes Shortcut Input to Save to ClipKit." = "対応アプリの共有シートから保存するには、別のショートカットで「共有シートに表示」をオンにし、「ショートカットの入力」を「ClipKitに保存」に渡します。";
+"Create Shortcut" = "ショートカットを作成";

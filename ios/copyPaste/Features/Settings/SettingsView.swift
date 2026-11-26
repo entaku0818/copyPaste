@@ -5,6 +5,7 @@ import GoogleMobileAds
 struct SettingsView: View {
     let store: StoreOf<ClipboardHistoryFeature>
     @State private var showOnboarding = false
+    @State private var showBackTapGuide = false
     @State private var showTrash = false
     @State private var showExportPicker = false
     @State private var exportURL: URL?
@@ -57,6 +58,18 @@ struct SettingsView: View {
                     CardGroup {
                         settingsRow(icon: "book.fill", iconColor: ClipKitColor.indigo, title: "settings.howToUse") {
                             showOnboarding = true
+                        }
+                        if UIDevice.current.userInterfaceIdiom == .phone {
+                            CardDivider(leadingInset: 56)
+                            settingsRow(
+                                icon: "hand.tap",
+                                iconColor: ClipKitColor.indigo,
+                                title: "Set Up Back Tap",
+                                tableName: "BackTapGuide"
+                            ) {
+                                showBackTapGuide = true
+                            }
+                            .accessibilityIdentifier("settings.backTapGuide")
                         }
                         CardDivider(leadingInset: 56)
                         settingsRow(icon: "star.fill", iconColor: ClipKitColor.favorite, title: "settings.writeReview") {
@@ -210,6 +223,9 @@ struct SettingsView: View {
                     showOnboarding = false
                 }
             }
+            .sheet(isPresented: $showBackTapGuide) {
+                BackTapGuideView()
+            }
             .sheet(isPresented: $showTrash) {
                 TrashView(store: store)
             }
@@ -290,13 +306,14 @@ struct SettingsView: View {
         icon: String,
         iconColor: Color,
         title: LocalizedStringKey,
+        tableName: String? = nil,
         isLocked: Bool = false,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             HStack {
                 IconBadge(systemImage: icon, colors: ClipKitColor.BadgeColors(background: iconColor, foreground: .white), size: 29)
-                Text(title)
+                Text(title, tableName: tableName)
                     .font(ClipKitFont.rowTitle)
                     .foregroundColor(ClipKitColor.textPrimary)
                     .padding(.leading, 12)
