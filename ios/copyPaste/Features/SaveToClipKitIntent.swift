@@ -21,7 +21,7 @@ struct SaveToClipKitIntent: AppIntent {
     static let savedItems = PassthroughSubject<(item: ClipboardItem, removedIDs: Set<UUID>), Never>()
 
     @MainActor
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult {
         let item = try Self.makeItem(from: text)
         let isPro = SharedConstants.sharedDefaults?.object(forKey: SharedConstants.proStatusKey) as? Bool
         // 購入状態がまだキャッシュされていない起動では履歴を削除しない。
@@ -33,7 +33,7 @@ struct SaveToClipKitIntent: AppIntent {
             throw SaveError.storageUnavailable
         }
         Self.savedItems.send((item, removedIDs))
-        return .result(dialog: IntentDialog(LocalizedStringResource("Saved to ClipKit.", table: "Shortcuts")))
+        return .result()
     }
 
     static func makeItem(from input: String) throws -> ClipboardItem {
