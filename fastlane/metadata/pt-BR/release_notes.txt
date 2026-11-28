@@ -1,1 +1,1 @@
-Agora você pode salvar textos e links da web no histórico do ClipKit diretamente pelo menu de compartilhamento. No app Atalhos, adicione a ação “Save to ClipKit” e ative a opção para exibi-la na folha de compartilhamento.
+Os ajustes do ClipKit agora incluem um guia para usar o recurso Tocar Atrás com o atalho “Save to ClipKit”. Ao salvar textos ou links com o atalho, não aparece mais uma mensagem separada de confirmação do salvamento.

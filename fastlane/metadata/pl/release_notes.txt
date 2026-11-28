@@ -1,1 +1,1 @@
-Teraz możesz zapisywać tekst i linki do stron bezpośrednio w historii ClipKit z menu udostępniania. W aplikacji Skróty dodaj czynność „Save to ClipKit” i włącz jej wyświetlanie w arkuszu udostępniania.
+W ustawieniach ClipKit znajdziesz teraz instrukcję korzystania z funkcji Stuknięcie w tył ze skrótem „Save to ClipKit”. Gdy zapiszesz tekst lub łącze za pomocą skrótu, nie pojawi się już osobny komunikat o pomyślnym zapisie.

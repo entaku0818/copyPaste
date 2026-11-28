@@ -1,1 +1,1 @@
-Du kan nå lagre tekst og nettlenker direkte i ClipKit-loggen fra delingsmenyen. Legg til handlingen «Save to ClipKit» i Snarveier, og slå på visning i delingsarket.
+I ClipKit-innstillingene finner du nå en veiledning for hvordan du bruker Trykk på baksiden med snarveien «Save to ClipKit». Når du lagrer tekst eller lenker med snarveien, vises det ikke lenger en egen bekreftelse på at innholdet er lagret.

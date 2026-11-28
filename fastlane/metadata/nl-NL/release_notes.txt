@@ -1,1 +1,1 @@
-Je kunt nu tekst en weblinks vanuit het deelmenu rechtstreeks in je ClipKit-geschiedenis bewaren. Voeg in de app Opdrachten de actie ‘Save to ClipKit’ toe en schakel de weergave in het deelblad in.
+In de instellingen van ClipKit vind je nu een handleiding om ‘Tik op achterkant’ te gebruiken met de opdracht ‘Save to ClipKit’. Wanneer je met de opdracht tekst of links bewaart, verschijnt er geen apart bericht meer dat het bewaren is gelukt.

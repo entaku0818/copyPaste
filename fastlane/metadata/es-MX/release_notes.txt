@@ -1,1 +1,1 @@
-Ahora puedes guardar texto y enlaces web directamente en el historial de ClipKit desde el menú para compartir. En Atajos, agrega la acción «Save to ClipKit» y activa su visualización en la hoja para compartir.
+En la configuración de ClipKit encontrarás una guía para usar «Toque posterior» con el atajo «Save to ClipKit». Al guardar texto o enlaces con el atajo, ya no aparece un mensaje adicional para confirmar que se guardaron.

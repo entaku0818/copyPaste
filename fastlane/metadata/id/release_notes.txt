@@ -1,1 +1,1 @@
-Kini Anda dapat menyimpan teks dan tautan web langsung ke riwayat ClipKit dari menu berbagi. Di app Pintasan, tambahkan tindakan “Save to ClipKit” dan aktifkan tampilannya di lembar berbagi.
+Pengaturan ClipKit kini menyertakan panduan menggunakan Ketuk Bagian Belakang dengan pintasan “Save to ClipKit”. Saat Anda menyimpan teks atau tautan dengan pintasan, pesan terpisah yang mengonfirmasi penyimpanan tidak lagi ditampilkan.

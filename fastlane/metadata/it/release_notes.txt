@@ -1,1 +1,1 @@
-Ora puoi salvare testo e link web nella cronologia di ClipKit direttamente dal menu di condivisione. In Comandi Rapidi, aggiungi l’azione «Save to ClipKit» e attiva l’opzione per mostrarla nel foglio di condivisione.
+Nelle impostazioni di ClipKit trovi una guida per usare “Tocco posteriore” con il comando rapido “Save to ClipKit”. Quando salvi testo o link con il comando rapido, non compare più un messaggio separato di conferma del salvataggio.

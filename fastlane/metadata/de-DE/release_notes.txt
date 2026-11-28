@@ -1,1 +1,1 @@
-Du kannst jetzt Texte und Weblinks direkt aus dem Teilen-Menü im ClipKit-Verlauf speichern. Füge in der App „Kurzbefehle“ die Aktion „Save to ClipKit“ hinzu und aktiviere die Anzeige im Teilen-Menü.
+In den ClipKit-Einstellungen findest du jetzt eine Anleitung, um „Auf Rückseite tippen“ mit dem Kurzbefehl „Save to ClipKit“ zu verwenden. Beim Speichern von Text oder Links mit dem Kurzbefehl erscheint keine separate Erfolgsmeldung mehr.

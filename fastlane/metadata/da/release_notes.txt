@@ -1,1 +1,1 @@
-Du kan nu gemme tekst og weblinks direkte i din ClipKit-historik fra delingsmenuen. Tilføj handlingen “Save to ClipKit” i Genveje, og slå visning på delingsarket til.
+I ClipKits indstillinger finder du nu en guide til at konfigurere Tryk på bagsiden med genvejen “Save to ClipKit”. Når du gemmer tekst eller links med genvejen, vises der ikke længere en særskilt bekræftelse på, at det er gemt.

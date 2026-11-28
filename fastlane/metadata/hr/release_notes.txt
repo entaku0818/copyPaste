@@ -1,1 +1,1 @@
-Sada možete spremati tekst i web-veze izravno u povijest ClipKita putem izbornika za dijeljenje. U aplikaciji Prečaci dodajte radnju „Save to ClipKit” i uključite njezin prikaz na listu za dijeljenje.
+U postavkama ClipKita sada se nalaze upute za postavljanje dodira stražnje strane uz prečac „Save to ClipKit”. Kad prečacem spremite tekst ili poveznicu, više se ne prikazuje zasebna potvrda uspješnog spremanja.

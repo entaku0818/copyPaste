@@ -1,1 +1,1 @@
-Agora pode guardar texto e ligações da Web no histórico do ClipKit diretamente a partir do menu de partilha. Na aplicação Atalhos, adicione a ação «Save to ClipKit» e ative a sua apresentação na folha de partilha.
+As definições do ClipKit incluem agora um guia para usar a funcionalidade Toque na parte de trás com o atalho «Save to ClipKit». Ao guardar texto ou ligações com o atalho, já não é apresentada uma mensagem separada a confirmar que foram guardados.

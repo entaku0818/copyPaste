@@ -1,1 +1,1 @@
-Artık metinleri ve web bağlantılarını paylaşım menüsünden doğrudan ClipKit geçmişine kaydedebilirsiniz. Kestirmeler uygulamasında “Save to ClipKit” eylemini ekleyin ve paylaşım sayfasında gösterilmesini etkinleştirin.
+ClipKit ayarlarına “Save to ClipKit” kestirmesini Arkaya Dokun ile kullanmaya yönelik bir kılavuz eklendi. Kestirmeyle metin veya bağlantı kaydettiğinizde artık kaydın başarılı olduğunu belirten ayrı bir mesaj gösterilmiyor.

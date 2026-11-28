@@ -1,1 +1,1 @@
-A megosztási menüből már közvetlenül a ClipKit előzményei közé menthet szövegeket és webes hivatkozásokat. A Parancsok appban adja hozzá a „Save to ClipKit” műveletet, majd kapcsolja be a megjelenítését a megosztási lapon.
+A ClipKit beállításaiban új útmutató segít beállítani a koppintást a hátlapon a „Save to ClipKit” parancshoz. Ha a paranccsal szöveget vagy linket mentesz, a sikeres mentésről már nem jelenik meg külön üzenet.

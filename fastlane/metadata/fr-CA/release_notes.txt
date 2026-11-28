@@ -1,1 +1,1 @@
-Vous pouvez désormais enregistrer du texte et des liens Web dans l’historique de ClipKit depuis le menu de partage. Dans Raccourcis, ajoutez l’action « Save to ClipKit » et activez son affichage dans la feuille de partage.
+Les réglages de ClipKit proposent désormais un guide pour configurer « Toucher le dos de l’appareil » avec le raccourci « Save to ClipKit ». L’enregistrement de texte ou de liens avec ce raccourci n’affiche plus de message de réussite distinct.

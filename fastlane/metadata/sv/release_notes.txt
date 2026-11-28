@@ -1,1 +1,1 @@
-Nu kan du spara text och webblänkar direkt i ClipKits historik från delningsmenyn. Lägg till åtgärden ”Save to ClipKit” i Genvägar och aktivera visning på delningsbladet.
+I ClipKits inställningar finns nu en guide för att använda Tryck på baksidan med genvägen ”Save to ClipKit”. När du sparar text eller länkar med genvägen visas inte längre någon separat bekräftelse på att det har sparats.

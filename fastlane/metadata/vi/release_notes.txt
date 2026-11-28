@@ -1,1 +1,1 @@
-Giờ đây, bạn có thể lưu văn bản và liên kết web trực tiếp vào lịch sử ClipKit từ menu chia sẻ. Trong ứng dụng Phím tắt, hãy thêm tác vụ “Save to ClipKit” và bật tùy chọn hiển thị trong bảng chia sẻ.
+Phần cài đặt ClipKit nay có hướng dẫn dùng tính năng Chạm vào mặt sau với phím tắt “Save to ClipKit”. Khi bạn dùng phím tắt để lưu văn bản hoặc liên kết, thông báo lưu thành công riêng sẽ không còn hiển thị.

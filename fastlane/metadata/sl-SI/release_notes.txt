@@ -1,1 +1,1 @@
-Zdaj lahko besedilo in spletne povezave shranite neposredno v zgodovino ClipKit iz menija za deljenje. V aplikaciji Bližnjice dodajte dejanje »Save to ClipKit« in omogočite njegov prikaz na listu za deljenje.
+V nastavitvah aplikacije ClipKit je zdaj na voljo vodnik za uporabo dotika hrbtne strani z bližnjico »Save to ClipKit«. Pri shranjevanju besedila ali povezav z bližnjico ni več ločenega obvestila o uspešnem shranjevanju.

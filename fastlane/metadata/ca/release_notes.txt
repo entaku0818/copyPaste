@@ -1,1 +1,1 @@
-Ara pots desar text i enllaços web directament a l’historial de ClipKit des del menú per compartir. A Dreceres, afegeix l’acció «Save to ClipKit» i activa’n la visualització al full per compartir.
+Hem afegit a la configuració del ClipKit una guia per configurar el toc posterior amb la drecera «Save to ClipKit». En desar text o enllaços amb la drecera, ja no apareix cap missatge de confirmació del desament.

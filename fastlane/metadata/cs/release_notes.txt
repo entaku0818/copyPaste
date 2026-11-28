@@ -1,1 +1,1 @@
-Texty a webové odkazy teď můžete ukládat přímo do historie ClipKitu z nabídky sdílení. V aplikaci Zkratky přidejte akci „Save to ClipKit“ a povolte její zobrazení v nabídce sdílení.
+V nastavení aplikace ClipKit najdete nový návod, jak nastavit klepnutí na zadní stranu s akcí „Save to ClipKit“. Při uložení textu nebo odkazu pomocí zkratky se už nezobrazuje samostatné potvrzení o dokončení.
