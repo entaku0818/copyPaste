@@ -38,4 +38,47 @@ final class ClipKitUITests: XCTestCase {
             XCUIApplication().launch()
         }
     }
+    /// Real UI capture driver; run only on the dedicated, disposable preview Simulator.
+    @MainActor
+    func testAppPreviewCapture() throws {
+        try XCTSkipUnless(
+            ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]?.hasPrefix("ClipKit-AppPreview-") == true,
+            "Capture is restricted to a dedicated disposable App Preview Simulator.")
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP",
+            "-hasCompletedOnboarding", "YES", "-clipkit.launchCount", "0", "--reset-ad-state"]
+        app.launch()
+        let tab = app.tabBars.buttons["定型文"]
+        XCTAssertTrue(tab.waitForExistence(timeout: 20))
+        tab.tap()
+        // Seed one dummy template through the same UI used in the recording.
+        app.navigationBars.buttons["plus"].tap()
+        let seedTitle = app.textFields.firstMatch
+        XCTAssertTrue(seedTitle.waitForExistence(timeout: 5))
+        seedTitle.tap()
+        seedTitle.typeText("いつもの挨拶")
+        app.textViews.firstMatch.tap()
+        app.textViews.firstMatch.typeText("お世話になっております。よろしくお願いいたします。")
+        app.buttons["保存"].tap()
+        sleep(3)
+        print("PREVIEW_READY")
+        sleep(12)
+        app.navigationBars.buttons["plus"].tap()
+        let title = app.textFields.firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        title.tap()
+        title.typeText("お礼の返信")
+        let body = app.textViews.firstMatch
+        body.tap()
+        body.typeText("ありがとうございます。確認してご連絡します。")
+        sleep(2)
+        app.buttons["保存"].tap()
+        sleep(4)
+        app.buttons.containing(.staticText, identifier: "お礼の返信").firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["定型文を編集"].waitForExistence(timeout: 5))
+        sleep(4)
+        app.buttons["キャンセル"].tap()
+        sleep(4)
+    }
 }
