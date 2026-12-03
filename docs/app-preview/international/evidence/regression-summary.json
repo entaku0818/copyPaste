@@ -1,0 +1,8 @@
+{
+  "result": "Failed",
+  "passedTests": 241,
+  "failedTests": 1,
+  "skippedTests": 0,
+  "totalTestCount": 242,
+  "note": "241 passed; canceled by operator at existing Snippets paywall test. Not an all-tests pass."
+}

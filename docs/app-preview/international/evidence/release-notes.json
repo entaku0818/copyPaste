@@ -1,0 +1,202 @@
+[
+  {
+    "locale": "pt-BR",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "uk",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "en-AU",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "fr-FR",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "es-MX",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ja",
+    "whatsNew": "定型文の保存完了の計測を改善しました。キーボードの操作回数の共有を、初期設定オフの任意設定として追加しました。本文は分析に送信しません。"
+  },
+  {
+    "locale": "en-CA",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "hi",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "tr",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "gu-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "fi",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "es-ES",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "pl",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "or-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ms",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "en-US",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "it",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "id",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "kn-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "zh-Hant",
+    "whatsNew": "改善常用文字儲存完成的計測。新增預設關閉的鍵盤插入要求次數分享選項。這些分析事件不包含文字內容。"
+  },
+  {
+    "locale": "bn-BD",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "no",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ro",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "de-DE",
+    "whatsNew": "Die Erfassung erfolgreich gespeicherter Textbausteine wurde verbessert. Das freiwillige Teilen von Tastatur-Einfügeanforderungen ist standardmäßig aus. Textinhalte werden dabei nicht an Analytics gesendet."
+  },
+  {
+    "locale": "zh-Hans",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ca",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "el",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "nl-NL",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "th",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ko",
+    "whatsNew": "상용구 저장 완료 측정을 개선했습니다. 키보드 삽입 요청 횟수 공유는 선택 사항이며 기본값은 꺼짐입니다. 본문은 분석 이벤트에 포함하지 않습니다."
+  },
+  {
+    "locale": "he",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "mr-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "sl-SI",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ar-SA",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "sk",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "hr",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "vi",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "te-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "fr-CA",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ur-PK",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "pa-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "en-GB",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ta-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "cs",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "hu",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "da",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ru",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "sv",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "pt-PT",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  },
+  {
+    "locale": "ml-IN",
+    "whatsNew": "Improved measurement of completed snippet saves. Added optional, off-by-default sharing of keyboard insertion-request counts. Text content is never included in these analytics events."
+  }
+]

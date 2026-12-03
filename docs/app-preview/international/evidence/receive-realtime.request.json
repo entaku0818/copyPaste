@@ -1,0 +1,1 @@
+{"dimensions": [{"name": "eventName"}], "metrics": [{"name": "eventCount"}], "dimensionFilter": {"filter": {"fieldName": "eventName", "inListFilter": {"values": ["snippet_save_completed", "keyboard_snippet_insert_requested"]}}}, "returnPropertyQuota": false}

@@ -1,0 +1,25 @@
+{
+  "id": "c6c00019-2ead-8d1e-8119-c9c27de776ef",
+  "set_id": "e033f95f-e437-4afa-b66d-70a2f4035077",
+  "source_sha256": "c2f5297854ba224b8692c1e1c184af9fbf88d7d8e46aa37121436188c1324f05",
+  "attributes": {
+    "fileSize": 29885233,
+    "fileName": "ClipKit-AppPreview-en-US.mp4",
+    "sourceFileChecksum": null,
+    "previewFrameTimeCode": "",
+    "mimeType": "video/mp4",
+    "videoUrl": null,
+    "previewFrameImage": null,
+    "previewImage": null,
+    "assetDeliveryState": {
+      "errors": [],
+      "warnings": null,
+      "state": "UPLOAD_COMPLETE"
+    },
+    "videoDeliveryState": {
+      "errors": [],
+      "warnings": null,
+      "state": "UPLOAD_COMPLETE"
+    }
+  }
+}

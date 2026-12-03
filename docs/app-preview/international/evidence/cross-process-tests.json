@@ -1,0 +1,9 @@
+{
+  "cross_process_drain_claims": [
+    500,
+    0
+  ],
+  "sum": 500,
+  "revoked_emissions": 0,
+  "passed": true
+}

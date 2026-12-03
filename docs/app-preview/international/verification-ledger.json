@@ -1,0 +1,68 @@
+{
+  "observed_date": "2026-12-03",
+  "baseline_window": [
+    "2026-11-01",
+    "2026-11-30"
+  ],
+  "baseline": {
+    "US": {
+      "First-time download": 13,
+      "Auto-update": 59,
+      "Manual update": 1,
+      "Impression": 210,
+      "Page view": 46,
+      "sessions": 22,
+      "new_download_sources": {
+        "App Store search": 7,
+        "App referrer": 5,
+        "Web referrer": 1
+      }
+    },
+    "DE": {
+      "First-time download": 2,
+      "Impression": 24,
+      "Page view": 1,
+      "sessions": 5,
+      "new_download_sources": {
+        "App Store search": 1,
+        "App referrer": 1
+      }
+    },
+    "KR": {
+      "First-time download": 2,
+      "Auto-update": 7,
+      "Manual update": 1,
+      "Impression": 16,
+      "Page view": 5,
+      "new_download_sources": {
+        "App referrer": 2
+      }
+    },
+    "TW": {
+      "First-time download": 4,
+      "Auto-update": 8,
+      "Impression": 45,
+      "Page view": 7,
+      "sessions": 2,
+      "new_download_sources": {
+        "App Store search": 3,
+        "App Store browse": 1
+      }
+    }
+  },
+  "published_at": null,
+  "published_version": null,
+  "observed_public_version": "1.7.10",
+  "next_version_observed": null,
+  "PPO_current_version_count": 0,
+  "base_commit": "9bf561f3be31e3519beafc6a96ce8dcdeecad2fe",
+  "task_commit": null,
+  "post_window": null,
+  "US_D1": null,
+  "US_D7": null,
+  "local_scope": [
+    "en-US preview",
+    "de-DE/ko/zh-Hant 5 iPhone + 5 iPad screenshots each"
+  ],
+  "jp_video_sha256": "ff589ca568973e1a716f2e359bfff75f5f5cf030a63a7fc3cfc86b4550f63c12"
+}

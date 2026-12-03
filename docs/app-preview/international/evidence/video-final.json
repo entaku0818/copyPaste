@@ -1,0 +1,40 @@
+{
+  "type": "appAssetLibraryVideos",
+  "id": "c6c00019-2ead-8d1e-8119-c9c27de776ef",
+  "attributes": {
+    "category": "APP_SCREENSHOTS_AND_PREVIEWS",
+    "createdDate": "2026-12-03T14:18:08.384755Z",
+    "lastModifiedDate": "2026-12-03T14:23:51.78138Z",
+    "fileName": "ClipKit-AppPreview-en-US.mp4",
+    "fileSize": 29885233,
+    "previewFrameImage": {
+      "image": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/f9/36/c8/f936c862-9210-a6a7-9652-b964c06e5919/rvop_06928c46_650ed0e2a2c04b0d95458b44b4795eb3_KEY_FRAME_OUTPUT_19000.png/{w}x{h}bb.{f}",
+        "width": 886,
+        "height": 1920
+      },
+      "state": {
+        "errors": null,
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "previewFrameTimeCode": "00:00:19:00",
+    "referenceName": "ClipKit-AppPreview-en-US.mp4",
+    "specId": "a7adff12-330a-5fa5-97d4-c5c7953edb0c",
+    "state": "PREPARE_FOR_SUBMISSION",
+    "stateDetails": null,
+    "videoAsset": "https://apptrailers.itunes.apple.com/itunes-assets/PurpleVideo221/v4/62/cf/75/62cf7541-d637-9d41-98da-7ed522fe5684/P1572578153_default.m3u8"
+  },
+  "relationships": {
+    "placements": {
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appAssetLibraryVideos/c6c00019-2ead-8d1e-8119-c9c27de776ef/relationships/placements",
+        "related": "https://api.appstoreconnect.apple.com/v1/appAssetLibraryVideos/c6c00019-2ead-8d1e-8119-c9c27de776ef/placements"
+      }
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appAssetLibraryVideos/c6c00019-2ead-8d1e-8119-c9c27de776ef"
+  }
+}

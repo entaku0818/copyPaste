@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "duration": true,
+    "size": true,
+    "resolution": true,
+    "fps": true,
+    "frames": true,
+    "video_codec": true,
+    "progressive": true,
+    "video_bitrate": true,
+    "audio": true,
+    "decode": true
+  },
+  "sha256": "c2f5297854ba224b8692c1e1c184af9fbf88d7d8e46aa37121436188c1324f05",
+  "bytes": 29885233,
+  "duration": "22.000000",
+  "video_bitrate": "10601670",
+  "audio_bitrate": "255968",
+  "full_playback": "Chrome 0:00 to 0:22 observed"
+}

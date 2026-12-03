@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/b0392a0d-574b-4fd6-87a6-5c9ca4a8fb1a/appStoreVersionExperimentsV2?limit=200"
+  },
+  "meta": {
+    "paging": {
+      "total": 0,
+      "limit": 200
+    }
+  }
+}

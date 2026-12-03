@@ -1,0 +1,6 @@
+{
+  "ADMOB_APP_ID": true,
+  "BANNER_AD_UNIT_ID": true,
+  "INTERSTITIAL_AD_UNIT_ID": true,
+  "APP_OPEN_AD_UNIT_ID": true
+}

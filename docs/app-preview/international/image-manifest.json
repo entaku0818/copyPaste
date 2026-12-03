@@ -1,0 +1,332 @@
+[
+  {
+    "locale": "de-DE",
+    "device": "iphone",
+    "order": 1,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/01_iphone_clipboardHistory.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "c87f4775c4d75f90b6af6eb085bc3bbcc8bf25f8c0dcdd02b8ff9262184f7762"
+  },
+  {
+    "locale": "de-DE",
+    "device": "iphone",
+    "order": 2,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/02_iphone_keyboardPreview.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "b112ca8811b04d2d51e2a2e911c41a1ceb757666f8c410e68db1eb4cb19e44fe"
+  },
+  {
+    "locale": "de-DE",
+    "device": "iphone",
+    "order": 3,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/03_iphone_snippets.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "a470749e36c18a323d78dfd5dcb23c272f0d0d22bdac9b3f7d7725163fd55e04"
+  },
+  {
+    "locale": "de-DE",
+    "device": "iphone",
+    "order": 4,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/04_iphone_favorites.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "93c306a1dd49d3ae2b6862d7025b3cf42ab462782b3ed2ee6f497a4f015af47e"
+  },
+  {
+    "locale": "de-DE",
+    "device": "iphone",
+    "order": 5,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/05_iphone_widget.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "7e56aabd914bbd262347009def4c4f3b2c75a1fcf71a546cfe9fbbb9e9f2b7f5"
+  },
+  {
+    "locale": "de-DE",
+    "device": "ipad",
+    "order": 1,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/01_ipad_clipboardHistory.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "268459a46fb572801aeb3486678c66f0041f1b5682d75fc0b205180dc865a8ce"
+  },
+  {
+    "locale": "de-DE",
+    "device": "ipad",
+    "order": 2,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/02_ipad_keyboardPreview.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "acdbdd6f6006b2cf7f10f75b368cb96adfb7a694379bd9933e3562ec7441f411"
+  },
+  {
+    "locale": "de-DE",
+    "device": "ipad",
+    "order": 3,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/03_ipad_snippets.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "54d8e671cb73593cb7f78ea088bb016e332ce61f475ba55f4414af22acf20ec0"
+  },
+  {
+    "locale": "de-DE",
+    "device": "ipad",
+    "order": 4,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/04_ipad_favorites.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "3391272d1260c5bfaddae59c66717f15b038ec8307d8f6197b69d4cfe126ba6d"
+  },
+  {
+    "locale": "de-DE",
+    "device": "ipad",
+    "order": 5,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/de-DE/05_ipad_widget.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "21363f6ccbf80930d4eec775b1c549d99839a17926848610642a77f3ce5b2d71"
+  },
+  {
+    "locale": "ko",
+    "device": "iphone",
+    "order": 1,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/01_iphone_clipboardHistory.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "13b5c4bf05a1ea604d3d9a54a214717d7c5f4db99635d2d19b82bf9272213196"
+  },
+  {
+    "locale": "ko",
+    "device": "iphone",
+    "order": 2,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/02_iphone_keyboardPreview.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "6267cfae2352e4462fab34eba121958a10d4be95b5f88ba48513b00a9cb3ac2a"
+  },
+  {
+    "locale": "ko",
+    "device": "iphone",
+    "order": 3,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/03_iphone_snippets.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "c31a04b78765c54aa62cf63da5d9d96a8dd056392e919001ff393c4091652d82"
+  },
+  {
+    "locale": "ko",
+    "device": "iphone",
+    "order": 4,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/04_iphone_favorites.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "56d6ca964ddadba19d297f6f9d6ff937b6443299a1c41f5ea3ccc8f33f5e49bd"
+  },
+  {
+    "locale": "ko",
+    "device": "iphone",
+    "order": 5,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/05_iphone_widget.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "44b37bde6b21350f713b1e298331cdb6d411e87c831fecde30ec624b2365d1f1"
+  },
+  {
+    "locale": "ko",
+    "device": "ipad",
+    "order": 1,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/01_ipad_clipboardHistory.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "c7ac6b0e3709740ffcd3fdf9fd74ea35d242fa0789dee647c55fd7ebe4f68cb4"
+  },
+  {
+    "locale": "ko",
+    "device": "ipad",
+    "order": 2,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/02_ipad_keyboardPreview.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "0122c19c4376703399a8e34f1d20a298c9c343fea91dc4bb58da1eb071df7c45"
+  },
+  {
+    "locale": "ko",
+    "device": "ipad",
+    "order": 3,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/03_ipad_snippets.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "3412183120a1c5232726122fea19ed201f740d2a9fc5f9a55466768bd140f963"
+  },
+  {
+    "locale": "ko",
+    "device": "ipad",
+    "order": 4,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/04_ipad_favorites.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "770cc19ac01f4c6f3360ed3a45f07612e65f2747f4f2444690b77ff678203be8"
+  },
+  {
+    "locale": "ko",
+    "device": "ipad",
+    "order": 5,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/ko/05_ipad_widget.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "2cbfbd00ba43c9637148e04c408a3b50caa9aa6921f55221139186fa16a20cb7"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "iphone",
+    "order": 1,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/01_iphone_clipboardHistory.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "0269426b3a4cdd67192f1adef09d3f0fc2d8383281000d34da588f2708b4571b"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "iphone",
+    "order": 2,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/02_iphone_keyboardPreview.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "c9674b7c8e45ba1b3032b07dc623ee6a5fd43e89aa958ce62e2ae792599e8ddf"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "iphone",
+    "order": 3,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/03_iphone_snippets.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "ca9e670171869453c9089721335e4c52a3a2d10ef8b0e88a5bad7483a3006f93"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "iphone",
+    "order": 4,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/04_iphone_favorites.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "a87147d4f9d16396cdcdc81a7328c9d24695823688c4747a3565d0ac5c57935f"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "iphone",
+    "order": 5,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/05_iphone_widget.png",
+    "dimensions": [
+      1320,
+      2868
+    ],
+    "sha256": "47eb67c84dc63e0c330675093af0b6c253b41b6b0e2216798c14524c5f33bb78"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "ipad",
+    "order": 1,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/01_ipad_clipboardHistory.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "839880e0e716b60053cabe376e19213a04c6a3b68f32b46cc1794336ce1a9721"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "ipad",
+    "order": 2,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/02_ipad_keyboardPreview.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "d21a02fbf888bd3f4e3389544d1709c1e0617e0fbd3b9d0eb051bd7ef74e77f4"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "ipad",
+    "order": 3,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/03_ipad_snippets.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "01dd05d6554e45dddead348d6f1273af24ea25ff423b15daa54b909cca80f640"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "ipad",
+    "order": 4,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/04_ipad_favorites.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "0511f76ecec65bbf789d25924899ea112ebfbc9c5766696c30514c6ad5879f7c"
+  },
+  {
+    "locale": "zh-Hant",
+    "device": "ipad",
+    "order": 5,
+    "file": "/Users/entaku/repository/copyPaste/build/international-rollout/screenshots/zh-Hant/05_ipad_widget.png",
+    "dimensions": [
+      2048,
+      2732
+    ],
+    "sha256": "8d3fc7a2ddd5084556b405946344792401d7b6e7637ea3d806ebe283723f410f"
+  }
+]

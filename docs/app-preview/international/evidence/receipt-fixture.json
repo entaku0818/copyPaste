@@ -1,0 +1,11 @@
+{
+  "kind": "host-fixture, not a real keyboard tap",
+  "requests": 2,
+  "schema_keys": [
+    "consent",
+    "count",
+    "schema_version"
+  ],
+  "explicit_ui_opt_in": true,
+  "injected_after_marker": true
+}
