@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "duration_15_to_30": true,
+    "under_500MB": true,
+    "resolution": true,
+    "fps": true,
+    "h264_high_level4": true,
+    "progressive": true,
+    "pixel_format": true,
+    "video_bitrate_10_to_12Mbps": true,
+    "aac_stereo_48k": true,
+    "audio_256kbps": true,
+    "660_frames": true,
+    "full_decode_no_errors": true
+  },
+  "sha256": "514f6c42a54eb62964a765851a214ab81b4e70cae4c550258feecf710c56f62d",
+  "bytes": 29897105
+}
