@@ -42,6 +42,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 @main
 struct ClipKitApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
 
     private let store = Store(
@@ -96,6 +97,16 @@ struct ClipKitApp: App {
             #endif
             }
             .tint(ClipKitColor.indigo)
+            .task { flushKeyboardUsage() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { flushKeyboardUsage() }
+            }
+        }
+    }
+
+    private func flushKeyboardUsage() {
+        KeyboardUsageCounter.shared.flush { count in
+            Analytics.logEvent("keyboard_snippet_insert_requested", parameters: ["count": count, "schema_version": 1])
         }
     }
 

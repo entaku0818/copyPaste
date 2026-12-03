@@ -4,6 +4,7 @@ import GoogleMobileAds
 
 struct SettingsView: View {
     let store: StoreOf<ClipboardHistoryFeature>
+    @State private var keyboardUsageEnabled = KeyboardUsageCounter.shared.isEnabled
     @State private var showOnboarding = false
     @State private var showBackTapGuide = false
     @State private var showTrash = false
@@ -147,6 +148,31 @@ struct SettingsView: View {
                         }
                         .padding(.horizontal, ClipKitSpacing.screenPadding + ClipKitSpacing.cardPadding)
                     }
+
+                    // Optional keyboard diagnostics are separate from ads / ATT consent.
+                    VStack(alignment: .leading, spacing: 8) {
+                        CardGroup {
+                            Toggle(isOn: Binding(
+                                get: { keyboardUsageEnabled },
+                                set: { enabled in
+                                    _ = KeyboardUsageCounter.shared.setEnabled(enabled)
+                                    keyboardUsageEnabled = KeyboardUsageCounter.shared.isEnabled
+                                }
+                            )) {
+                                Text(NSLocalizedString("measurement.keyboard.title", value: "Share keyboard operation counts", comment: "Optional diagnostics"))
+                            }
+                            .accessibilityIdentifier("settings.keyboardMeasurement")
+                            .padding(ClipKitSpacing.cardPadding)
+                        }
+                        Text(NSLocalizedString("measurement.keyboard.detail", value: "Optional and off by default. With Full Access enabled, ClipKit counts snippet insertion requests and sends the total through Firebase Analytics when you reopen ClipKit. No text, titles, or destination apps are included. This does not confirm a successful paste. Turning this off deletes unsent counts. You can use the keyboard without sharing counts. Firebase also attaches app/device information.", comment: "Explains opt-in and content-free delayed diagnostics"))
+                            .font(.caption)
+                            .foregroundColor(ClipKitColor.textSecondary)
+                    }
+                    .padding(.horizontal, ClipKitSpacing.screenPadding)
+                    Link(NSLocalizedString("paywall.privacyPolicy", value: "Privacy policy", comment: ""),
+                         destination: URL(string: "https://clipkit-entaku.web.app/privacy-policy.html")!)
+                        .font(.caption)
+                        .padding(.horizontal, ClipKitSpacing.screenPadding)
 
                     // アプリ情報セクション
                     VStack(alignment: .leading, spacing: 8) {

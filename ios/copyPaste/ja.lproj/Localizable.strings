@@ -307,3 +307,7 @@
 "debug.selectLanguage" = "言語を選択";
 "debug.keyboardLog.empty" = "ログなし";
 "debug.keyboardLog.emptyDescription" = "キーボード拡張を起動すると、ここにログが表示されます。";
+
+// Optional content-free keyboard measurement
+"measurement.keyboard.title" = "キーボードの操作回数を共有";
+"measurement.keyboard.detail" = "任意・初期設定はオフです。フルアクセスが有効な場合、定型文の挿入要求の回数だけを保存し、ClipKitを開いたときにFirebase Analyticsへ合計を送ります。本文・タイトル・入力先アプリは含みません。貼り付け成功の確認ではありません。オフにすると未送信の回数を削除します。共有しなくてもキーボードを使えます。 Firebaseのアプリ・端末情報が付随します。";

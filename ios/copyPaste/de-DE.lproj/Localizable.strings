@@ -307,3 +307,7 @@
 "debug.selectLanguage" = "Sprache auswählen";
 "debug.keyboardLog.empty" = "Keine Protokolle";
 "debug.keyboardLog.emptyDescription" = "Hier erscheinen Protokolle, sobald Sie die Tastaturerweiterung starten.";
+
+// Optional content-free keyboard measurement
+"measurement.keyboard.title" = "Tastatur-Nutzungszahlen teilen";
+"measurement.keyboard.detail" = "Freiwillig und standardmäßig aus. Bei vollem Zugriff zählt ClipKit Einfügeanforderungen für Textbausteine und sendet die Summe beim erneuten Öffnen über Firebase Analytics. Texte, Titel und Ziel-Apps werden nicht erfasst. Dies bestätigt kein erfolgreiches Einfügen. Ausschalten löscht ungesendete Zähler. Die Tastatur funktioniert auch ohne Teilen. Firebase fügt App-/Geräteinformationen hinzu.";

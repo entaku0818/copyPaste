@@ -149,6 +149,7 @@ struct ClipboardHistoryFeature {
         case loadSnippets
         case snippetsLoaded([Snippet])
         case saveSnippets
+        case saveCreatedSnippet
         case addSnippet(title: String, content: String)
         case updateSnippet(Snippet)
         case deleteSnippets(IndexSet)
@@ -161,6 +162,7 @@ struct ClipboardHistoryFeature {
     @Dependency(\.pipClient) var pip
     @Dependency(\.clipboardRepository) var repository
     @Dependency(\.snippetRepository) var snippetRepository
+    @Dependency(\.snippetSaveTelemetry) var snippetSaveTelemetry
     @Dependency(\.interstitialAd) var interstitialAd
     @Dependency(\.systemReview) var systemReview
     @Dependency(\.appOpenAd) var appOpenAd
@@ -956,11 +958,14 @@ struct ClipboardHistoryFeature {
                 state.snippets = snippets.sorted { $0.sortOrder < $1.sortOrder }
                 return .none
 
-            case .saveSnippets:
+            case .saveSnippets, .saveCreatedSnippet:
+                let trackCreation: Bool
+                if case .saveCreatedSnippet = action { trackCreation = true } else { trackCreation = false }
                 let snippets = state.snippets
                 return .run { _ in
                     do {
                         try await snippetRepository.save(snippets)
+                        if trackCreation { snippetSaveTelemetry.completed() }
                     } catch {
                         Self.logger.error("Failed to save snippets: \(error.localizedDescription)")
                     }
@@ -978,7 +983,7 @@ struct ClipboardHistoryFeature {
                 )
                 state.snippets.append(snippet)
                 Analytics.logEvent("add_snippet", parameters: nil)
-                return .send(.saveSnippets)
+                return .send(.saveCreatedSnippet)
 
             case let .updateSnippet(snippet):
                 guard let index = state.snippets.firstIndex(where: { $0.id == snippet.id }) else {

@@ -238,3 +238,7 @@
 "debug.selectLanguage" = "選擇語言";
 "debug.keyboardLog.empty" = "暫無日志";
 "debug.keyboardLog.emptyDescription" = "啟動鍵盤擴展後，日志會顯示在這里。";
+
+// Optional content-free keyboard measurement
+"measurement.keyboard.title" = "分享鍵盤操作次數";
+"measurement.keyboard.detail" = "此選項預設關閉，可自由選擇。啟用完整取用後，ClipKit只記錄常用文字的插入要求次數，並在再次開啟ClipKit時透過Firebase Analytics傳送總數。不包含文字內容、標題或輸入目標App，也不代表貼上成功。關閉後會刪除尚未傳送的次數。不分享也能使用鍵盤。 Firebase也會附帶App及裝置資訊。";

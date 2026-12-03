@@ -1,5 +1,6 @@
 import Foundation
 import CoreData
+import FirebaseAnalytics
 import ComposableArchitecture
 
 // MARK: - PiPClient
@@ -305,5 +306,22 @@ extension DependencyValues {
     var syncStatus: SyncStatusClient {
         get { self[SyncStatusClient.self] }
         set { self[SyncStatusClient.self] = newValue }
+    }
+}
+
+// A distinct post-persistence signal; no snippet data is accepted by this API.
+struct SnippetSaveTelemetryClient {
+    var completed: @Sendable () -> Void
+}
+extension SnippetSaveTelemetryClient: DependencyKey {
+    static let liveValue = Self(completed: {
+        FirebaseAnalytics.Analytics.logEvent("snippet_save_completed", parameters: nil)
+    })
+    static let testValue = Self(completed: {})
+}
+extension DependencyValues {
+    var snippetSaveTelemetry: SnippetSaveTelemetryClient {
+        get { self[SnippetSaveTelemetryClient.self] }
+        set { self[SnippetSaveTelemetryClient.self] = newValue }
     }
 }

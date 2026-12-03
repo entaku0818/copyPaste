@@ -38,6 +38,13 @@
     <h3>購入情報</h3>
     <p>Pro版サブスクリプションの管理にRevenueCatを使用しています。購入履歴・サブスクリプション状態の確認にRevenueCatのサービスを利用します。RevenueCatのプライバシーポリシーは <a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a> をご参照ください。</p>
 
+    <h3>利用状況の分析</h3>
+    <p>本アプリは機能改善のためGoogle Analytics for Firebaseを使用し、アプリ起動や定型文の保存完了などの操作イベントを収集します。Firebaseが付与するアプリインスタンス識別子や端末・アプリ情報がイベントに付随する場合があります。定型文・クリップボードの本文、タイトル、入力先アプリは分析イベントに含めません。Googleのデータの取扱いは <a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a> をご参照ください。</p>
+    <p>キーボードの定型文挿入要求の計測は任意で、初期設定はオフです。設定で明示的に有効にし、キーボードのフルアクセスも有効な場合だけ、内容を含まない操作回数をApp Group内に保存します。ClipKitを再度開いたときに合計回数をFirebase Analyticsへ送ります。挿入要求は貼り付け成功の確認ではありません。オフにすると未送信の回数を削除します。キーボードから分析用のネットワーク通信は行いません。</p>
+
+    <h3>Usage analytics</h3>
+    <p>ClipKit uses Google Analytics for Firebase to improve features. Events such as app opens and completed snippet saves may include Firebase app-instance identifiers and device/app information. Analytics events do not include snippet or clipboard text, titles, or destination apps. Optional keyboard counting is off by default and requires explicit opt-in and Full Access. Only an aggregate number of snippet insertion requests is stored in the App Group and sent when ClipKit is reopened; it does not prove a successful paste. Turning the option off deletes unsent counts. The keyboard does not send analytics over the network. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+
     <h3>広告</h3>
     <p>無料版ではGoogle AdMobによる広告を表示しています。AdMobは広告配信のためにデバイス情報を収集する場合があります。Googleのプライバシーポリシーは <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a> をご参照ください。</p>
 
@@ -45,7 +52,7 @@
     <p>開発者は、以下の場合を除き、ユーザーの個人情報を第三者と共有しません：</p>
     <ul>
         <li>法令に基づく開示が必要な場合</li>
-        <li>上記サービスプロバイダー（RevenueCat、Google AdMob）との連携</li>
+        <li>上記サービスプロバイダー（RevenueCat、Google AdMob、Google Analytics for Firebase）との連携</li>
     </ul>
 
     <h2>3. データの保存</h2>

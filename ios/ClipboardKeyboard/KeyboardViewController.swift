@@ -287,6 +287,7 @@ class KeyboardViewController: UIInputViewController {
         textDocumentProxy.insertText(SnippetVariableExpander.expand(snippet.content))
         // スニペットのタイトルもユーザーが入力した内容なのでログに残さない（issue #69）
         KeyboardLogger.log(.paste, "snippet")
+        KeyboardUsageCounter.shared.recordInsertRequested(hasFullAccess: hasFullAccess)
     }
 
     private func makeHistoryCard(_ item: ClipboardItem) -> UIView {

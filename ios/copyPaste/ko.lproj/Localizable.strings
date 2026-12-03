@@ -238,3 +238,7 @@
 "debug.selectLanguage" = "언어 선택";
 "debug.keyboardLog.empty" = "로그가 없습니다";
 "debug.keyboardLog.emptyDescription" = "키보드 확장 프로그램을 실행하면 여기에 로그가 표시됩니다.";
+
+// Optional content-free keyboard measurement
+"measurement.keyboard.title" = "키보드 사용 횟수 공유";
+"measurement.keyboard.detail" = "선택 사항이며 기본값은 꺼짐입니다. 전체 접근 허용 시 상용구 삽입 요청 횟수만 저장하고 ClipKit을 다시 열 때 Firebase Analytics로 합계를 전송합니다. 본문, 제목, 입력 대상 앱은 포함하지 않으며 붙여넣기 성공을 확인하는 기능이 아닙니다. 끄면 미전송 횟수가 삭제됩니다. 공유하지 않아도 키보드를 사용할 수 있습니다. Firebase의 앱 및 기기 정보가 함께 전송됩니다.";

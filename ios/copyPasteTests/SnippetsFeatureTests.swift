@@ -79,6 +79,48 @@ final class SnippetsFeatureTests: XCTestCase {
         XCTAssertEqual(savedSnippets.value.first?.first?.content, "こんにちは")
     }
 
+    func testCreationSuccessOnlyAfterPersistence() async {
+        let events = LockIsolated<[String]>([])
+        let store = TestStore(initialState: ClipboardHistoryFeature.State()) {
+            ClipboardHistoryFeature()
+        } withDependencies: {
+            $0.snippetRepository.save = { _ in events.withValue { $0.append("saved") } }
+            $0.snippetSaveTelemetry.completed = { events.withValue { $0.append("event") } }
+        }
+        store.exhaustivity = .off
+        await store.send(.addSnippet(title: "Dummy", content: "Dummy reply"))
+        await store.finish()
+        XCTAssertEqual(events.value, ["saved", "event"])
+    }
+
+    func testCreationFailureNeverReportsSuccess() async {
+        struct SaveFailure: Error {}
+        let count = LockIsolated(0)
+        let store = TestStore(initialState: ClipboardHistoryFeature.State()) {
+            ClipboardHistoryFeature()
+        } withDependencies: {
+            $0.snippetRepository.save = { _ in throw SaveFailure() }
+            $0.snippetSaveTelemetry.completed = { count.withValue { $0 += 1 } }
+        }
+        store.exhaustivity = .off
+        await store.send(.addSnippet(title: "Dummy", content: "Dummy reply"))
+        await store.finish()
+        XCTAssertEqual(count.value, 0)
+    }
+
+    func testDeletionDoesNotReportCreationSuccess() async {
+        var state = ClipboardHistoryFeature.State()
+        state.snippets = [Snippet(title: "Dummy", content: "Dummy")]
+        let count = LockIsolated(0)
+        let store = TestStore(initialState: state) { ClipboardHistoryFeature() } withDependencies: {
+            $0.snippetSaveTelemetry.completed = { count.withValue { $0 += 1 } }
+        }
+        store.exhaustivity = .off
+        await store.send(.deleteSnippets(IndexSet(integer: 0)))
+        await store.finish()
+        XCTAssertEqual(count.value, 0)
+    }
+
     // MARK: - 編集
 
     func testUpdateSnippet_replacesContentAndBumpsUpdatedAt() async {

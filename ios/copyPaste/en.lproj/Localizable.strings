@@ -307,3 +307,7 @@
 "debug.selectLanguage" = "Select Language";
 "debug.keyboardLog.empty" = "No Logs";
 "debug.keyboardLog.emptyDescription" = "Logs will appear here after you launch the keyboard extension.";
+
+// Optional content-free keyboard measurement
+"measurement.keyboard.title" = "Share keyboard operation counts";
+"measurement.keyboard.detail" = "Optional and off by default. With Full Access enabled, ClipKit counts snippet insertion requests and sends the total through Firebase Analytics when you reopen ClipKit. No text, titles, or destination apps are included. This does not confirm a successful paste. Turning this off deletes unsent counts. You can use the keyboard without sharing counts. Firebase also attaches app/device information.";
