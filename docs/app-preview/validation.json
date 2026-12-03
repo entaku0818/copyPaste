@@ -1,4 +1,5 @@
 {
+  "revision": 2,
   "checks": {
     "duration_15_to_30": true,
     "under_500MB": true,
@@ -13,6 +14,6 @@
     "660_frames": true,
     "full_decode_no_errors": true
   },
-  "sha256": "514f6c42a54eb62964a765851a214ab81b4e70cae4c550258feecf710c56f62d",
-  "bytes": 29897105
+  "sha256": "ff589ca568973e1a716f2e359bfff75f5f5cf030a63a7fc3cfc86b4550f63c12",
+  "bytes": 29973133
 }
