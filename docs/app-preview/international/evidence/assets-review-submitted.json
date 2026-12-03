@@ -1,0 +1,176 @@
+{
+  "id": "ca50bd75-3d8c-4d8d-8f64-04b0c698f17b",
+  "attributes": {
+    "platform": "IOS",
+    "submittedDate": "2026-12-03T14:46:42.478Z",
+    "state": "WAITING_FOR_REVIEW"
+  },
+  "asset_count": 31,
+  "images": 30,
+  "videos": 1,
+  "item_ids": [
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGM5YzAwMDE5LTJlYWQtOGQxZS04MDNhLWMwMWNhNGZlYmE0MQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGFkODAwMDE5LTJlYWQtOGQxZS04MDE5LTMzNDJhMzIzZjc0Yg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDU2YzAwMDE5LTJlYWQtOGQxZS04MDE4LWE1MzhhMzUyZjhjMw",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDU2NDAwMDE5LTJlYWQtOGQxZS04MDBmLThhZjE5ZGIyNjI4OQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGEyYzAwMDE5LTJlYWQtOGQxZS04MDNlLTMzOWYxODg0ZDY4OQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGM2ODAwMDE5LTJlYWQtOGQxZS04MDE2LWQxNzdiZWM1OTQ0ZA",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGRiNDAwMDE5LTJlYWQtOGQxZS04MDE0LTg5ZjY5MTlkZTQ4Yg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDAwODAwMDE5LTJlYWQtOGQxZS04MDI4LWI5MzgwMzRiZWM2Zg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDMxYzAwMDE5LTJlYWQtOGQxZS04MDM1LWJhNWM0MmFiMGEwZA",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDgzMDAwMDE5LTJlYWQtOGQxZS04MDE0LTVmMDBiNDUwZDRiZQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGQyNDAwMDE5LTJlYWQtOGQxZS04MDBkLWE3YTI0Nzc4NzRjNg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDJkYzAwMDE5LTJlYWQtOGQxZS04MDI0LTVhMDM0MDAyMTBjNw",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGE3YzAwMDE5LTJlYWQtOGQxZS04MDI0LWM3MDgwMGQxMDk5Yw",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGJkMDAwMDE5LTJlYWQtOGQxZS04MDBiLTE4OTUyYTllNTBmZg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDc5MDAwMDE5LTJlYWQtOGQxZS04MDA4LWQ1ZDVjNmFiOWViYg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGVhNDAwMDE5LTJlYWQtOGQxZS04MDI1LTcxODRlZDkwZDc5NQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDA1NDAwMDE5LTJlYWQtOGQxZS04MDNkLTBmN2MzYTgzYTVjZA",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGI0NDAwMDE5LTJlYWQtOGQxZS04MDBlLWZhOTAxYzU1NjE4NQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGYzYzAwMDE5LTJlYWQtOGQxZS04MDJiLWFhYzBjN2M3NjBhOQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGM2MDAwMDE5LTJlYWQtOGQxZS04MDMwLTU1NDFkZTM0OWI0MQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGZkODAwMDE5LTJlYWQtOGQxZS04MDNjLTM4ZTg0NTc0YjhkNQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGVmYzAwMDE5LTJlYWQtOGQxZS04MDA2LTY0YzVhMzdkNWJmMg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDFlMDAwMDE5LTJlYWQtOGQxZS04MDIwLTFjZDFlNjhkNTgwYw",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fGRkYzAwMDE5LTJlYWQtOGQxZS04MDAyLTRkNzBkYzc2ZDVkYQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDkzODAwMDE5LTJlYWQtOGQxZS04MDBmLTZlMTA1NDYxNTEzNA",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDYzODAwMDE5LTJlYWQtOGQxZS04MDAxLTU2Nzg1NmMwMDdlZQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDJhODAwMDE5LTJlYWQtOGQxZS04MDFhLWQ2MjdmYTA1MDMwYQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDQ4MDAwMDE5LTJlYWQtOGQxZS04MDNlLTU1NjEzNTEyMjQyMg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDk0NDAwMDE5LTJlYWQtOGQxZS04MDFjLTcyMWMyYzcxNTc5Zg",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE1fDdkMDAwMDE5LTJlYWQtOGQxZS04MDA3LTBhMTM5NDU0ZTMyMQ",
+    "Y2E1MGJkNzUtM2Q4Yy00ZDhkLThmNjQtMDRiMGM2OThmMTdifDE2fGM2YzAwMDE5LTJlYWQtOGQxZS04MTE5LWM5YzI3ZGU3NzZlZg"
+  ],
+  "asset_ids": [
+    {
+      "type": "appAssetLibraryImages",
+      "id": "c9c00019-2ead-8d1e-803a-c01ca4feba41"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "ad800019-2ead-8d1e-8019-3342a323f74b"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "56c00019-2ead-8d1e-8018-a538a352f8c3"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "56400019-2ead-8d1e-800f-8af19db26289"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "a2c00019-2ead-8d1e-803e-339f1884d689"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "c6800019-2ead-8d1e-8016-d177bec5944d"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "db400019-2ead-8d1e-8014-89f6919de48b"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "00800019-2ead-8d1e-8028-b938034bec6f"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "31c00019-2ead-8d1e-8035-ba5c42ab0a0d"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "83000019-2ead-8d1e-8014-5f00b450d4be"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "d2400019-2ead-8d1e-800d-a7a2477874c6"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "2dc00019-2ead-8d1e-8024-5a03400210c7"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "a7c00019-2ead-8d1e-8024-c70800d1099c"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "bd000019-2ead-8d1e-800b-18952a9e50ff"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "79000019-2ead-8d1e-8008-d5d5c6ab9ebb"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "ea400019-2ead-8d1e-8025-7184ed90d795"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "05400019-2ead-8d1e-803d-0f7c3a83a5cd"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "b4400019-2ead-8d1e-800e-fa901c556185"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "f3c00019-2ead-8d1e-802b-aac0c7c760a9"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "c6000019-2ead-8d1e-8030-5541de349b41"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "fd800019-2ead-8d1e-803c-38e84574b8d5"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "efc00019-2ead-8d1e-8006-64c5a37d5bf2"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "1e000019-2ead-8d1e-8020-1cd1e68d580c"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "ddc00019-2ead-8d1e-8002-4d70dc76d5da"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "93800019-2ead-8d1e-800f-6e1054615134"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "63800019-2ead-8d1e-8001-567856c007ee"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "2a800019-2ead-8d1e-801a-d627fa05030a"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "48000019-2ead-8d1e-803e-556135122422"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "94400019-2ead-8d1e-801c-721c2c71579f"
+    },
+    {
+      "type": "appAssetLibraryImages",
+      "id": "7d000019-2ead-8d1e-8007-0a139454e321"
+    },
+    {
+      "type": "appAssetLibraryVideos",
+      "id": "c6c00019-2ead-8d1e-8119-c9c27de776ef"
+    }
+  ],
+  "app_version_submitted": false,
+  "measurement_binary_submitted": false,
+  "draft_version_state": "PREPARE_FOR_SUBMISSION",
+  "releaseType": "MANUAL",
+  "public_placements_changed": false,
+  "PPO_changed": false
+}

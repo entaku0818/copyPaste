@@ -1,0 +1,32 @@
+{
+  "ipa_sha256": "afc6231d012653d24d7a3dd26d34d0b2b45c3a3574fa62505d3e1ddf047bcf30",
+  "ipa_bytes": 12368927,
+  "targets": [
+    {
+      "bundle_id": "com.entaku.clipkit",
+      "version": "1.7.11",
+      "build": "47",
+      "app_group": true,
+      "debugger_allowed": false,
+      "signature_valid": true
+    },
+    {
+      "bundle_id": "com.entaku.clipkit.ClipboardWidget",
+      "version": "1.7.11",
+      "build": "47",
+      "app_group": true,
+      "debugger_allowed": false,
+      "signature_valid": true
+    },
+    {
+      "bundle_id": "com.entaku.clipkit.ClipboardKeyboard",
+      "version": "1.7.11",
+      "build": "47",
+      "app_group": true,
+      "debugger_allowed": false,
+      "signature_valid": true
+    }
+  ],
+  "no_test_bundles": true,
+  "source_commit": "0ad84bc35325b88f93ef6e014b4f7251dee1d50d"
+}

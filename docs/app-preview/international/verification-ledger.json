@@ -64,5 +64,25 @@
     "en-US preview",
     "de-DE/ko/zh-Hant 5 iPhone + 5 iPad screenshots each"
   ],
-  "jp_video_sha256": "ff589ca568973e1a716f2e359bfff75f5f5cf030a63a7fc3cfc86b4550f63c12"
+  "jp_video_sha256": "ff589ca568973e1a716f2e359bfff75f5f5cf030a63a7fc3cfc86b4550f63c12",
+  "rollout": {
+    "source_commit": "0ad84bc35325b88f93ef6e014b4f7251dee1d50d",
+    "asset_commit": "e9747e6824b55d2c65dce203642670c607b3c3a9",
+    "version": "1.7.11",
+    "build": "47",
+    "binary_uploaded_at": "2026-12-03T23:41:12+09:00",
+    "review_submitted_at": null,
+    "published_at": null,
+    "releaseType": "MANUAL",
+    "ui_confirmation": null,
+    "privacy_alignment": "pending authenticated UI; public page says Data Not Collected",
+    "assets_review": {
+      "id": "ca50bd75-3d8c-4d8d-8f64-04b0c698f17b",
+      "state": "WAITING_FOR_REVIEW",
+      "submitted_at": "2026-12-03T14:46:42.478Z",
+      "asset_count": 31,
+      "measurement_binary_included": false
+    },
+    "binary_state": "VALID, selected in MANUAL draft; review not submitted"
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-03T14:48:26.955622+00:00",
+  "asset_review_id": "ca50bd75-3d8c-4d8d-8f64-04b0c698f17b",
+  "asset_review_state": "WAITING_FOR_REVIEW",
+  "asset_submitted_at": "2026-12-03T14:46:42.478Z",
+  "app_version": "1.7.11",
+  "app_state": "PREPARE_FOR_SUBMISSION",
+  "releaseType": "MANUAL",
+  "live_version": "1.7.10",
+  "live_state": "READY_FOR_SALE",
+  "PPO_v2_unchanged": true,
+  "Japanese_video_unchanged": true,
+  "ui_confirmed": false,
+  "measurement_review_submitted": false,
+  "privacy_aligned": false,
+  "published_at": null
+}

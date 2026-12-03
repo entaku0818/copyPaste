@@ -97,3 +97,29 @@ archiveはVoiceMemoのexport完了後、共通 `/tmp/international-growth-archiv
 自動承認レビューは、他担当VoiLogのASCデータを読む併合コマンドを対象外として拒否した。その読取は再試行せず、ClipKit自身の取得とApple公式仕様へ限定して継続した。公開操作を拒否回避して実行した事実はない。
 
 計測修復のコードcommit: `0ad84bc35325b88f93ef6e014b4f7251dee1d50d`。暗色表示の同意説明をsecondaryLabelへ改善し、英語fallbackにもFirebase付随情報を明記した最終UI回帰も成功。
+
+### Archive・main反映・ビルドアップロード
+
+署名archive/export成功。IPAは `/Users/entaku/repository/copyPaste/build/international-release/export/ClipKit.ipa`、12,368,927 bytes、SHA256 `afc6231d012653d24d7a3dd26d34d0b2b45c3a3574fa62505d3e1ddf047bcf30`。元archiveは同フォルダ `ClipKit-1.7.11-47.xcarchive`。App Store用再署名IPAの本体・キーボード・ウィジェット全3ターゲットが1.7.11(47)、App Groupあり、デバッグ権限OFF、署名検証成功、テストバンドルなし。[IPA検証](international/evidence/ipa-validation.json)。開発署名のarchiveと配布用IPAの署名は区別して検証した。
+
+共通archiveロックはexport後に解放しナレーターへ引継ぎ済み。mainに `0ad84bc`（修復）と `e9747e6`（承認素材・証跡）を通常pushしremote SHAを照合した。Fastlaneのprebuilt uploadは12/03 23:41:12 JSTに成功。外部テスター配布・App Review submissionをskipし、公開操作なし。[アップロード要約](international/evidence/binary-upload.json)。Apple処理後のビルド選択は別途読取で確認する。
+
+審査Notesには同意条件・内容を送らないこと・挿入要求と貼付成功の違い・素材範囲・MANUALを保存し、既存連絡先の値を保全した。個人連絡先を報告資料へ転記していない。現段階では**審査未提出・UI確認未完了**であり、素材登録やバイナリアップロードを提出完了とは呼ばない。
+
+Apple処理後、build ID `92835a6d-c4fc-4df1-b83c-8de2edac87d2`（1.7.11/47）をVALIDとして確認し、MANUALの1.7.11次版へ関連付けた。[保存値](international/evidence/build-attached.json)。
+
+### 素材単独審査を先行提出（最終の提出区分）
+
+プライバシー申告待ちで新計測版を提出できない間も、本人が承認した素材の審査は独立して進めた。Apple公式のAsset Library独立審査を使い、**31点だけ**（英語動画1＋画像30）を提出。submission ID `ca50bd75-3d8c-4d8d-8f64-04b0c698f17b`、submittedDate **2026-12-03T14:46:42.478Z（23:46:42 JST）**、GETで **WAITING_FOR_REVIEW** を確認した。[提出証跡](international/evidence/assets-review-submitted.json)。
+
+全31アイテムが承認された自アプリ素材IDのみで、appStoreVersion/PPOや他アイテムを含まないことを提出前にassertした。素材は現行公開1.7.10でも使用できる実機能の画像・操作映像である。新バイナリ47はこの審査に含めていない。提出後も1.7.11はPREPARE_FOR_SUBMISSION・MANUAL、公開中ページの配置は不変。素材の承認は公開配置の切替ではない。
+
+**未完了はASC審査待ちのUI確認と、プライバシー申告整合後の計測版審査提出。** 素材審査のAPI値をUI確認済みとは記載しない。前段に記載した「審査未提出」はこの先行素材提出より前の時点で、新計測バイナリについては現在も未提出である。
+
+実IPAのSDK PrivacyInfo.xcprivacyも抽出した。6 SDK bundleにProduct Interaction、Device ID、Coarse Location、Advertising Data、Purchase History、Crash/Performance/Other Diagnostic Dataの宣言があり、公開の「収集なし」との不整合を裏付ける。[マニフェスト一覧](international/evidence/sdk-privacy-manifests.json)。SDK宣言をそのまま全て実収集と断定せず、既存AdMob/RevenueCat/Crashlyticsの有効機能も含め認証UIで申告を整合する必要がある。
+
+### 返却時点の状態
+
+一般CI（SwiftLint/Functions build）は[e9747e6の実行](https://github.com/entaku0818/copyPaste/actions/runs/47129328137)で成功。iOS CIは確認時点で実行中（全件成功とはしない）。ローカルの必要範囲25単体＋1UI、2プロセス集計、署名IPA検証、GA4新2イベント受信は完了した。
+
+[最終状態読取](international/evidence/last-state.json) に、素材審査WAITING_FOR_REVIEW、計測版PREPARE_FOR_SUBMISSION/MANUAL、公開旧版1.7.10、PPO不変、日本語動画不変、UI未確認・公開未実行を保存。ASC本人ログイン完了の返答を待っており、UI操作を認証迂回していない。本人ログイン後、審査待ち画面と素材の配置/順序/ポスター、App Privacy申告を確認・整合して、計測版の審査提出を続行する。リリース操作は実行しない。

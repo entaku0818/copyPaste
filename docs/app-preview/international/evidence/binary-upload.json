@@ -1,0 +1,12 @@
+{
+  "uploaded": true,
+  "tool": "Fastlane upload_to_testflight (prebuilt IPA)",
+  "app_id": "6759832862",
+  "version": "1.7.11",
+  "build": "47",
+  "success_time": "2026-12-03T23:41:12+09:00",
+  "skip_submission": true,
+  "distribute_external": false,
+  "app_review_submitted": false,
+  "app_release_executed": false
+}
