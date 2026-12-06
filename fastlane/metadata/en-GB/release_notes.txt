@@ -1,1 +1,1 @@
-ClipKit settings now include a guide to using Back Tap with the “Save to ClipKit” shortcut. When you use the shortcut to save text or links, it no longer shows a separate success message.
+Improved clipboard history capture when copying multiple text items.

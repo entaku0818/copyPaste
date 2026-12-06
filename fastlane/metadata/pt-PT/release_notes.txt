@@ -1,1 +1,1 @@
-As definições do ClipKit incluem agora um guia para usar a funcionalidade Toque na parte de trás com o atalho «Save to ClipKit». Ao guardar texto ou ligações com o atalho, já não é apresentada uma mensagem separada a confirmar que foram guardados.
+Melhorámos a captura do histórico da área de transferência ao copiar vários itens de texto.

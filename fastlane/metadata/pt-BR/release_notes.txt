@@ -1,1 +1,1 @@
-Os ajustes do ClipKit agora incluem um guia para usar o recurso Tocar Atrás com o atalho “Save to ClipKit”. Ao salvar textos ou links com o atalho, não aparece mais uma mensagem separada de confirmação do salvamento.
+Melhoramos a captura do histórico da área de transferência ao copiar vários itens de texto.
