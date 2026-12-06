@@ -10,14 +10,27 @@ final class BackTapGuideUITests: XCTestCase {
         app.launchArguments = [
             "-AppleLanguages", "(en)",
             "-hasCompletedOnboarding", "YES",
+            // This test starts after clipboard onboarding; its alert blocks the tab bar.
+            "-hasRequestedClipboardPermission", "YES",
+            // Reproduce the startup sheet that blocked Settings in CI.
+            "-clipkit.autoPaywall.onboardingTrialPending", "YES",
             // The review prompt can cover the tab bar on a repeat launch.
             "-clipkit.launchCount", "0",
             "--reset-ad-state"
         ]
         app.launch()
 
+        // A trial/monthly paywall can be pending in the reused CI installation.
+        // This test covers Settings, so dismiss that independent startup sheet first.
+        let paywallClose = app.buttons["Close"]
+        XCTAssertTrue(paywallClose.waitForExistence(timeout: 10))
+        paywallClose.tap()
+
         let settingsTab = app.tabBars.buttons["Settings"]
         XCTAssertTrue(settingsTab.waitForExistence(timeout: 10))
+        let hittable = NSPredicate(format: "isHittable == true")
+        expectation(for: hittable, evaluatedWith: settingsTab)
+        waitForExpectations(timeout: 10)
         settingsTab.tap()
 
         let guide = app.buttons["settings.backTapGuide"]
