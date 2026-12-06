@@ -1,0 +1,13 @@
+{
+  "version": "1.7.11",
+  "build": "48",
+  "appStoreState": "WAITING_FOR_REVIEW",
+  "releaseType": "AFTER_APPROVAL",
+  "checked_at": "2026-12-06T02:01:03.202309+00:00",
+  "binary_source_commit": "b949ade",
+  "ci_source_commit": "6960826",
+  "ci": "https://github.com/entaku0818/copyPaste/actions/runs/47594014274",
+  "ios_ci": "https://github.com/entaku0818/copyPaste/actions/runs/47594014217",
+  "ci_result": "success",
+  "published": false
+}
