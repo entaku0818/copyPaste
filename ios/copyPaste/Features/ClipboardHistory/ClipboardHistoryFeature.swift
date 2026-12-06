@@ -542,6 +542,20 @@ struct ClipboardHistoryFeature {
                     }
                 }
 
+                // Some apps copy selected messages as separate pasteboard items.
+                // Preserve every message before the single-URL fallback can discard text.
+                if let strings = UIPasteboard.general.strings, strings.count > 1 {
+                    let content = strings.joined(separator: "\n")
+                    if let lastItem = state.items.first,
+                       lastItem.type == .text,
+                       lastItem.textContent == content {
+                        return .none
+                    }
+                    var item = ClipboardItem(content: content)
+                    item.category = ClipboardItemAnalyzer.category(for: content)
+                    return .send(.addItem(item))
+                }
+
                 // URLをチェック
                 if let url = UIPasteboard.general.url {
                     // URLそのものはログに残さない（issue #69）。
@@ -636,8 +650,8 @@ struct ClipboardHistoryFeature {
                 UserDefaults.standard.set(true, forKey: "hasRequestedClipboardPermission")
 
                 // クリップボードアクセスを試みて、システムの確認ダイアログを表示
-                if let content = UIPasteboard.general.string {
-                    let item = ClipboardItem(content: content)
+                if let strings = UIPasteboard.general.strings, !strings.isEmpty {
+                    let item = ClipboardItem(content: strings.joined(separator: "\n"))
                     return .merge(.send(.addItem(item)), recheckDeferredAutoPaywall(&state))
                 }
                 return recheckDeferredAutoPaywall(&state)

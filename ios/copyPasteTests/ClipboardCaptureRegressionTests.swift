@@ -5,6 +5,35 @@ import ComposableArchitecture
 
 @MainActor
 final class ClipboardCaptureRegressionTests: XCTestCase {
+    func testCapturesAllMessagesFromMultiplePasteboardItemsOnlyOnce() async {
+        let messages = ["[09:10] Ana: Olá", "[09:11] João: Tudo bem?", "https://example.com"]
+        UIPasteboard.general.strings = messages
+        let store = TestStore(initialState: ClipboardHistoryFeature.State()) {
+            ClipboardHistoryFeature()
+        }
+        store.exhaustivity = .off
+        await store.send(.checkClipboard)
+        await store.receive(\.addItem)
+        XCTAssertEqual(store.state.items.first?.textContent, messages.joined(separator: "\n"))
+        XCTAssertEqual(store.state.items.first?.type, .text)
+        await store.receive(\.saveItems)
+        await store.send(.checkClipboard)
+        await store.finish()
+        XCTAssertEqual(store.state.items.count, 1)
+    }
+
+    func testPermissionRequestCapturesAllMessages() async {
+        UIPasteboard.general.strings = ["First message", "Second message"]
+        let store = TestStore(initialState: ClipboardHistoryFeature.State()) {
+            ClipboardHistoryFeature()
+        }
+        store.exhaustivity = .off
+        await store.send(.requestClipboardPermission)
+        await store.receive(\.addItem)
+        XCTAssertEqual(store.state.items.first?.textContent, "First message\nSecond message")
+        await store.finish()
+    }
+
     func testCapturesTextCopiedBeforeStateWasCreatedOnlyOnce() async {
         UIPasteboard.general.string = "Copied before launch"
         let store = TestStore(initialState: ClipboardHistoryFeature.State()) {
