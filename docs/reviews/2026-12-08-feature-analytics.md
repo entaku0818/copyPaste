@@ -52,3 +52,4 @@
 - 実装commit [84ef4ed](https://github.com/entaku0818/copyPaste/commit/84ef4ed7f09ac27aee5f46a221b2e9bd528cee04) をmainへpush済み。
 - push後の[通常CI](https://github.com/entaku0818/copyPaste/actions/runs/48081414933)はin_progress、[新iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48081414986)はpending。既存 [7ac5c64 iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48077290565) はin_progressのまま保持され、キャンセルされていないことを23:26 JSTに確認。完了待ちは本人指示に従い行わない。
 - 検証抜粋: [feature-analytics-verification.log](2026-12-08-feature-analytics-verification.log)。後続のSHA/状態記録とコメント明確化だけのcommitは `[skip ci]` とし、既に待機中の実装CIを置き換えない。
+- 最終状態回収: 実装84ef4edの通常CIはcompleted/successへ更新。新iOS CIはpending、既存7ac5c64 iOS CIはin_progressのまま保持。全体iOS成功とは報告しない。
