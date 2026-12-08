@@ -297,18 +297,18 @@ enum ScreenshotScreen: String, CaseIterable {
 extension ScreenshotScreen {
     func caption(language: AppLanguage) -> String {
         switch (self, language) {
-        case (.clipboardHistory, .japanese): return "コピーした文章を、\n履歴から探せる"
-        case (.clipboardHistory, .english):  return "Find copied text\nin your history"
-        case (.keyboardPreview, .japanese):  return "アプリを切り替えず、\n履歴から貼り付け"
-        case (.keyboardPreview, .english):   return "Paste from history.\nStay in your app."
+        case (.clipboardHistory, .japanese): return "保存した内容を、\nカテゴリで整理"
+        case (.clipboardHistory, .english):  return "Organize saved clips\nwith categories"
+        case (.keyboardPreview, .japanese):  return "入力に関連する\nURL・画像を見つける"
+        case (.keyboardPreview, .english):   return "Find related links\n& saved images"
         case (.pipMonitoring,   .japanese):  return "使いながら、\n監視を続ける"
         case (.pipMonitoring,   .english):   return "Monitor while\nusing other apps"
         case (.settings,        .japanese):  return "ClipKit Pro で、\nもっと便利に"
         case (.settings,        .english):   return "More features\nwith ClipKit Pro"
         case (.imagePreview,    .japanese):  return "画像も、\nそのまま保存"
         case (.imagePreview,    .english):   return "Images saved\nautomatically"
-        case (.keyboardSetup,   .japanese):  return "どのアプリでも、\n使えるキーボード"
-        case (.keyboardSetup,   .english):   return "Works in\nevery app"
+        case (.keyboardSetup,   .japanese):  return "キーボードを切り替え、\n保存した内容を使う"
+        case (.keyboardSetup,   .english):   return "Switch keyboards.\nUse your saved clips."
         case (.favorites,       .japanese):  return "大事なコピーは、\nお気に入りに"
         case (.favorites,       .english):   return "Keep important\nclips at hand"
         case (.widget,          .japanese):  return "ホーム画面に、\nクリップボードを"
@@ -837,13 +837,113 @@ struct SetupStepRow: View {
     }
 }
 
+// MARK: - Growth screenshots: real category editor + faithful extension picker layout
+
+/// Uses the shipped editor with an isolated fixture. English names are supported custom edits.
+/// Capture this native List with a UIHostingController, rather than ImageRenderer alone.
+struct GrowthCatalogScreenshotView: View {
+    let language: AppLanguage
+    @StateObject private var model: ContentCatalogViewModel
+
+    init(language: AppLanguage) {
+        self.language = language
+        let defaults = UserDefaults(suiteName: "clipkit.screenshot.\(UUID().uuidString)")
+        let model = ContentCatalogViewModel(storage: ContentCatalogStore(defaults: defaults), track: { _ in })
+        if language == .english {
+            let names = ["places": "Shops & Places", "cafe": "Cafés", "restaurant": "Restaurants", "products": "Products", "appliances": "Appliances", "articles": "Articles & Documents", "technology": "Tech Articles", "works": "Works & Events", "movies": "Movies", "templates": "Reusable Information", "contact": "Contacts"]
+            for index in model.catalog.categories.indices {
+                let category = model.catalog.categories[index]
+                model.catalog.categories[index].name = names[category.id] ?? category.name
+                model.catalog.categories[index].keywords = category.keywords.filter { $0.unicodeScalars.allSatisfy { $0.isASCII } }
+            }
+        }
+        _model = StateObject(wrappedValue: model)
+    }
+
+    var body: some View {
+        ContentCatalogView(model: model)
+            .environment(\.locale, Locale(identifier: language == .japanese ? "ja" : "en"))
+            .environment(\.colorScheme, .light)
+    }
+}
+
+/// Matches KeyboardViewController's shipped card and control-bar sizes. It deliberately
+/// shows only ClipKit's picker, without a fictional letter keyboard or system candidate bar.
+struct GrowthRelatedScreenshotView: View {
+    let language: AppLanguage
+    private func label(_ ja: String, _ en: String) -> String { language == .japanese ? ja : en }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            StoreShotStatusBar()
+            HStack {
+                Image(systemName: "chevron.left")
+                Spacer()
+                Text(label("メッセージ", "Messages")).font(.headline)
+                Spacer()
+                Image(systemName: "ellipsis.circle")
+            }.padding(.horizontal, 20).frame(height: 44)
+            Divider()
+            VStack(alignment: .leading, spacing: 18) {
+                Text(label("明日、どこで待ち合わせる？", "Where shall we meet tomorrow?"))
+                    .padding(14).background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 18))
+                Spacer()
+                HStack {
+                    Text(label("カフェ", "cafe"))
+                    Rectangle().fill(ClipKitColor.indigo).frame(width: 2, height: 20)
+                    Spacer()
+                }
+                .font(.body).padding(12)
+                .overlay(Capsule().stroke(Color.gray.opacity(0.4)))
+            }.padding(16)
+            // Explanatory text sits in the host's empty area, not inside a fabricated control.
+            VStack(alignment: .leading, spacing: 6) {
+                Text(label("通常のキーボードで入力 → ClipKit に切替", "Type with your keyboard → switch to ClipKit"))
+                    .font(.system(size: 13, weight: .semibold))
+                Text(label("画像はコピー後、対応する入力先で貼り付け", "Copy images, then paste in a compatible input field"))
+                    .font(.system(size: 12))
+            }.foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(16)
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    relatedCard(icon: "link", title: "example.com", color: .blue)
+                    relatedCard(icon: "photo", title: label("画像をコピー", "Copy image"), color: .orange)
+                }.padding(.horizontal, 12).frame(maxWidth: .infinity, alignment: .leading).frame(height: 100)
+                    .background(Color(uiColor: .secondarySystemBackground))
+                HStack {
+                    HStack(spacing: 0) {
+                        ForEach(0..<3) { index in
+                            Text([label("履歴", "History"), label("定型文", "Snippets"), label("関連", "Related")][index])
+                                .font(.system(size: 13, weight: index == 2 ? .semibold : .regular))
+                                .foregroundStyle(index == 2 ? ClipKitColor.indigo : ClipKitColor.textPrimary)
+                                .frame(width: 76, height: 28)
+                                .background { if index == 2 { RoundedRectangle(cornerRadius: 7).fill(.white).shadow(color: .black.opacity(0.12), radius: 2, y: 1) } }
+                        }
+                    }.padding(2).background(RoundedRectangle(cornerRadius: 9).fill(Color(white: 0.93)))
+                    Spacer()
+                    Image(systemName: "globe").font(.system(size: 22))
+                }.padding(.horizontal, 16).frame(height: 44)
+                Color.white.frame(height: 34)
+            }
+        }.background(.white).foregroundStyle(ClipKitColor.textPrimary)
+    }
+
+    private func relatedCard(icon: String, title: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Image(systemName: icon).font(.system(size: 13)).foregroundStyle(color).frame(width: 16, height: 16)
+            Text(title).font(.system(size: 11)).lineLimit(2)
+            Spacer(minLength: 0)
+        }.padding(8).frame(width: 120, height: 80, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 8).fill(.white).shadow(color: .black.opacity(0.1), radius: 2, y: 1))
+    }
+}
+
 // MARK: - Shared Screenshot Content
 
 @ViewBuilder
 func screenshotContent(for screen: ScreenshotScreen, language: AppLanguage) -> some View {
     switch screen {
-    case .clipboardHistory: RealScaleScreen { StoreShotHistoryView(language: language) }
-    case .keyboardPreview:  RealScaleScreen { StoreShotKeyboardView(language: language) }
+    case .clipboardHistory: RealScaleScreen { GrowthCatalogScreenshotView(language: language) }
+    case .keyboardPreview:  RealScaleScreen { GrowthRelatedScreenshotView(language: language) }
     case .pipMonitoring:    MockPiPMonitoringView(language: language)
     case .settings:         MockSettingsView(language: language)
     case .imagePreview:     MockImagePreviewView(language: language)

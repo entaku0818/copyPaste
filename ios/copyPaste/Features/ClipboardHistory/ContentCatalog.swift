@@ -6,6 +6,26 @@ struct ContentCategory: Codable, Equatable, Identifiable {
     var name: String
     var parentID: String?
     var keywords: [String]
+
+    /// Translate untouched built-ins at display time. Custom names remain user-owned data.
+    /// Persistence and matching keep the original stable category IDs and canonical names.
+    var displayName: String {
+        switch (id, name) {
+        case ("places", "お店・場所"): return String(localized: "catalog.category.places", defaultValue: "Shops and places", table: "ContentCatalog")
+        case ("cafe", "カフェ"): return String(localized: "catalog.category.cafe", defaultValue: "Cafés", table: "ContentCatalog")
+        case ("restaurant", "レストラン"): return String(localized: "catalog.category.restaurant", defaultValue: "Restaurants", table: "ContentCatalog")
+        case ("products", "商品"): return String(localized: "catalog.category.products", defaultValue: "Products", table: "ContentCatalog")
+        case ("appliances", "家電"): return String(localized: "catalog.category.appliances", defaultValue: "Appliances", table: "ContentCatalog")
+        case ("articles", "記事・資料"): return String(localized: "catalog.category.articles", defaultValue: "Articles and resources", table: "ContentCatalog")
+        case ("technology", "技術記事"): return String(localized: "catalog.category.technology", defaultValue: "Technology articles", table: "ContentCatalog")
+        case ("works", "作品・イベント"): return String(localized: "catalog.category.works", defaultValue: "Works and events", table: "ContentCatalog")
+        case ("movies", "映画"): return String(localized: "catalog.category.movies", defaultValue: "Movies", table: "ContentCatalog")
+        case ("templates", "定型情報"): return String(localized: "catalog.category.templates", defaultValue: "Reusable information", table: "ContentCatalog")
+        case ("contact", "連絡先"): return String(localized: "catalog.category.contact", defaultValue: "Contacts", table: "ContentCatalog")
+        default: return name
+        }
+    }
+
 }
 
 struct ContentAssignment: Codable, Equatable {
@@ -100,7 +120,7 @@ struct ContentCatalog: Codable, Equatable {
                 if let category = category(for: item) {
                     let lineage = [category] + categories.filter { $0.id == category.parentID }
                     for entry in lineage {
-                        if ([entry.name] + entry.keywords).contains(where: { Self.query(query, contains: $0) }) { score += 4 }
+                        if ([entry.name, entry.displayName] + entry.keywords).contains(where: { Self.query(query, contains: $0) }) { score += 4 }
                     }
                 }
                 if let assigned, assigned.keywords.contains(where: { Self.query(query, contains: $0) }) { score += 8 }
@@ -117,7 +137,7 @@ struct ContentCatalog: Codable, Equatable {
     }
 
     private func matches(_ category: ContentCategory, in text: String) -> Bool {
-        ([category.name] + category.keywords).contains { Self.query(text, contains: $0) }
+        ([category.name, category.displayName] + category.keywords).contains { Self.query(text, contains: $0) }
     }
 
     private static func normalize(_ text: String) -> String {

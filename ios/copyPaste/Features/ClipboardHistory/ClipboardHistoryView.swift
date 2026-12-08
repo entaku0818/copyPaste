@@ -55,13 +55,13 @@ struct ClipboardHistoryView: View {
             ForEach(Array(visibleItems.enumerated()), id: \.element.id) { index, item in
                 VStack(alignment: .leading, spacing: 4) {
                     ClipboardItemRow(item: item)
-                    Text(catalogModel.catalog.category(for: item)?.name ?? String(localized: "catalog.unclassified", defaultValue: "未分類"))
+                    Text(catalogModel.catalog.category(for: item)?.displayName ?? String(localized: "catalog.unclassified", defaultValue: "Unclassified", table: "ContentCatalog"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                     .contextMenu {
                         Button { classifyingItem = item } label: {
-                            Label(String(localized: "catalog.classify", defaultValue: "分類・キーワード"), systemImage: "folder")
+                            Label(String(localized: "catalog.classify", defaultValue: "Category and keywords", table: "ContentCatalog"), systemImage: "folder")
                         }
                     }
                     .clipKitCardRow(.at(index, count: visibleItems.count))
@@ -85,7 +85,7 @@ struct ClipboardHistoryView: View {
                     }
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button { classifyingItem = item } label: {
-                            Label(String(localized: "catalog.classify", defaultValue: "分類・キーワード"), systemImage: "folder")
+                            Label(String(localized: "catalog.classify", defaultValue: "Category and keywords", table: "ContentCatalog"), systemImage: "folder")
                         }.tint(ClipKitColor.indigo)
                         Button(role: .destructive) {
                             if let index = store.items.firstIndex(where: { $0.id == item.id }) {
@@ -196,21 +196,21 @@ struct ClipboardHistoryView: View {
     private var contentCategoryFilter: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text(String(localized: "catalog.title", defaultValue: "内容カテゴリ")).font(.caption).foregroundStyle(.secondary)
+                Text(String(localized: "catalog.title", defaultValue: "Content categories", table: "ContentCatalog")).font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Button(String(localized: "catalog.manage", defaultValue: "編集")) { showingCatalog = true }
+                Button(String(localized: "catalog.manage", defaultValue: "Edit", table: "ContentCatalog")) { showingCatalog = true }
                     .accessibilityIdentifier("catalog.manage")
             }.padding(.horizontal, ClipKitSpacing.screenPadding)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     CategoryChip(label: String(localized: "category.all"), icon: "tray.2", isSelected: contentFilter == nil) { contentFilter = nil }
-                    CategoryChip(label: String(localized: "catalog.unclassified", defaultValue: "未分類"), icon: "questionmark.folder", isSelected: contentFilter == "unclassified") { contentFilter = "unclassified" }
+                    CategoryChip(label: String(localized: "catalog.unclassified", defaultValue: "Unclassified", table: "ContentCatalog"), icon: "questionmark.folder", isSelected: contentFilter == "unclassified") { contentFilter = "unclassified" }
                     ForEach(catalogModel.catalog.categories) { category in
-                        CategoryChip(label: category.name, icon: category.parentID == nil ? "folder" : "folder.badge.plus", isSelected: contentFilter == category.id) { contentFilter = contentFilter == category.id ? nil : category.id }
+                        CategoryChip(label: category.displayName, icon: category.parentID == nil ? "folder" : "folder.badge.plus", isSelected: contentFilter == category.id) { contentFilter = contentFilter == category.id ? nil : category.id }
                     }
                 }.padding(.horizontal, ClipKitSpacing.screenPadding).padding(.vertical, 8)
             }
-            Text(String(localized: "catalog.format_filter", defaultValue: "形式・種類で絞り込み")).font(.caption).foregroundStyle(.secondary).padding(.horizontal, ClipKitSpacing.screenPadding)
+            Text(String(localized: "catalog.format_filter", defaultValue: "Filter by format or type", table: "ContentCatalog")).font(.caption).foregroundStyle(.secondary).padding(.horizontal, ClipKitSpacing.screenPadding)
         }
     }
 
