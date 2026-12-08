@@ -1,0 +1,127 @@
+[
+  {
+    "type": "appScreenshots",
+    "id": "1c3eafca-67d2-48ea-a7c7-b6fa41d39e69",
+    "attributes": {
+      "fileSize": 2578482,
+      "fileName": "0_APP_IPAD_PRO_3GEN_129_0.png",
+      "sourceFileChecksum": "e7b0498714708058275947acb8f15f1d",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/6ReufJE8QNPr_a5FS6xVmQ/{w}x{h}bb.{f}",
+        "width": 2048,
+        "height": 2732
+      },
+      "assetToken": "PurpleSource211/v4/e1/7f/20/e17f2071-ef67-4fa2-4af3-12e01d042c10/0_APP_IPAD_PRO_3GEN_129_0.png",
+      "assetType": "SortedJ320ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/1c3eafca-67d2-48ea-a7c7-b6fa41d39e69"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "b23f4548-8399-442b-bb67-01d5e5fcfaac",
+    "attributes": {
+      "fileSize": 2493569,
+      "fileName": "1_APP_IPAD_PRO_3GEN_129_1.png",
+      "sourceFileChecksum": "055774a4eef2a077554fc2fb48488180",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/QWVAeB4geaqReIMMi_iS8Q/{w}x{h}bb.{f}",
+        "width": 2048,
+        "height": 2732
+      },
+      "assetToken": "PurpleSource211/v4/02/6f/fa/026ffa2f-ad2a-b924-310a-428702211e35/1_APP_IPAD_PRO_3GEN_129_1.png",
+      "assetType": "SortedJ320ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/b23f4548-8399-442b-bb67-01d5e5fcfaac"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "86036ea8-4ac8-4b61-ad39-28d4085dab1c",
+    "attributes": {
+      "fileSize": 3441631,
+      "fileName": "2_APP_IPAD_PRO_3GEN_129_2.png",
+      "sourceFileChecksum": "c6d3bf091a20dc12d91ee8d0e7ad7a83",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/9vCX9GB42N3QTMjVbIn7xg/{w}x{h}bb.{f}",
+        "width": 2048,
+        "height": 2732
+      },
+      "assetToken": "PurpleSource211/v4/e6/1b/b1/e61bb173-e1d9-199c-7880-4d3fe0a05709/2_APP_IPAD_PRO_3GEN_129_2.png",
+      "assetType": "SortedJ320ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/86036ea8-4ac8-4b61-ad39-28d4085dab1c"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "cb276766-9055-4b70-ab88-6fe01b812029",
+    "attributes": {
+      "fileSize": 2518705,
+      "fileName": "3_APP_IPAD_PRO_3GEN_129_3.png",
+      "sourceFileChecksum": "49e53a420dfc7049aaf0df9843b78c3e",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/S8c5ZZFLuvIBKHOBo9gxwQ/{w}x{h}bb.{f}",
+        "width": 2048,
+        "height": 2732
+      },
+      "assetToken": "PurpleSource211/v4/f6/5d/2c/f65d2caf-6c94-bdd8-3591-4f185e9b894a/3_APP_IPAD_PRO_3GEN_129_3.png",
+      "assetType": "SortedJ320ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/cb276766-9055-4b70-ab88-6fe01b812029"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "c3980d75-a717-42a8-826b-5fdc28e09ef2",
+    "attributes": {
+      "fileSize": 2683206,
+      "fileName": "4_APP_IPAD_PRO_3GEN_129_4.png",
+      "sourceFileChecksum": "e30042e2a85ace3f7a590382b575a5ce",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/aRjz1WH0_2aqJrU98m5tLw/{w}x{h}bb.{f}",
+        "width": 2048,
+        "height": 2732
+      },
+      "assetToken": "PurpleSource211/v4/de/3e/cc/de3ecc08-c174-a59f-09de-a25352a669bf/4_APP_IPAD_PRO_3GEN_129_4.png",
+      "assetType": "SortedJ320ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/c3980d75-a717-42a8-826b-5fdc28e09ef2"
+    }
+  }
+]

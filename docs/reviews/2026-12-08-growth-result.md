@@ -115,3 +115,35 @@ OSのキーボード選択メニューから起動した実際のClipboardKeyboa
 - 本人の優先指示により長時間の全体CI完了待ちは終了し、既存runは停止せず状態を記録。7ac5c64の通常CIはsuccess、iOS CIはbuild success・test in_progress（23:22〜時点）。追加pushで既存CIを自動キャンセルしないようiOS concurrencyを待機方式へ変更、テスト内容/ゲートは維持。
 
 - 計測追加SHA `84ef4ed7f09ac27aee5f46a221b2e9bd528cee04` をmainへ反映。旧7ac5c64 iOS CIは継続、新計測iOS CIはpending、通常CIはin_progress（23:26 JST）。本人指示どおり全体完了待ちをせず結果を返却。イベント表・検証・未確認事項はfeature-analytics記録を参照。
+
+## 2026-12-09 審査申請・スクショ更新の追加依頼
+
+本人の「やれや！！！」により、従前の審査提出禁止を解除し、スクショ更新と新バージョン申請を開始。公開操作とは区別し、新版は手動公開を予定。
+- 機能・計測コミット `84ef4ed7f09ac27aee5f46a221b2e9bd528cee04` の通常CI `48081414933` とiOS全体CI `48081414986` は双方 success を回収。以前の `7ac5c64` iOS CI `48077290565` も success。
+- 1.8.0 (49) の版・ビルド番号とJA/ENリリースノートを `266558b` でmainに反映。55ファイルの着手前差分はパッチの完全一致で保全を再確認。
+- 配布ソースは `git archive 266558b` で別ディレクトリへ展開。既存未コミットのidle-lock等は配布ソースに含めない。署名付きReleaseアーカイブ作成中。
+- 新スクショは実際のカテゴリ編集UIと、実キーボードに合わせた関連候補UIを含む。文字キーボード新規実装や画像のホストへの直接挿入をうたわない。JA/EN・iPhone/iPadの20枚を生成・確認中。
+- App Store Connect APIではバージョン一覧・既知ID直接取得・新バージョン作成がHTTP 500 `UNEXPECTED_ERROR`。builds/appInfos/reviewSubmissionsは応答する。ログイン後のChrome配信/プライバシー画面も「問題が発生しました」。申請済み・スクショ反映済みとは報告しない。
+- 既存ポリシーのFirebase Hosting反映は自動承認レビューが拒否。「App Store申請の依頼は別サイト公開の明示許可ではない」という理由。該当Web公開のみ追加承認を質問済み。回避実行しない。
+
+### 申請準備の続報（2026-12-09 00:17 JST）
+
+- Apple側の一時エラーは解消。最新公開版1.7.11 (48)をAPIで確認し、1.8.0の手動公開版 `170666d5-614f-45e3-a574-c20d36291f77` を作成。JA/en-US/en-GB/en-CA/en-AUのリリースノート反映済み。
+- 日英20枚（iPhone 1320×2868 / iPad 2048×2732）のアップロード後readbackが全件 `COMPLETE`。今回変更対象以外の言語・公開済み版は維持。記録 `docs/releases/1.8.0-49/screenshots-readback.json`。
+- スクショで英語カテゴリUIが日本語fallbackになる不具合を発見し、専用日英ContentCatalog表へ修正。カスタム名/保存値保持の追加3件を含むContentCatalogTests全12件成功。JA/EN実描画テストも成功。
+- 追加翻訳監査でキーボード拡張のRelated/画像コピー/履歴失敗など12キー不足を修正。地域別英語も確認中。日英以外への新機能の全翻訳は未提供で、対応完備とは扱わない。
+- App Privacyの現行画面で製品の操作・デバイスIDのAnalytics利用（ユーザー関連付けあり）、広告・診断・購入等の8種類の申告を確認。旧Data Not Collectedの指摘は現状に該当しない。`privacy-readback.json` に観測記録。
+- ポリシー公開は本人の追加承認後に実行し成功。公開URLの本文を再取得しカテゴリ操作・最大100件・英語説明の反映を確認。
+- 最初の配布アーカイブは共有SPMキャッシュ参照とCrashlyticsスクリプトの期待パスの不一致で失敗。専用DerivedDataのSourcePackagesを実キャッシュへ接続し、翻訳修正込みで再実行中。未提出のまま。
+
+### 翻訳漏れ追加調査
+
+ユーザー「他翻訳漏れある？」を受け全Swiftと静的ローカライズキーを監査。キーボードの今回追加12キーがenおよび英語地域別4種に不足していたため補完。英語5種×12キー=60件のFoundation実lookupを確認。非英語・非日本語の46ロケールには新12キーの個別翻訳なし。ドイツ語辞書で旧日本語defaultValueに落ちることを実測したため、未翻訳時は英語を表示するfallback修正を追加。全言語翻訳完備とはしない。ユーザー入力のカテゴリ名・キーワードは翻訳対象から除外して保持。既存PersistenceControllerの日本語LocalizedErrorは主にログ経路で、ユーザー表示到達は未確認。
+
+### 翻訳修正の検証完了
+
+- `79a896c` までmain反映。キーボード英語5種・日本語・ドイツ語fallbackの12キー×7=84 lookup一致、Swift構文解析成功。53 app localizationのUIテスト起動マトリクス整合チェック成功。
+- 公開済みポリシー本文は今回の任意計測説明を含むことを再取得して検証。
+- AppleスクショreadbackのsourceFileChecksumとローカル画像のMD5は20/20一致。
+- 配布ソースのtracked iOSファイル366件が `79a896c` と完全一致、既存55 tracked差分の保存パッチも完全一致。配布アーカイブ中の展開更新で署名入力mtimeが変わったため途中ビルドを破棄し、ソースを固定して再実行（署名検査を緩和する設定は使用せず）。
+- 最新通常CI `48091867836` success。最新iOS CI `48091867746` pending、継続中の `48089408718` はBuild success / Test in progress。途中の待機runはGitHub concurrencyの待機入替でcancelled、実行中runは停止していない。機能・計測版 `84ef4ed` の全体成功と、最新翻訳版の待機状態は区別する。

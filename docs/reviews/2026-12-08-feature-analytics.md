@@ -53,3 +53,11 @@
 - push後の[通常CI](https://github.com/entaku0818/copyPaste/actions/runs/48081414933)はin_progress、[新iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48081414986)はpending。既存 [7ac5c64 iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48077290565) はin_progressのまま保持され、キャンセルされていないことを23:26 JSTに確認。完了待ちは本人指示に従い行わない。
 - 検証抜粋: [feature-analytics-verification.log](2026-12-08-feature-analytics-verification.log)。後続のSHA/状態記録とコメント明確化だけのcommitは `[skip ci]` とし、既に待機中の実装CIを置き換えない。
 - 最終状態回収: 実装84ef4edの通常CIはcompleted/successへ更新。新iOS CIはpending、既存7ac5c64 iOS CIはin_progressのまま保持。全体iOS成功とは報告しない。
+
+### 2026-12-09 CI回収と申請準備
+
+`84ef4ed` の通常CI 48081414933 / iOS全体CI 48081414986 はいずれも success。呼出しテスト・実拡張接続の検証とFirebase実受信の区別は変更なし。本人の追加指示で1.8.0 (49) の審査申請準備を開始したが、AppleのバージョンAPI500/管理画面エラーで未提出。App Privacyの最新宣言は画面エラーにより未検証。ポリシーWeb反映は自動承認レビュー拒否のため別途承認待ち。公開・審査済みとは扱わない。
+
+### 申告・公開説明の現状確認（2026-12-09）
+
+Apple一時障害解消後の認証済みApp Privacy画面では製品の操作とデバイスIDがAnalytics目的・ユーザー関連付けありとして既に申告されていた（8種類の収集データ申告）。今回の固定属性イベント追加でそのデータ種別は増えない。本人が別途ポリシー公開を承認しFirebase Hosting更新成功。公開URLを再取得し拡張後の任意計測・上限・内容非送信・ホスト貼付け非観測の説明を確認。Firebase新イベント実受信は引き続き未確認であり、SDK呼出しテストの成功と区別する。

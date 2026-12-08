@@ -1,0 +1,182 @@
+[
+  {
+    "locale": "ja",
+    "device": "iphone",
+    "order": 1,
+    "id": "b0800019-2ead-8d1e-8035-e5034a11f0d3",
+    "set_id": "20b98894-3c69-4513-bc11-2e6c72cdf731",
+    "file": "ja_iphone_clipboardHistory.png",
+    "sha256": "b682dcf37fd35e990032c17d622bb158da059b6a24716cd9ed0401627cd7afd5"
+  },
+  {
+    "locale": "ja",
+    "device": "iphone",
+    "order": 2,
+    "id": "fec00019-2ead-8d1e-801b-875dbff78c4e",
+    "set_id": "20b98894-3c69-4513-bc11-2e6c72cdf731",
+    "file": "ja_iphone_keyboardPreview.png",
+    "sha256": "ea3fb804fdd34069c039e2c3d721f1d4e7ab71172bc3e4df773bd1dca6c1aa4a"
+  },
+  {
+    "locale": "ja",
+    "device": "iphone",
+    "order": 3,
+    "id": "06c00019-2ead-8d1e-8000-b6ddec3acf9d",
+    "set_id": "20b98894-3c69-4513-bc11-2e6c72cdf731",
+    "file": "ja_iphone_snippets.png",
+    "sha256": "435a3c781e73087810fcaaefc4fe00c40f5bf30e4a0c5deff0575190c949c489"
+  },
+  {
+    "locale": "ja",
+    "device": "iphone",
+    "order": 4,
+    "id": "33400019-2ead-8d1e-8037-75019f343265",
+    "set_id": "20b98894-3c69-4513-bc11-2e6c72cdf731",
+    "file": "ja_iphone_favorites.png",
+    "sha256": "12988202b54ee2ded8ba1bd3cdabc732e24a6a0307a09ac3522c741048e629d2"
+  },
+  {
+    "locale": "ja",
+    "device": "iphone",
+    "order": 5,
+    "id": "f6400019-2ead-8d1e-803f-752948d658af",
+    "set_id": "20b98894-3c69-4513-bc11-2e6c72cdf731",
+    "file": "ja_iphone_widget.png",
+    "sha256": "117a977f0066c2f29bb416e9232a74ec86e4804922659dc00a34962765e7d34a"
+  },
+  {
+    "locale": "ja",
+    "device": "ipad",
+    "order": 1,
+    "id": "e8c00019-2ead-8d1e-8025-95fd73e125f6",
+    "set_id": "c3946d9e-04f8-4552-8f30-f6aa8c39d20f",
+    "file": "ja_ipad_clipboardHistory.png",
+    "sha256": "e6e861b9e225aebdb1dde9a7f65a50fec893973c20a193435c979d8f86d24ec0"
+  },
+  {
+    "locale": "ja",
+    "device": "ipad",
+    "order": 2,
+    "id": "7ec00019-2ead-8d1e-8015-db6c098a0621",
+    "set_id": "c3946d9e-04f8-4552-8f30-f6aa8c39d20f",
+    "file": "ja_ipad_keyboardPreview.png",
+    "sha256": "ec22116af89a8edb377c039593a1adab8dc95fc1a0b6b024c5c92c9b653714fd"
+  },
+  {
+    "locale": "ja",
+    "device": "ipad",
+    "order": 3,
+    "id": "64400019-2ead-8d1e-8034-8c633b005d56",
+    "set_id": "c3946d9e-04f8-4552-8f30-f6aa8c39d20f",
+    "file": "ja_ipad_snippets.png",
+    "sha256": "1a70ea1b88d8c6e1db4cb02f46e50b32b0a7989732137cfbe80b18dbe8f5347f"
+  },
+  {
+    "locale": "ja",
+    "device": "ipad",
+    "order": 4,
+    "id": "c4800019-2ead-8d1e-8035-fcabe5b6fea5",
+    "set_id": "c3946d9e-04f8-4552-8f30-f6aa8c39d20f",
+    "file": "ja_ipad_favorites.png",
+    "sha256": "1bea24aee52a8aa87c329367fb70cd00eaa251f41967204df16e7cb411df2822"
+  },
+  {
+    "locale": "ja",
+    "device": "ipad",
+    "order": 5,
+    "id": "38800019-2ead-8d1e-8030-b91729747d15",
+    "set_id": "c3946d9e-04f8-4552-8f30-f6aa8c39d20f",
+    "file": "ja_ipad_widget.png",
+    "sha256": "148103d6bebd98a1abd649b4dc962440ac05a66549e3a6206a373a0247cbfe36"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone",
+    "order": 1,
+    "id": "2ac00019-2ead-8d1e-8032-0e0232b5360b",
+    "set_id": "21c31106-cb2a-4672-87c2-3d638b6a25df",
+    "file": "en_iphone_clipboardHistory.png",
+    "sha256": "b36944c6fadb71e826dafbc2c62a1164c86db6fb0baacce9b41c590dbfe0c9ff"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone",
+    "order": 2,
+    "id": "44000019-2ead-8d1e-803b-e9f81e389d05",
+    "set_id": "21c31106-cb2a-4672-87c2-3d638b6a25df",
+    "file": "en_iphone_keyboardPreview.png",
+    "sha256": "59e7db534cb3fbf9ff812e1430bd299e46f39df64773660e60ce381b63feb74c"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone",
+    "order": 3,
+    "id": "0a400019-2ead-8d1e-8039-bae8f4dede82",
+    "set_id": "21c31106-cb2a-4672-87c2-3d638b6a25df",
+    "file": "en_iphone_snippets.png",
+    "sha256": "9ec2ddcea1874bb21075d35e9ac3cf068da0281b5f0376a21ff8f3931a2ef263"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone",
+    "order": 4,
+    "id": "bfc00019-2ead-8d1e-803b-f85faae10d76",
+    "set_id": "21c31106-cb2a-4672-87c2-3d638b6a25df",
+    "file": "en_iphone_favorites.png",
+    "sha256": "2961d5882f18e9bf27bf73b5a315d0f812b7e61c00cead9edcacfaec51efb416"
+  },
+  {
+    "locale": "en-US",
+    "device": "iphone",
+    "order": 5,
+    "id": "c9400019-2ead-8d1e-8010-718f52eb0132",
+    "set_id": "21c31106-cb2a-4672-87c2-3d638b6a25df",
+    "file": "en_iphone_widget.png",
+    "sha256": "b35c4987232a5bb46319cc2d4d175eeaefb3d60f75fc3f725038b6cf79c7d5c8"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad",
+    "order": 1,
+    "id": "7f400019-2ead-8d1e-8002-e9e8f795cf3e",
+    "set_id": "559beb76-6c1e-4c5a-8a93-9395bc8bbd8b",
+    "file": "en_ipad_clipboardHistory.png",
+    "sha256": "b59b382921c391d7a1f60a6c2671014738106e1e1df957ceb45ea31f4beaec19"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad",
+    "order": 2,
+    "id": "19000019-2ead-8d1e-8013-06011f27d529",
+    "set_id": "559beb76-6c1e-4c5a-8a93-9395bc8bbd8b",
+    "file": "en_ipad_keyboardPreview.png",
+    "sha256": "6209a83a260344e36b22646f70f831c106c679bd5a1ba0c5fe3ad0fe7ae57484"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad",
+    "order": 3,
+    "id": "cb000019-2ead-8d1e-8035-95df89f649f6",
+    "set_id": "559beb76-6c1e-4c5a-8a93-9395bc8bbd8b",
+    "file": "en_ipad_snippets.png",
+    "sha256": "4574639b3a2bb575a98e6fd9d0067f7cbc0e252ec3ab38766bbe1e9a7001ede5"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad",
+    "order": 4,
+    "id": "86800019-2ead-8d1e-803a-a56917e1f715",
+    "set_id": "559beb76-6c1e-4c5a-8a93-9395bc8bbd8b",
+    "file": "en_ipad_favorites.png",
+    "sha256": "a47fe81b2dc464eb47476c3fbef819764ce2b190e4788a704ef5579742db59ae"
+  },
+  {
+    "locale": "en-US",
+    "device": "ipad",
+    "order": 5,
+    "id": "a1c00019-2ead-8d1e-801a-7d30b6f92bdc",
+    "set_id": "559beb76-6c1e-4c5a-8a93-9395bc8bbd8b",
+    "file": "en_ipad_widget.png",
+    "sha256": "81b7588e77502695638c8a441f261679092357bf5fa814eb9ac58b6a8432f185"
+  }
+]

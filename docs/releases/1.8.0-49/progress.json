@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-08T15:07:17.885859+00:00",
+  "version": "1.8.0",
+  "build": "49",
+  "source_commit": "79a896c8269bebb9f49bf9773934ff6ae4a16929",
+  "feature_commit": "84ef4ed7f09ac27aee5f46a221b2e9bd528cee04",
+  "normal_ci": {
+    "run": 48081414933,
+    "result": "success"
+  },
+  "full_ios_ci": {
+    "run": 48081414986,
+    "result": "success"
+  },
+  "submission": "not_submitted",
+  "apple_api": "Recovered; 1.8.0 MANUAL created",
+  "apple_ui": "Signed in; distribution/privacy displays 問題が発生しました。もう一度お試しください。",
+  "privacy_hosting": "Explicit user approval obtained; deployed; public URL verified",
+  "release_type": "MANUAL",
+  "existing_diff_files": 55,
+  "existing_diff_preserved": true,
+  "screenshot_count": 20,
+  "screenshots_state": "COMPLETE",
+  "privacy_declaration": "Product Interaction and Device ID analytics observed in current declaration",
+  "archive": "Rebuilding with corrected SPM cache path; final keyboard translation refresh still required",
+  "normal_ci_latest": {
+    "run": 48091867836,
+    "result": "success"
+  },
+  "full_ios_ci_latest": {
+    "run": 48091867746,
+    "result": "pending"
+  },
+  "full_ios_ci_ongoing": {
+    "run": 48089408718,
+    "state": "Test step in progress, Build passed"
+  },
+  "screenshots_checksum_matches": 20,
+  "category_regression_tests": {
+    "passed": 12,
+    "new_tests": 3
+  },
+  "keyboard_localization_lookups": {
+    "passed": 84
+  },
+  "ios_source_tree_matches_commit": {
+    "files": 366,
+    "mismatches": 0
+  }
+}

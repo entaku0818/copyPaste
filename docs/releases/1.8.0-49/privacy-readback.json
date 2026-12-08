@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-08T15:13:23.002959+00:00",
+  "source": "Authenticated Chrome native accessibility tree, App Store Connect distribution/privacy",
+  "published": "3 days ago",
+  "policy_url": "https://clipkit-entaku.web.app/privacy-policy.html",
+  "data_types": [
+    "Performance Data",
+    "Crash Data",
+    "Advertising Data",
+    "Product Interaction",
+    "Device ID",
+    "Other Diagnostic Data",
+    "Purchase History",
+    "Coarse Location"
+  ],
+  "product_interaction_purposes": [
+    "Third Party Advertising",
+    "Analytics"
+  ],
+  "product_interaction_linked_to_user": true,
+  "device_id_purposes": [
+    "Third Party Advertising",
+    "Analytics"
+  ],
+  "device_id_linked_to_user": true,
+  "declaration_changed": false,
+  "assessment": "Current label includes analytics/Product Interaction and Device ID. Old Data Not Collected finding no longer applies. Expanded optional keyboard diagnostics require corresponding policy text update; live policy currently describes aggregate snippet insertion requests only."
+}

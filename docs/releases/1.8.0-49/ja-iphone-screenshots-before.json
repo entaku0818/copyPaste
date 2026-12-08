@@ -1,0 +1,127 @@
+[
+  {
+    "type": "appScreenshots",
+    "id": "fb5c3e6a-9741-481f-afd5-1f7eef0d3dd7",
+    "attributes": {
+      "fileSize": 1567432,
+      "fileName": "01_APP_IPHONE_67_clipboardHistory.png",
+      "sourceFileChecksum": "a2ac362323a4cd7b4edba08c74518be5",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/_5WaRL3dxN_6DPXJlBNNng/{w}x{h}bb.{f}",
+        "width": 1320,
+        "height": 2868
+      },
+      "assetToken": "PurpleSource211/v4/b2/d2/21/b2d221f0-fab7-b31b-f855-3f9b9a1c03df/01_APP_IPHONE_67_clipboardHistory.png",
+      "assetType": "SortedD74ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/fb5c3e6a-9741-481f-afd5-1f7eef0d3dd7"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "79ec2323-a382-4422-86e2-283e4a9fd64a",
+    "attributes": {
+      "fileSize": 1524364,
+      "fileName": "02_APP_IPHONE_67_keyboardPreview.png",
+      "sourceFileChecksum": "55e72a993331b6b705213d06e0fb953c",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/fvnqFfZCwdqj7uxSfkERnQ/{w}x{h}bb.{f}",
+        "width": 1320,
+        "height": 2868
+      },
+      "assetToken": "PurpleSource211/v4/37/68/b4/3768b4ad-7777-b87d-a359-a219e2c4a5c7/02_APP_IPHONE_67_keyboardPreview.png",
+      "assetType": "SortedD74ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/79ec2323-a382-4422-86e2-283e4a9fd64a"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "31a66e4c-d87c-4456-8a45-613e66a6378d",
+    "attributes": {
+      "fileSize": 1681897,
+      "fileName": "03_APP_IPHONE_67_snippets.png",
+      "sourceFileChecksum": "32b84df5d576ba1a05a8b7799d59f4d4",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/LekVvr8ZcD_zfmLL50tIkA/{w}x{h}bb.{f}",
+        "width": 1320,
+        "height": 2868
+      },
+      "assetToken": "PurpleSource221/v4/5f/68/56/5f685687-65bc-6db2-e45d-46d1c09ae927/03_APP_IPHONE_67_snippets.png",
+      "assetType": "SortedD74ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/31a66e4c-d87c-4456-8a45-613e66a6378d"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "b11739c6-f432-47d1-9114-bd0218fdcaca",
+    "attributes": {
+      "fileSize": 1395940,
+      "fileName": "04_APP_IPHONE_67_previous.png",
+      "sourceFileChecksum": "0e05e791d368089840c564d993a71438",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/q3ggzHwEOhahEppPl4P4vA/{w}x{h}bb.{f}",
+        "width": 1320,
+        "height": 2868
+      },
+      "assetToken": "PurpleSource221/v4/ed/7e/22/ed7e2299-2842-663b-13c6-44d14fd08a1f/04_APP_IPHONE_67_previous.png",
+      "assetType": "SortedD74ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/b11739c6-f432-47d1-9114-bd0218fdcaca"
+    }
+  },
+  {
+    "type": "appScreenshots",
+    "id": "5abe3971-7691-43c0-a1ee-b544a8ac73ab",
+    "attributes": {
+      "fileSize": 2675475,
+      "fileName": "05_APP_IPHONE_67_widget.png",
+      "sourceFileChecksum": "0ed53d1974b26820f6e15b1c470cba59",
+      "imageAsset": {
+        "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/9-uI3qH2Mc5yOF3zxNg1VA/{w}x{h}bb.{f}",
+        "width": 1320,
+        "height": 2868
+      },
+      "assetToken": "PurpleSource211/v4/c8/4a/d6/c84ad652-409d-0464-880f-9bf0031ba806/05_APP_IPHONE_67_widget.png",
+      "assetType": "SortedD74ScreenShot",
+      "uploadOperations": [],
+      "assetDeliveryState": {
+        "errors": [],
+        "warnings": null,
+        "state": "COMPLETE"
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appScreenshots/5abe3971-7691-43c0-a1ee-b544a8ac73ab"
+    }
+  }
+]
