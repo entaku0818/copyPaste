@@ -138,11 +138,16 @@ struct ClipboardHistoryView: View {
         )
         .onAppear {
             store.send(.onAppear)
+            catalogModel.measureAutomaticClassification(items: store.items)
+        }
+        .onChange(of: store.items) { _, items in
+            catalogModel.measureAutomaticClassification(items: items)
         }
         .sheet(isPresented: $showingCatalog) { ContentCatalogView(model: catalogModel) }
         .sheet(item: $classifyingItem) { ContentAssignmentView(model: catalogModel, item: $0) }
-        .onChange(of: catalogModel.catalog.categories) { _, categories in
-            if let contentFilter, contentFilter != "unclassified", !categories.contains(where: { $0.id == contentFilter }) { self.contentFilter = nil }
+        .onChange(of: catalogModel.catalog) { _, catalog in
+            if let contentFilter, contentFilter != "unclassified", !catalog.categories.contains(where: { $0.id == contentFilter }) { self.contentFilter = nil }
+            catalogModel.measureAutomaticClassification(items: store.items)
         }
         .sheet(item: $selectedItem) { sheetItem in
             // store.items から最新の item を取得してDetail に渡す

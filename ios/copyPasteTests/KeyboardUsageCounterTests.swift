@@ -46,7 +46,7 @@ final class KeyboardUsageCounterTests: XCTestCase {
 
     func testCorruptAndUnknownSchemaFailClosed() throws {
         let c = KeyboardUsageCounter(directory: directory)
-        for data in [Data("broken".utf8), Data(#"{"schema_version":2,"consent":true,"count":3}"#.utf8)] {
+        for data in [Data("broken".utf8), Data(#"{"schema_version":3,"consent":true,"count":3}"#.utf8)] {
             try data.write(to: directory.appendingPathComponent("keyboard-usage.json"))
             c.recordInsertRequested(hasFullAccess: true)
             XCTAssertFalse(c.isEnabled)
@@ -67,7 +67,7 @@ final class KeyboardUsageCounterTests: XCTestCase {
     }
 
     func testOverflowCappedAndUnavailableContainerDoesNotEmit() throws {
-        try Data(#"{"schema_version":1,"consent":true,"count":10000}"#.utf8)
+        try Data(#"{"schema_version":2,"consent":true,"count":10000}"#.utf8)
             .write(to: directory.appendingPathComponent("keyboard-usage.json"))
         let c = KeyboardUsageCounter(directory: directory)
         c.recordInsertRequested(hasFullAccess: true)

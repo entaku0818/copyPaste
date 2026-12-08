@@ -5,25 +5,64 @@ import SwiftUI
 final class ContentCatalogViewModel: ObservableObject {
     @Published var catalog: ContentCatalog
     @Published var errorMessage: String?
-    private let storage = ContentCatalogStore()
+    private let storage: ContentCatalogStore
+    private let track: (FeatureMeasurementEvent) -> Void
+    private var catalogLoaded = true
+    private struct AutomaticItem: Equatable {
+        var id: UUID
+        var categoryID: String?
+    }
+    private struct AutomaticSnapshot: Equatable {
+        var categories: [ContentCategory]
+        var items: [AutomaticItem]
+    }
+    private var lastAutomaticSnapshot: AutomaticSnapshot?
 
-    init() {
+    init(storage: ContentCatalogStore = ContentCatalogStore(),
+         track: @escaping (FeatureMeasurementEvent) -> Void = {
+             FeatureMeasurementAnalytics.live.recordApp($0)
+         }) {
+        self.storage = storage
+        self.track = track
         do { catalog = try storage.load() }
         catch {
+            catalogLoaded = false
             catalog = ContentCatalog()
             errorMessage = String(localized: "catalog.load_error", defaultValue: "保存した分類を読み込めません。既存データを保護するため保存は行いません。")
         }
     }
 
-    func update(_ change: (inout ContentCatalog) -> Void) {
+    func update(event: (FeatureMeasurementEvent.Outcome) -> FeatureMeasurementEvent,
+                _ change: (inout ContentCatalog) -> Void) {
         var updated = catalog
         change(&updated)
         do {
             try storage.save(updated)
             catalog = updated
+            catalogLoaded = true
+            errorMessage = nil
+            track(event(.success))
         } catch {
+            track(event(.failure))
             errorMessage = String(localized: "catalog.save_error", defaultValue: "分類を保存できませんでした。もう一度お試しください。")
         }
+    }
+
+    /// Called by lifecycle/data changes, never by body or row classification rendering.
+    /// The deduplication snapshot stays local; the event contains only count buckets.
+    func measureAutomaticClassification(items: [ClipboardItem]) {
+        guard catalogLoaded, !items.isEmpty else { return }
+        let automaticItems = items.filter {
+            guard let assignment = catalog.assignment(for: $0.id) else { return true }
+            return assignment.usesAutomaticCategory == true
+        }.map { AutomaticItem(id: $0.id, categoryID: catalog.category(for: $0)?.id) }
+            .sorted { $0.id.uuidString < $1.id.uuidString }
+        let snapshot = AutomaticSnapshot(categories: catalog.categories, items: automaticItems)
+        guard snapshot != lastAutomaticSnapshot else { return }
+        lastAutomaticSnapshot = snapshot
+        let classified = automaticItems.filter { $0.categoryID != nil }.count
+        track(.automaticClassification(classified: .init(count: classified),
+                                       unclassified: .init(count: automaticItems.count - classified)))
     }
 }
 
@@ -73,7 +112,7 @@ struct ContentCatalogView: View {
             .sheet(isPresented: $adding) { ContentCategoryEditor(model: model, category: nil, parentID: parentID) }
             .confirmationDialog(String(localized: "catalog.delete_confirm", defaultValue: "カテゴリを削除しますか？保存内容は削除されません。"), isPresented: Binding(get: { pendingDeletion != nil }, set: { if !$0 { pendingDeletion = nil } })) {
                 Button(String(localized: "item.delete"), role: .destructive) {
-                    if let category = pendingDeletion { model.update { $0.deleteCategory(id: category.id) } }
+                    if let category = pendingDeletion { model.update(event: { .category(action: .deleted, level: category.parentID == nil ? .root : .subcategory, outcome: $0) }) { $0.deleteCategory(id: category.id) } }
                     pendingDeletion = nil
                 }
             }
@@ -106,7 +145,7 @@ struct ContentCatalogView: View {
         let siblings = model.catalog.categories.filter { $0.parentID == category.parentID }
         guard let index = siblings.firstIndex(where: { $0.id == category.id }), siblings.indices.contains(index + offset),
               let destination = model.catalog.categories.firstIndex(where: { $0.id == siblings[index + offset].id }) else { return }
-        model.update { $0.moveCategory(id: category.id, to: destination) }
+        model.update(event: { .category(action: .reordered, level: category.parentID == nil ? .root : .subcategory, outcome: $0) }) { $0.moveCategory(id: category.id, to: destination) }
     }
 }
 
@@ -131,7 +170,7 @@ private struct ContentCategoryEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("button.close") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "catalog.save", defaultValue: "保存")) {
-                        model.update {
+                        model.update(event: { .category(action: category == nil ? .added : .edited, level: parentID == nil ? .root : .subcategory, outcome: $0) }) {
                             if let category { $0.renameCategory(id: category.id, name: name, keywords: catalogKeywords(keywords)) }
                             else { $0.addCategory(name: name, parentID: parentID, keywords: catalogKeywords(keywords)) }
                         }
@@ -176,7 +215,7 @@ struct ContentAssignmentView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("button.close") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "catalog.save", defaultValue: "保存")) {
-                        model.update {
+                        model.update(event: { .classification(mode: selectedID == "automatic" ? .automatic : selectedID == "unclassified" ? .unclassified : .manual, outcome: $0) }) {
                             if selectedID == "automatic" {
                                 $0.assignAutomatically(itemID: item.id, keywords: catalogKeywords(keywords))
                             } else {

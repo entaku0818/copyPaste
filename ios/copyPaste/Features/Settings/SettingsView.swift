@@ -159,12 +159,12 @@ struct SettingsView: View {
                                     keyboardUsageEnabled = KeyboardUsageCounter.shared.isEnabled
                                 }
                             )) {
-                                Text(NSLocalizedString("measurement.keyboard.title", value: "Share keyboard operation counts", comment: "Optional diagnostics"))
+                                Text(NSLocalizedString("measurement.features.title", tableName: "FeatureMeasurement", value: "Share category and keyboard operation counts", comment: "Optional diagnostics"))
                             }
                             .accessibilityIdentifier("settings.keyboardMeasurement")
                             .padding(ClipKitSpacing.cardPadding)
                         }
-                        Text(NSLocalizedString("measurement.keyboard.detail", value: "Optional and off by default. With Full Access enabled, ClipKit counts snippet insertion requests and sends the total through Firebase Analytics when you reopen ClipKit. No text, titles, or destination apps are included. This does not confirm a successful paste. Turning this off deletes unsent counts. You can use the keyboard without sharing counts. Firebase also attaches app/device information.", comment: "Explains opt-in and content-free delayed diagnostics"))
+                        Text(NSLocalizedString("measurement.features.detail", tableName: "FeatureMeasurement", value: "Optional and off by default. Share fixed operation types and count ranges for category editing, classification, related suggestions, URL insertion requests, image copies, failures and snippet insertion requests through Firebase Analytics. No input, URLs, images, category names, tags, keywords, item IDs or destination apps are sent. Keyboard events require Full Access and wait in a limited queue until ClipKit opens. Host image pastes cannot be measured. Turning this off deletes unsent diagnostics. Firebase attaches its usual app/device information. Please opt in again because the scope has expanded.", comment: "Explains opt-in and content-free delayed diagnostics"))
                             .font(.caption)
                             .foregroundColor(ClipKitColor.textSecondary)
                     }

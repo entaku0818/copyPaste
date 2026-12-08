@@ -82,6 +82,10 @@ public struct ContentView: View {
                 .interactiveDismissDisabled()
         }
 #endif
+        .task { FeatureMeasurementAnalytics.live.flush() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            FeatureMeasurementAnalytics.live.flush()
+        }
         .tint(ClipKitColor.indigo)
         .onChange(of: selectedTab) { _, _ in
             store.send(.tabChanged)

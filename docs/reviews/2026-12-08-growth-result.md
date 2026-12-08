@@ -1,6 +1,6 @@
 # ClipKit growth MVP — 2026-12-08
 
-## 最終結果（全体CI回収中）
+## 最終結果（全体CIは状態記録）
 - カテゴリ・サブカテゴリ編集、ローカル自動分類／手動修正、キーボード入力関連候補を実装。
 - 最終Debugビルド（アプリ＋拡張）と関連単体87件成功。カテゴリ追加・改名・削除UIテスト1件成功。実拡張とDEBUG UIKitホストの接続フローも成功。全体iOS CIは回収継続中、実機・他社ホストは未確認。
 - 既存履歴・画像・お気に入り・ゴミ箱の保持、既存Codable、破損メタデータ非上書きを検証。既存CoreData/CloudKitスキーマと着手時差分55ファイルを保全。
@@ -29,23 +29,23 @@
 - Xcode27.1、iOS27専用CI-copyPasteシミュレータでアプリ＋キーボード拡張 build-for-testing 成功。ログ `/private/tmp/clipkit-growth-build.log`。
 - 関連単体・既存履歴・カテゴリUIテスト実行中。現時点では実機/他社ホストと実際の拡張プロキシ文脈の取得範囲は未確認。
 
-## 実測と制約（更新）
+## 初回のUIKit単体プローブ（実拡張未接続時）
 - iOS 27.0 / 専用シミュレータ / UIKitテストホスト: PNGペーストボードを実際に作成。canPasteはUITextField=false、通常UITextView=false、allowsEditingTextAttributes=trueのUITextView=true。
 - UIWindowへ接続したリッチUITextViewをfirst responderにして paste(nil) を実行し、NSTextAttachment=1・attributedLength=1を実測。URLのカーソル位置挿入で既存文字列の前後保持も成功。
 - 未接続UIInputViewControllerのプロキシはbefore=nil、after=nil、selectedTextは非nil。これは未接続プロキシの観測に限り、実際の拡張で取得可能な文字数・ホスト制約の実測ではない。
-- 実際の拡張での文脈長、secure/電話入力欄、他社ホストの許否、Full Access許可/拒否、他社アプリの画像貼り付けは未確認。文脈はホストが返した範囲だけ使用し、nil/空なら候補なしの案内。全文読取や全ホスト対応とは主張しない。
+- 初回時点では実拡張での文脈長、secure/電話入力欄、他社ホストの許否、Full Access許可/拒否、他社アプリの画像貼り付けは未確認だった。拡張・secure・Full Accessは後述で実測、電話入力欄・他社アプリは引き続き未確認。文脈はホストが返した範囲だけ使用し、nil/空なら候補なしの案内。全文読取や全ホスト対応とは主張しない。
 - 参照したApple仕様: [text interactions](https://developer.apple.com/documentation/uikit/handling-text-interactions-in-custom-keyboards)、[keyboard configuration](https://developer.apple.com/documentation/uikit/configuring-a-custom-keyboard-interface)、[custom keyboard extension guide](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html)。secure/電話系入力欄や拡張を禁止するホストではシステムキーボードに置換され得る。
 - 画像内容の新規認識は追加していない。既存OCR・手動分類・キーワードを使用。外部AI／新規課金／ストア公開／審査提出なし。
 - 新規UI文言は既存のString(localized:defaultValue:)方式で日本語fallbackを用意。全53言語の追加翻訳は未実施。
 
 ## 検証途中の結果
-- tests3: 関連単体86件成功（履歴Feature66、保存8、履歴保全1、カテゴリ8、ホスト3）。カテゴリUIテストは画面外行の対象指定で失敗し、階層証跡から背後の履歴フィルタを誤指定していたことを確認。専用シミュレータのみで発生、今回修正中。
+- tests3: 関連単体86件成功（履歴Feature66、保存8、履歴保全1、カテゴリ8、ホスト3）。カテゴリUIテストは画面外行の対象指定で失敗し、階層証跡から背後の履歴フィルタを誤指定していたことを確認。専用シミュレータのみで発生し、対象指定を修正後のtests4で成功。
 - SwiftLint: 今回対象にerror 0、warning 20（既存キーボードのtrailing comma等を含む）。git diff --check成功。UIテストlocalization matrix 53言語整合チェック成功。
 - 着手時の追跡差分55ファイルは、退避パッチとの完全一致を確認。
 - 構造上の入力制約: 既存ClipKitキーボードは履歴/定型文ピッカーで通常の文字キーを持たない。システム等で入力・選択後にClipKitへ切り替えて関連タブを選ぶ導線。別キーボードが表示されている間の入力は監視できず、常時の候補バーではない。拡張がアクティブな間のtextDidChange/selectionDidChangeと再表示で更新する。
 
 
-## 最終検証詳細
+## 初回MVP検証（22:27）
 - 最終実行: `xcodebuild ... -scheme ClipKit -configuration Debug -destination id=9D15DBBD-806F-4210-9B2F-03DA879C7B9D -derivedDataPath /private/tmp/clipkit-growth-build -parallel-testing-enabled NO test CODE_SIGNING_ALLOWED=NO`、only-testingはClipboardHistoryFeatureTests / ClipboardStorageManagerTests / ContentCatalogHistoryPreservationTests / ContentCatalogTests / KeyboardHostCapabilityTests。
 - 2026-12-08 22:27 JST: 最終関連単体87件、失敗0。結果 `/private/tmp/clipkit-growth-final.xcresult`、ログ `/private/tmp/clipkit-growth-final.log`。
 - UI: `ContentCatalogUITests/testCustomCategoryCanBeCreatedRenamedAndDeleted` 成功（32秒）。結果 `/private/tmp/clipkit-growth-tests4.xcresult`。この後の変更は1文字キーワード照合・回帰テストと削除説明文の明確化、最終ビルド・単体で再確認。
@@ -100,3 +100,16 @@ OSのキーボード選択メニューから起動した実際のClipboardKeyboa
 - 最終実測証跡: [抜粋ログ](2026-12-08-keyboard-connection-verification.log)、[入力→実拡張の候補](2026-12-08-keyboard-related.png)、[読込失敗時の表示](2026-12-08-keyboard-read-error.png)、[拡張コピー→ホストPaste](2026-12-08-keyboard-image-paste.png)、[secure入力での置換](2026-12-08-keyboard-secure.png)。
 - 再現コマンド（専用sim作成・起動後）: `xcodebuild -project ios/copyPaste.xcodeproj -scheme ClipKit -configuration Debug -destination id=FBAE6ACF-5FEA-427B-9938-FB7EF5D68D1A -derivedDataPath /private/tmp/clipkit-growth-build -parallel-testing-enabled NO -only-testing:ClipKitUITests/KeyboardConnectionUITests test CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO`。端末名は `ClipKit-Growth` 接頭辞が必要。通常CI端末ではこの実接続テストをskipし、Settingsや履歴を変更しない。
 - 今回追加/変更対象のSwiftLintはerror0・warning15、git diff --check成功。初期55ファイルの既存差分と未追跡ファイルは保全。
+
+## 継続修正の反映と全体CI
+- 継続修正SHA: `7ac5c64c002733068a22c3f40dc0b4b4ecdc0424`、mainへpush済み。今回の10ファイルのみ、既存55ファイルの差分は完全一致で保全。
+- 前回main `44e08c3` の[通常CI](https://github.com/entaku0818/copyPaste/actions/runs/48070580971)・[iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48070580865)は両方completed/successを回収。iOS: 単体312件（skip1）、UI10件（skip5）、失敗0。起動matrix318/318とカテゴリCRUDのUIも成功。
+- 前回CIを途中キャンセルせず最終成功・artifactアップロード・後処理まで待ってから修正をpush。修正コミットのCIは別途結果を確認する。
+
+- `7ac5c64` の[通常CI](https://github.com/entaku0818/copyPaste/actions/runs/48077290370)はcompleted/success。 [iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48077290565)は実行中。ローカルの実接続成功と全体CIを別々に記録する。
+- 保存・移行の範囲: CoreDataスキーマ変更を伴わない追加メタデータ方式。既存ID・画像・お気に入り・ゴミ箱の保存前後保持と旧Codable互換を確認。複数実機でのCloudKit実同期の再試験は今回未実施（実機未接続）、既存の同期・移行実装は無変更。
+
+## 計測追加（本人指示「あと計測も」）
+- 計測実装・イベント表・ファネル・同意移行・受信確認範囲は [feature-analytics](2026-12-08-feature-analytics.md)。新SDKなし、拡張Firebaseなし、自由文/URL/画像/カテゴリ名/タグ/キーワード/保存UUIDなし。
+- 最新ローカル検証は関連単体36件＋実拡張UI1件成功。SDK bridge spyと実受信は区別し、DebugView受信は未確認。
+- 本人の優先指示により長時間の全体CI完了待ちは終了し、既存runは停止せず状態を記録。7ac5c64の通常CIはsuccess、iOS CIはbuild success・test in_progress（23:22〜時点）。追加pushで既存CIを自動キャンセルしないようiOS concurrencyを待機方式へ変更、テスト内容/ゲートは維持。

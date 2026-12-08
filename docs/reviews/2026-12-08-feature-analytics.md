@@ -1,0 +1,49 @@
+# ClipKit 機能計測 — 2026-12-08
+
+## 結果
+カテゴリ・分類・関連候補・URL挿入要求・画像コピーの固定イベントを既存Firebase Analytics経路へ統合。拡張にはFirebaseを追加せず、同意付きApp Groupキューを本体が回収する。関連単体36件と署名付き実拡張UI1件は成功。DebugView/GA4での実受信は未確認。公開・審査提出・ポリシー配信なし。
+
+## イベント表
+全イベント共通のカスタム属性は `source=app|keyboard`、`schema_version=2`、`queue_age_bucket=sameMinute|underHour|underDay|older`。以下の追加属性もすべて閉じたenumで、自由文を受け付けない。
+
+| イベント | 発火点 | 固定属性・意味 |
+| --- | --- | --- |
+| `content_category_action` | 追加/編集/上下移動/削除の保存結果 | `action=added|edited|reordered|deleted`, `level=root|subcategory`, `outcome=success|failure` |
+| `content_classification` | 手動割当・未分類・自動へ戻す操作の保存結果 | `mode=manual|unclassified|automatic`, `outcome=success|failure` |
+| `content_auto_classification` | 履歴/カテゴリ変更後の自動分類状態 | `classified_bucket`, `unclassified_bucket`。各 `none|one|twoToFive|sixOrMore`。新規分類件数ではなく観測した状態 |
+| `related_tab_viewed` | 関連タブへの明示切替/関連表示中の拡張再表示 | 固定の閲覧イベント。SwiftUI body再描画・入力キー毎には送らない |
+| `related_results` | 関連表示中の結果状態 | `result_bucket=none|one|twoToFive|sixOrMore`, `outcome=success|noContext|loadFailed`。件数は画面へ提示する上限適用後の候補数 |
+| `related_url_action` | 関連URLの選択とinsertText呼出し | `action=selected|insertRequested`, `outcome=requested`。通常タップとURL変換メニュー。void APIの要求でありホスト挿入成功の確認ではない |
+| `related_image_copy` | 関連画像のコピー処理 | `outcome=success|denied|readFailed|invalid|failure`。successは自分が書いたPNGのペーストボード読戻し一致。ホスト貼付け成功はイベント化しない |
+| `keyboard_history_load_failed` | 共有履歴の読込失敗 | `outcome=loadFailed`。エラーメッセージやパスは含めない |
+
+既存 `keyboard_snippet_insert_requested` は集計回数と従来schema_version=1の意味を維持し、新しい候補イベントへ二重計上しない。キュー保存ファイルのschema=2とは別。
+
+## プライバシー・同意・キュー
+- 入力文/選択文、URL、画像、タイトル、自由カテゴリ名、タグ、キーワード、保存項目UUID、入力先アプリ、エラーメッセージはカスタムイベント・キューへ渡さない。固定enum、source、発生時刻のローカル分単位値と試行回数だけを保存する。発生時刻そのものは送信しない。
+- Firebase標準のアプリ/端末情報・アプリインスタンス識別子は既存SDKに付随し得る。匿名計測とは呼ばない。新しい保存UUIDや独自ユーザーIDは送らない。
+- 初期OFF。旧v1の同意は「定型文回数のみ」の範囲だったため、v2移行時にOFFへ戻し、未送信診断だけを破棄して再同意を要求。履歴/カテゴリ/課金データは移行・破棄しない。
+- 設定の説明を範囲拡張に合わせ、日英の専用 `FeatureMeasurement.strings` を追加。既存の53言語Localizable未コミット差分は変更しない。他言語の新説明は英語fallback。
+- OSファイルロック＋プロセス内ロックで同意・キュー・排出を同じトランザクションにする。最大100件、満杯では最古を破棄、7日超を失効。ローカルadapterが「SDKへ渡せなかった」と返す場合は最大3回の送信試行。SDK未準備では保持。
+- SDK呼出し前にclaimを保存し、受理済みの再排出を防ぐ。クラッシュ等では欠損し得るbest effort。Firebase.logEventは配信ackを返さず、SDKへ渡した後のネットワーク再送はFirebase側の処理。ローカルキューの受付成功を実受信とは扱わない。
+- OFFで未送信キュー/定型文回数を消去。排出と撤回の競合をロックで遮断。Firebaseの静的収集停止フラグでも新計測を停止・破棄。SDKへ既に渡した過去イベントの撤回はしない。既存app_open等の別経路は変更しない。
+- Full Access=falseでは共有キューへの書込自体を拒否。画像拒否は型付き計測要求を出すが、この条件ではGAへ送れない。DEBUGのキュー状態 `fullAccessDenied` でのみ観測でき、拒否率をGAだけで算出できない。App Group unavailableもローカル `unavailable` で、送信成功や件数を偽装しない。
+- 関連結果は同じbucket/outcomeを1表示activation内で抑止し、キューでも同じ固定状態を分単位で集約。自動分類はローカルの内容/分類snapshot変更時だけ集計し、再描画・favorite・履歴の並び順変更だけでは再計上しない。snapshotのUUID/内容は送らない。再同意でdedupもリセット。
+- 本体ContentViewの起動/foregroundで拡張分を回収。本体のカテゴリ操作は同じ同意付きキュー経由で既存SDKへ渡す。送信時刻（GAのイベント時刻）を発生時刻とは呼ばず、遅延はqueue_age_bucketで区別。
+
+## ファネルの読み方
+1. `content_category_action`/`content_classification` のsuccess/failureで整理機能の利用と保存失敗を確認。
+2. `related_tab_viewed` → `related_results` の結果有無 → `related_url_action` のselected/insertRequested、または `related_image_copy` successを機能利用の概況として見る。
+3. bucket集約・同意対象・Full Access・キュー欠損・遅延があるので、イベント総数を厳密な一対一CVRへ変換しない。同じ保存項目の再利用回数はUUIDを送らないため測れない。反復する機能利用の集計として読む。
+4. URL requestedや画像copy successをホスト貼付け成功へ読み替えない。通常の文字欄と画像対応欄の差、拒否/未取得の欠測を含む。未公開版なので実ユーザー効果・DL改善は未評価。
+
+## 検証と受信確認範囲
+- `/private/tmp/clipkit-feature-analytics-final.xcresult` / 同 `.log`: Debugアプリ＋拡張の署名付きbuild/test成功。
+- 単体36件成功: キュー/同意/移行/上限/7日期限/3試行/排出重複/撤回競合/破損/負の時刻、SDK bridge spy、停止フラグ、キーボードセッションspy、カテゴリ保存成功後の呼出し/保存失敗/分類mode/自由文非送信、既存分類・履歴保持。
+- 実際の拡張UI1件成功（約151秒）: 通常キーボード→ClipKit→候補、URL挿入、画像コピー読戻し→ホスト手動Paste、拒否、読込失敗/復旧、secure置換。これは同意OFFの機能回帰テストで、実キュー→Firebase受信確認を行ったものではない。
+- SDK bridgeのspyは固定イベント名/完全な固定属性・1回呼出しを検証。Firebase live adapterのコンパイル/既存SDK接続は確認したが、DebugView/GA4受信は未実施。利用可能なFirebaseコネクタにAnalytics/DebugView参照APIはなく、受信成功と記載しない。
+- App Privacy: 新しいカスタムデータ種別として本文/画像/URLは増やさないが、Usage Data / Product InteractionのAnalytics用途の範囲が増える。Firebase標準Identifiers/Device情報も確認が必要。既存 `docs/app-preview/international/PRIVACY-REVIEW.md` には12/3の公開ラベル不一致記録がある。現在のASC申告は今回取得・変更しておらず、整合済みとはしない。
+- `lp/privacy-policy.html` のローカル日英説明を更新。公開していない。将来配布前にASC申告と公開ポリシーを照合する。
+
+## CIと反映
+既存全体CIは停止しない。現在のworkflowは新pushで実行中CIをキャンセルする設定だったため、iOS CIの `cancel-in-progress` をfalseにし、既存実行を残して後続を待機させる。テスト内容・ゲート・self-hosted条件は維持。長時間完了待ちは今回しない。SHAとpush後の状態を追記する。

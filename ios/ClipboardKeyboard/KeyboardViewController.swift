@@ -43,6 +43,15 @@ class KeyboardViewController: UIInputViewController {
     private var clipboardItems: [ClipboardItem] = []
     private var snippets: [Snippet] = []
     private var isProUser = false
+    private lazy var featureMeasurement = KeyboardFeatureMeasurementSession { [weak self] event in
+        guard let self else { return .unavailable }
+        return KeyboardUsageCounter.shared.enqueue(event, source: .keyboard, hasFullAccess: self.hasFullAccess)
+    }
+    private var lastFeatureQueueStatus: String { featureMeasurement.lastQueueStatus?.rawValue ?? "not_requested" }
+#if DEBUG
+    private weak var contextDiagnosticLabel: UILabel?
+#endif
+
 
     // MARK: - Lifecycle
 
@@ -62,6 +71,7 @@ class KeyboardViewController: UIInputViewController {
         super.viewWillAppear(animated)
         updatePrimaryLanguage()
         checkProStatus()
+        if displayMode == .related { beginRelatedMeasurementActivation() }
         loadClipboardHistory()
         loadSnippets()
         refreshCards()
@@ -188,6 +198,7 @@ class KeyboardViewController: UIInputViewController {
         case 2: displayMode = .related
         default: displayMode = .history
         }
+        if displayMode == .related { beginRelatedMeasurementActivation() }
         if displayMode != .snippets { loadClipboardHistory() }
         else { refreshCards() }
     }
@@ -223,7 +234,8 @@ class KeyboardViewController: UIInputViewController {
         let before = proxy.documentContextBeforeInput.map { String($0.count) } ?? "nil"
         let after = proxy.documentContextAfterInput.map { String($0.count) } ?? "nil"
         let selected = proxy.selectedText.map { String($0.count) } ?? "nil"
-        label.text = "before=\(before) after=\(after) selected=\(selected) fullAccess=\(hasFullAccess)"
+        label.text = "before=\(before) after=\(after) selected=\(selected) fullAccess=\(hasFullAccess) queue=\(lastFeatureQueueStatus)"
+        contextDiagnosticLabel = label
         label.accessibilityIdentifier = "keyboard.contextDiagnostic"
         label.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
         label.numberOfLines = 0
@@ -261,18 +273,21 @@ class KeyboardViewController: UIInputViewController {
         let selected = textDocumentProxy.selectedText
         let context = selected?.isEmpty == false ? selected : textDocumentProxy.documentContextBeforeInput
         guard let context, !context.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            measureRelatedResult(count: 0, outcome: .noContext)
             showRelatedMessage(String(localized: "keyboard.related.noContext", defaultValue: "入力文脈を取得できません。単語を入力・選択して関連候補を開いてください。"))
             return
         }
         do {
             let catalog = try ContentCatalogStore().load()
             let matches = catalog.relatedItems(context: context, items: clipboardItems, limit: maxVisibleItems)
+            measureRelatedResult(count: matches.count, outcome: .success)
             guard !matches.isEmpty else {
                 showRelatedMessage(String(localized: "keyboard.related.empty", defaultValue: "関連するURL・画像はありません。アプリでカテゴリやキーワードを編集できます。"))
                 return
             }
             matches.forEach { stackView.addArrangedSubview(makeHistoryCard($0)) }
         } catch {
+            measureRelatedResult(count: 0, outcome: .loadFailed)
             showRelatedMessage(String(localized: "keyboard.related.loadFailed", defaultValue: "カテゴリを読み込めません。アプリで確認してください。"))
         }
     }
@@ -487,7 +502,13 @@ class KeyboardViewController: UIInputViewController {
                 image: UIImage(systemName: transform.systemImageName)
             ) { [weak self] _ in
                 guard let self else { return }
+                if self.displayMode == .related && item.type == .url {
+                    self.measureFeature(.relatedURL(action: .selected, outcome: .requested))
+                }
                 self.textDocumentProxy.insertText(transform.apply(to: sourceText))
+                if self.displayMode == .related && item.type == .url {
+                    self.measureFeature(.relatedURL(action: .insertRequested, outcome: .requested))
+                }
                 KeyboardLogger.log(.paste, "transform(\(transform.rawValue))")
             }
         }
@@ -514,6 +535,9 @@ class KeyboardViewController: UIInputViewController {
         guard let idStr = sender.accessibilityIdentifier,
               let uuid = UUID(uuidString: idStr),
               let item = clipboardItems.first(where: { $0.id == uuid }) else { return }
+        if displayMode == .related && item.type == .url {
+            measureFeature(.relatedURL(action: .selected, outcome: .requested))
+        }
         insertItem(item)
         KeyboardLogger.log(.paste, "\(item.type)")
     }
@@ -629,6 +653,32 @@ class KeyboardViewController: UIInputViewController {
         KeyboardLogger.log(.error, "openContainingApp: UIApplication not found in responder chain")
     }
 
+    // MARK: - Opt-in, content-free feature measurement
+
+    private func beginRelatedMeasurementActivation() {
+        featureMeasurement.activate()
+        updateMeasurementDiagnostic()
+    }
+
+    private func measureRelatedResult(count: Int, outcome: FeatureMeasurementEvent.Outcome) {
+        featureMeasurement.results(count: count, outcome: outcome)
+        updateMeasurementDiagnostic()
+    }
+
+    private func measureFeature(_ event: FeatureMeasurementEvent) {
+        featureMeasurement.action(event)
+        updateMeasurementDiagnostic()
+    }
+
+    private func updateMeasurementDiagnostic() {
+#if DEBUG
+        if let label = contextDiagnosticLabel {
+            let prefix = label.text?.components(separatedBy: " queue=").first ?? ""
+            label.text = prefix + " queue=" + lastFeatureQueueStatus
+        }
+#endif
+    }
+
     // MARK: - Clipboard History Load
 
     private func loadClipboardHistory() {
@@ -662,6 +712,8 @@ class KeyboardViewController: UIInputViewController {
                     guard self.historyLoadGeneration == generation else { return }
                     self.clipboardItems = []
                     self.historyLoadState = .failed
+                    self.measureFeature(.historyLoadFailed)
+                    if self.displayMode == .related { self.measureRelatedResult(count: 0, outcome: .loadFailed) }
                     KeyboardLogger.log(.error, "履歴読込失敗: \(error.localizedDescription)")
                     if self.displayMode != .snippets { self.refreshCards() }
                 }
@@ -700,6 +752,9 @@ class KeyboardViewController: UIInputViewController {
 
     private func showImageCopyNotice(_ message: String) {
         stackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
+#if DEBUG
+        addContextDiagnostic()
+#endif
         showRelatedMessage(message)
         UIAccessibility.post(notification: .announcement, argument: message)
     }
@@ -722,19 +777,38 @@ class KeyboardViewController: UIInputViewController {
             if let url = item.url {
                 KeyboardLogger.log(.paste, "url")
                 textDocumentProxy.insertText(url.absoluteString)
+                if displayMode == .related {
+                    // insertText returns void. This measures the request only,
+                    // never a successful insertion observed in the host.
+                    measureFeature(.relatedURL(action: .insertRequested, outcome: .requested))
+                }
             }
         case .image:
             // UITextDocumentProxy has no image insertion API. Copy only, then let
             // the user invoke Paste in a host that supports image attachments.
             guard hasFullAccess else {
+                if displayMode == .related { measureFeature(.relatedImage(.denied)) }
                 showImageCopyNotice(String(localized: "keyboard.image.fullAccess", defaultValue: "画像のコピーには設定でフルアクセスの許可が必要です。"))
                 return
             }
-            guard let source = item.imageData, let data = UIImage(data: source)?.pngData() else {
+            guard let source = item.imageData else {
+                if displayMode == .related { measureFeature(.relatedImage(.readFailed)) }
+                showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "画像を読み込めません。アプリで確認してください。"))
+                return
+            }
+            guard let data = UIImage(data: source)?.pngData() else {
+                if displayMode == .related { measureFeature(.relatedImage(.invalid)) }
                 showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "画像を読み込めません。アプリで確認してください。"))
                 return
             }
             UIPasteboard.general.setItems([["public.png": data]], options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(300)])
+            guard UIPasteboard.general.data(forPasteboardType: "public.png") == data else {
+                if displayMode == .related { measureFeature(.relatedImage(.failure)) }
+                showImageCopyNotice(String(localized: "keyboard.image.copyFailed", defaultValue: "画像をコピーできませんでした。アプリで確認してください。"))
+                return
+            }
+            // A verified pasteboard write is not an observed host paste.
+            if displayMode == .related { measureFeature(.relatedImage(.success)) }
             showImageCopyNotice(String(localized: "keyboard.image.copied", defaultValue: "画像をコピーしました。入力先で「貼り付け」を選んでください。画像非対応の入力欄には貼れません。"))
         case .file:
             if let fileName = item.fileName {
