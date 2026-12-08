@@ -31,10 +31,10 @@ final class ScreenshotRenderTests: XCTestCase {
         .widget,
     ]
 
-    func testRenderAllScreenshots() throws {
+    func testRenderAllScreenshots() async throws {
         for lang in AppLanguage.allCases {
             for screen in targetScreens {
-                let view = self.makeScreenshotView(screen: screen, language: lang)
+                let view = try await self.makeScreenshotView(screen: screen, language: lang)
                     .frame(width: logicalWidth, height: logicalHeight)
                 let filename = "\(lang.rawValue)_\(screen.rawValue).png"
                 try self.renderAndSave(view: view, filename: filename)
@@ -47,10 +47,10 @@ final class ScreenshotRenderTests: XCTestCase {
     private let iPadLogicalHeight: CGFloat = 1366
     private let iPadScale: CGFloat = 2.0
 
-    func testRenderIPadScreenshots() throws {
+    func testRenderIPadScreenshots() async throws {
         for lang in AppLanguage.allCases {
             for screen in targetScreens {
-                let view = self.makeScreenshotView(screen: screen, language: lang)
+                let view = try await self.makeScreenshotView(screen: screen, language: lang)
                     .frame(width: iPadLogicalWidth, height: iPadLogicalHeight)
                 let filename = "\(lang.rawValue)_ipad_\(screen.rawValue).png"
                 try self.renderAndSaveIPad(view: view, filename: filename)
@@ -60,11 +60,12 @@ final class ScreenshotRenderTests: XCTestCase {
 
     // MARK: - Private
 
-    private func makeScreenshotView(screen: ScreenshotScreen, language: AppLanguage) -> some View {
+    private func makeScreenshotView(screen: ScreenshotScreen, language: AppLanguage) async throws -> some View {
         let cap = screen.caption(language: language)
         let bg  = screen.screenshotBackground
+        let raw = try await nativeSnapshot(screen: screen, language: language)
         return AppStoreScreenshotView(caption: cap, background: bg) {
-            screenshotContent(for: screen, language: language)
+            Image(uiImage: raw).resizable().scaledToFill()
         }
     }
 
@@ -88,5 +89,30 @@ final class ScreenshotRenderTests: XCTestCase {
         }
         try pngData.write(to: outputDir.appendingPathComponent(filename))
         print("✓ \(filename): \(Int(uiImage.size.width * iPadScale))×\(Int(uiImage.size.height * iPadScale))px")
+    }
+    private func nativeSnapshot(screen: ScreenshotScreen, language: AppLanguage) async throws -> UIImage {
+        let size = CGSize(width: 430, height: 932)
+        let view = screenshotContent(for: screen, language: language)
+            .frame(width: size.width, height: size.height)
+            .environment(\.locale, Locale(identifier: language == .japanese ? "ja" : "en"))
+            .environment(\.colorScheme, .light)
+        let controller = UIHostingController(rootView: view)
+        let window = UIWindow(frame: CGRect(origin: .zero, size: size))
+        window.rootViewController = controller
+        window.overrideUserInterfaceStyle = .light
+        window.makeKeyAndVisible()
+        controller.view.frame = window.bounds
+        controller.view.setNeedsLayout()
+        controller.view.layoutIfNeeded()
+        try await Task.sleep(nanoseconds: 350_000_000)
+        controller.view.layoutIfNeeded()
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            controller.view.drawHierarchy(in: controller.view.bounds, afterScreenUpdates: true)
+        }
+        window.isHidden = true
+        return image
     }
 }
