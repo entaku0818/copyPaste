@@ -30,3 +30,17 @@
 
 /* Pro-only transforms in the long-press menu (issue #117) */
 "keyboard.transform.proOnly" = "Pro only · Tap to upgrade";
+
+/* Content-related suggestions and explicit image copy (growth MVP). */
+"keyboard.tab.related" = "Related";
+"keyboard.related.noContext" = "Input context is unavailable. Enter or select a word, then open Related.";
+"keyboard.related.empty" = "No related URLs or images. Edit categories and keywords in ClipKit.";
+"keyboard.related.loadFailed" = "Could not load categories. Open ClipKit to check them.";
+"keyboard.image.copy" = "Copy image";
+"keyboard.image.hint" = "After copying, use Paste in an app that supports images.";
+"keyboard.history.loading" = "Loading history…";
+"keyboard.history.loadFailed" = "Could not load history. Check ClipKit and Full Access settings, then select History or Related again.";
+"keyboard.image.fullAccess" = "Allow Full Access in Settings to copy images.";
+"keyboard.image.unavailable" = "Could not read this image. Open ClipKit to check it.";
+"keyboard.image.copyFailed" = "Could not copy this image. Open ClipKit to check it.";
+"keyboard.image.copied" = "Image copied. Choose Paste in the destination app. Fields that do not support images cannot paste it.";

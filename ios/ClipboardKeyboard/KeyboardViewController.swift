@@ -20,7 +20,7 @@ class KeyboardViewController: UIInputViewController {
     private let modeSegmentedControl = UISegmentedControl(items: [
         String(localized: "keyboard.tab.history", defaultValue: "履歴"),
         String(localized: "keyboard.tab.snippets", defaultValue: "定型文"),
-        String(localized: "keyboard.tab.related", defaultValue: "関連"),
+        String(localized: "keyboard.tab.related", defaultValue: "Related"),
     ])
 
     // MARK: - State
@@ -274,7 +274,7 @@ class KeyboardViewController: UIInputViewController {
         let context = selected?.isEmpty == false ? selected : textDocumentProxy.documentContextBeforeInput
         guard let context, !context.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             measureRelatedResult(count: 0, outcome: .noContext)
-            showRelatedMessage(String(localized: "keyboard.related.noContext", defaultValue: "入力文脈を取得できません。単語を入力・選択して関連候補を開いてください。"))
+            showRelatedMessage(String(localized: "keyboard.related.noContext", defaultValue: "Input context is unavailable. Enter or select a word, then open Related."))
             return
         }
         do {
@@ -282,13 +282,13 @@ class KeyboardViewController: UIInputViewController {
             let matches = catalog.relatedItems(context: context, items: clipboardItems, limit: maxVisibleItems)
             measureRelatedResult(count: matches.count, outcome: .success)
             guard !matches.isEmpty else {
-                showRelatedMessage(String(localized: "keyboard.related.empty", defaultValue: "関連するURL・画像はありません。アプリでカテゴリやキーワードを編集できます。"))
+                showRelatedMessage(String(localized: "keyboard.related.empty", defaultValue: "No related URLs or images. Edit categories and keywords in ClipKit."))
                 return
             }
             matches.forEach { stackView.addArrangedSubview(makeHistoryCard($0)) }
         } catch {
             measureRelatedResult(count: 0, outcome: .loadFailed)
-            showRelatedMessage(String(localized: "keyboard.related.loadFailed", defaultValue: "カテゴリを読み込めません。アプリで確認してください。"))
+            showRelatedMessage(String(localized: "keyboard.related.loadFailed", defaultValue: "Could not load categories. Open ClipKit to check them."))
         }
     }
 
@@ -446,8 +446,8 @@ class KeyboardViewController: UIInputViewController {
         case .image:
             iconImageView.image = UIImage(systemName: "photo")
             iconImageView.tintColor = KeyboardColor.badgeAmberFg
-            textLabel.text = String(localized: "keyboard.image.copy", defaultValue: "画像をコピー")
-            card.accessibilityHint = String(localized: "keyboard.image.hint", defaultValue: "コピー後、対応アプリの貼り付け操作が必要です")
+            textLabel.text = String(localized: "keyboard.image.copy", defaultValue: "Copy image")
+            card.accessibilityHint = String(localized: "keyboard.image.hint", defaultValue: "After copying, use Paste in an app that supports images.")
             if let thumbnail = item.thumbnail { iconImageView.image = thumbnail }
         case .file:
             iconImageView.image = UIImage(systemName: "doc")
@@ -727,9 +727,9 @@ class KeyboardViewController: UIInputViewController {
         case .loaded:
             return false
         case .loading:
-            showRelatedMessage(String(localized: "keyboard.history.loading", defaultValue: "履歴を読み込んでいます…"))
+            showRelatedMessage(String(localized: "keyboard.history.loading", defaultValue: "Loading history…"))
         case .failed:
-            showRelatedMessage(String(localized: "keyboard.history.loadFailed", defaultValue: "履歴を読み込めません。アプリとフルアクセス設定を確認し、履歴または関連タブを選び直してください。"))
+            showRelatedMessage(String(localized: "keyboard.history.loadFailed", defaultValue: "Could not load history. Check ClipKit and Full Access settings, then select History or Related again."))
         }
         return true
     }
@@ -788,28 +788,28 @@ class KeyboardViewController: UIInputViewController {
             // the user invoke Paste in a host that supports image attachments.
             guard hasFullAccess else {
                 if displayMode == .related { measureFeature(.relatedImage(.denied)) }
-                showImageCopyNotice(String(localized: "keyboard.image.fullAccess", defaultValue: "画像のコピーには設定でフルアクセスの許可が必要です。"))
+                showImageCopyNotice(String(localized: "keyboard.image.fullAccess", defaultValue: "Allow Full Access in Settings to copy images."))
                 return
             }
             guard let source = item.imageData else {
                 if displayMode == .related { measureFeature(.relatedImage(.readFailed)) }
-                showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "画像を読み込めません。アプリで確認してください。"))
+                showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "Could not read this image. Open ClipKit to check it."))
                 return
             }
             guard let data = UIImage(data: source)?.pngData() else {
                 if displayMode == .related { measureFeature(.relatedImage(.invalid)) }
-                showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "画像を読み込めません。アプリで確認してください。"))
+                showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "Could not read this image. Open ClipKit to check it."))
                 return
             }
             UIPasteboard.general.setItems([["public.png": data]], options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(300)])
             guard UIPasteboard.general.data(forPasteboardType: "public.png") == data else {
                 if displayMode == .related { measureFeature(.relatedImage(.failure)) }
-                showImageCopyNotice(String(localized: "keyboard.image.copyFailed", defaultValue: "画像をコピーできませんでした。アプリで確認してください。"))
+                showImageCopyNotice(String(localized: "keyboard.image.copyFailed", defaultValue: "Could not copy this image. Open ClipKit to check it."))
                 return
             }
             // A verified pasteboard write is not an observed host paste.
             if displayMode == .related { measureFeature(.relatedImage(.success)) }
-            showImageCopyNotice(String(localized: "keyboard.image.copied", defaultValue: "画像をコピーしました。入力先で「貼り付け」を選んでください。画像非対応の入力欄には貼れません。"))
+            showImageCopyNotice(String(localized: "keyboard.image.copied", defaultValue: "Image copied. Choose Paste in the destination app. Fields that do not support images cannot paste it."))
         case .file:
             if let fileName = item.fileName {
                 KeyboardLogger.log(.paste, "file")
