@@ -1,0 +1,31 @@
+Final related unit subset: /private/tmp/clipkit-connection-final9.xcresult
+Unit portion passed; the separate UI portion in that run exposed a test launch-argument issue, corrected and verified in final10.
+KEYBOARD_HOST_PROBE: image paste canPaste(itemProviders): UITextField=false, plain UITextView=false, rich UITextView=true; OS=27.0
+KEYBOARD_HOST_PROBE: window-attached rich UITextView paste: firstResponder=true, attachmentCount=1, attributedLength=1; OS=27.0; UIKit test host only, not a keyboard extension or third-party app
+KEYBOARD_HOST_PROBE: unattached proxy only: beforeIsNil=true, afterIsNil=true, selectionIsNil=false; OS=27.0; no real extension/host connection, no supported context-length claim
+Test Suite 'ClipKitTests.xctest' passed at 2026-12-08 22:52:45.117.
+	 Executed 87 tests, with 0 failures (0 unexpected) in 2.121 (2.155) seconds
+	 Executed 87 tests, with 0 failures (0 unexpected) in 2.121 (2.156) seconds
+
+Final real keyboard extension flow: /private/tmp/clipkit-connection-final10.xcresult
+Test Suite 'KeyboardConnectionUITests' started at 2026-12-08 22:55:15.554.
+Test Case '-[ClipKitUITests.KeyboardConnectionUITests testRealExtensionConnectionAndCandidates]' started.
+REAL_KEYBOARD_PROBE: normal input and real extension: before=8 after=nil selected=nil fullAccess=true, normalChars=8 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: history read failure clears stale candidates: before=47 after=nil selected=nil fullAccess=true, normalChars=47 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: 400 character host context: before=300 after=nil selected=nil fullAccess=true, normalChars=400 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: selected cafe: before=7 after=7 selected=4 fullAccess=true, normalChars=18 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: empty host context: before=nil after=nil selected=nil fullAccess=true, normalChars=0 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: extension copy and rich host manual paste: before=4 after=nil selected=nil fullAccess=true, normalChars=0 richChars=4 richAttachments=1 secureHost=false
+REAL_KEYBOARD_PROBE: Full Access denied: before=3 after=nil selected=nil fullAccess=false, normalChars=3 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: secure host uses system keyboard: extension absent, normalChars=3 richChars=3 richAttachments=0 secureHost=true
+Test Case '-[ClipKitUITests.KeyboardConnectionUITests testRealExtensionConnectionAndCandidates]' passed (158.145 seconds).
+Test Suite 'KeyboardConnectionUITests' passed at 2026-12-08 22:57:53.701.
+	 Executed 1 test, with 0 failures (0 unexpected) in 158.145 (158.148) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 158.145 (158.149) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 158.145 (158.150) seconds
+** TEST SUCCEEDED **
+
+Signed simulator build: CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO
+Installed App Group group.com.entaku.clipkit verified with simctl get_app_container groups.
+SwiftLint: 0 errors / 15 warnings. git diff --check: passed.
+Final harness state-during-update warnings: 0

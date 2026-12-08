@@ -1,10 +1,10 @@
 # ClipKit growth MVP — 2026-12-08
 
-## 最終結果
+## 最終結果（全体CI回収中）
 - カテゴリ・サブカテゴリ編集、ローカル自動分類／手動修正、キーボード入力関連候補を実装。
-- 最終Debugビルド（アプリ＋拡張）と関連単体87件成功。カテゴリ追加・改名・削除UIテスト1件成功。全iOS UIスイート、実機・実拡張での文脈長／他社ホストは未確認。
+- 最終Debugビルド（アプリ＋拡張）と関連単体87件成功。カテゴリ追加・改名・削除UIテスト1件成功。実拡張とDEBUG UIKitホストの接続フローも成功。全体iOS CIは回収継続中、実機・他社ホストは未確認。
 - 既存履歴・画像・お気に入り・ゴミ箱の保持、既存Codable、破損メタデータ非上書きを検証。既存CoreData/CloudKitスキーマと着手時差分55ファイルを保全。
-- 画像はリッチUITextViewへの添付1件を実測。キーボードからの画像直接挿入や全ホスト対応は主張しない。
+- 実際のキーボード拡張から画像をコピーし、リッチUITextView側のPasteで添付1件を実測。画像直接挿入や全ホスト対応は主張しない。
 - 関連候補はClipKitキーボードへ切替後に使用。分類は端末内のみ。外部AI追加・公開・審査提出なし。
 - 証跡: [検証ログ](2026-12-08-growth-verification.log)、[カテゴリ編集UI](2026-12-08-growth-categories.png)。
 
@@ -61,3 +61,42 @@
 - 着手時の追跡55ファイルの未コミット差分は退避パッチと完全一致、今回コミットに含まない。既存未追跡ファイルも保全。
 - push後の通常CI/iOS CIはローカル関連テストと別。現時点の状態は追記する。
 - 2026-12-08 22:28 JST確認: 実装SHAの[通常CI](https://github.com/entaku0818/copyPaste/actions/runs/48070473826)・[iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48070473698)ともin_progress。全体成功はまだ未確認。後続の記録コミットでもCIが再実行される。
+
+## 追加確認への対応（2026-12-08 継続中）
+- 依頼書末尾のClipKit追加確認を確認。通常入力→ClipKit切替→関連タブの範囲で、実際の拡張とホスト接続を検証する。
+- 既存差分を `/private/tmp/clipkit-growth-continuation-existing.patch` へ保全。
+- 専用の `ClipKit-Growth-Connection` / iOS27シミュレータを作成し、Settingsから実拡張を有効化するUIテストを準備。DEBUG専用の入力ホストと決定的な保存URL/画像fixtureを追加中。ユーザー端末・既存CI端末は変更しない。
+- 前回main `44e08c3` の通常CIは成功。iOS CIは現在build段階で実行中、完了結果を回収する。
+- 実機一覧をdevicectlで再確認。物理iPhoneはdisconnected/unavailableのため、この継続作業では専用シミュレータを使用。
+- Settings有効化テストの初回失敗は、GeneralがCellでなくButton、Add New Keyboardが省略記号なしのAddNewKeyboard識別子になったOS UI差分。実際の階層を確認して修正。通常ホストの起動・fixture保存・通常キーボードでの入力は確認済み。
+- 実際のキーボード選択メニューに `ClipboardKeyboard — ClipKit` が表示されることをホスト側で確認。選択項目はButtonではなくCellで、テストを修正。
+- 不具合修正: 拡張の履歴読込失敗がログのみで、以前読み込んだ候補を保持していた。loading/loaded/failedの明示状態、失敗時キャッシュ消去、古い非同期読込結果の無効化、履歴/関連タブ切替時の再読込を追加。
+- 専用DEBUGシミュレータに限って履歴読込失敗を注入する回帰検証を用意。通常ビルド・任意の端末では有効化されない。
+- 実拡張接続の初回観測: `before=8 after=nil selected=nil fullAccess=true`（通常UITextViewへ「カフェ cafe」と通常キーボードで入力）。未接続プロキシの代用品ではなく、OSのキーボードメニューから選択した実際のClipboardKeyboard拡張の診断表示で確認。
+- 署名なし（CI用CODE_SIGNING_ALLOWED=NO）ではApp Group登録がなく、ホストと拡張が別の保存領域を読んでいた。実接続用にアドホック署名したsimulator buildへ切替。simctlで `group.com.entaku.clipkit` の共有コンテナ登録を確認済み。CIのビルド成功だけで共有接続を確認済みとはしない。
+- App Group未取得時にキーボードが空のプライベート履歴へ黙ってフォールバックしないよう、読込前のコンテナ確認を追加。失敗は明示エラーとして扱う。全体のPersistenceControllerや既存履歴モデル／移行処理には変更なし。
+
+
+## 追加確認の実接続結果（署名付き / iOS 27.0）
+OSのキーボード選択メニューから起動した実際のClipboardKeyboard拡張と、ClipKitのDEBUG専用UIKitホストを接続。プロキシを差し替えるモックではない。`/private/tmp/clipkit-connection-final10.xcresult` の最終一連テスト成功（1件、158秒、2026-12-08 22:57 JST）。
+
+| 確認対象 | 実測・結果 |
+| --- | --- |
+| 通常入力→切替→関連候補 | 通常キーボードでcafeを入力、OSメニューでClipKitを選択。保存URL・画像を提示、URLを実ホストへ挿入 |
+| 長い文脈 | ホスト400文字に対しbefore=300、after=nil、selected=nil。照合は取得片の末尾160文字のみ。300文字を全OS/ホストの保証値とはしない |
+| 選択文字 | before=7 / after=7 / selected=4。「cafe」を保存URLで置換し、前後のprefix/suffix保持をアサート |
+| 空文脈 | before=nil / after=nil / selected=nil。候補なし案内、URL候補なし |
+| 読込失敗・復旧 | 実拡張で履歴読込エラーを注入。既存候補が消え、エラー表示。復旧してタブ再選択で再表示 |
+| 画像 | Full Access=trueで候補画像をコピー。実ホスト側のPasteでNSTextAttachment=1。コピーだけで直接画像挿入とは扱わない |
+| Full Access拒否 | Settingsで実際にオフ、拡張診断fullAccess=false。画像候補選択でコピーを拒否し、フルアクセス案内を表示 |
+| secure入力欄 | 実UITextField.isSecureTextEntry=true。ClipKit UIは消え、システムキーボードに置換 |
+| 片付け | 固定fixture2件とその分類だけを削除、既存履歴を全消去する処理なし |
+
+- サンプルPNG・通常/リッチ/secureのUIKitホストについての結果。実機、他社アプリ、電話入力欄、大容量画像、各OS版の許否は未確認。
+- 検証ホスト・失敗注入はDEBUGかつsimulator、`ClipKit-Growth`接頭辞の専用端末と明示起動引数でのみ有効。Release/実機では含まれない。CloudKitを起動引数でdisabledにしてfixtureを端末間同期させない。
+- 設定変更でOSがアプリを起動引数なしで再起動するケースを観測したため、UIテストはSettings復帰後に検証引数付きで明示再起動する。通常キーボードを明示選択してから入力し、切替導線を検証する。
+- 最終差分の関連単体87件は再成功（final9のunit部分）。同実行のUI部分は権限変更後の検証引数消失で失敗し、明示再起動に修正後のfinal10で実接続フローが成功。DEBUGホストの状態更新警告も非同期反映へ修正し、最終ログでは該当警告0件。
+
+- 最終実測証跡: [抜粋ログ](2026-12-08-keyboard-connection-verification.log)、[入力→実拡張の候補](2026-12-08-keyboard-related.png)、[読込失敗時の表示](2026-12-08-keyboard-read-error.png)、[拡張コピー→ホストPaste](2026-12-08-keyboard-image-paste.png)、[secure入力での置換](2026-12-08-keyboard-secure.png)。
+- 再現コマンド（専用sim作成・起動後）: `xcodebuild -project ios/copyPaste.xcodeproj -scheme ClipKit -configuration Debug -destination id=FBAE6ACF-5FEA-427B-9938-FB7EF5D68D1A -derivedDataPath /private/tmp/clipkit-growth-build -parallel-testing-enabled NO -only-testing:ClipKitUITests/KeyboardConnectionUITests test CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO`。端末名は `ClipKit-Growth` 接頭辞が必要。通常CI端末ではこの実接続テストをskipし、Settingsや履歴を変更しない。
+- 今回追加/変更対象のSwiftLintはerror0・warning15、git diff --check成功。初期55ファイルの既存差分と未追跡ファイルは保全。

@@ -4,6 +4,9 @@ import ComposableArchitecture
 public struct ContentView: View {
     let store: StoreOf<ClipboardHistoryFeature>
     @State private var selectedTab = 1
+#if DEBUG && targetEnvironment(simulator)
+    @State private var showKeyboardConnectionVerification = KeyboardConnectionVerificationView.isEnabled
+#endif
     @StateObject private var pipManager = PiPManager.shared
     @StateObject private var pipLaunchRequest = PiPLaunchRequest.shared
 
@@ -73,6 +76,12 @@ public struct ContentView: View {
         } message: {
             Text("pip.startFailureHelp")
         }
+#if DEBUG && targetEnvironment(simulator)
+        .fullScreenCover(isPresented: $showKeyboardConnectionVerification) {
+            KeyboardConnectionVerificationView()
+                .interactiveDismissDisabled()
+        }
+#endif
         .tint(ClipKitColor.indigo)
         .onChange(of: selectedTab) { _, _ in
             store.send(.tabChanged)

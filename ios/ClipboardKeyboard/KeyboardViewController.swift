@@ -33,6 +33,13 @@ class KeyboardViewController: UIInputViewController {
     }
 
     private var displayMode: DisplayMode = .history
+    private enum HistoryLoadState {
+        case loading
+        case loaded
+        case failed
+    }
+    private var historyLoadState: HistoryLoadState = .loading
+    private var historyLoadGeneration = UUID()
     private var clipboardItems: [ClipboardItem] = []
     private var snippets: [Snippet] = []
     private var isProUser = false
@@ -106,6 +113,7 @@ class KeyboardViewController: UIInputViewController {
         ])
 
         // 履歴/定型文の切り替え
+        modeSegmentedControl.accessibilityIdentifier = "keyboard.mode"
         modeSegmentedControl.selectedSegmentIndex = 0
         modeSegmentedControl.selectedSegmentTintColor = .systemBackground
         modeSegmentedControl.setTitleTextAttributes([.foregroundColor: KeyboardColor.indigo], for: .selected)
@@ -180,7 +188,8 @@ class KeyboardViewController: UIInputViewController {
         case 2: displayMode = .related
         default: displayMode = .history
         }
-        refreshCards()
+        if displayMode != .snippets { loadClipboardHistory() }
+        else { refreshCards() }
     }
 
     /// 無料版は直近3件＋アップグレードカード、Proは10件表示
@@ -193,6 +202,9 @@ class KeyboardViewController: UIInputViewController {
     private func refreshCards() {
         // 既存のカードを削除
         stackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
+#if DEBUG
+        addContextDiagnostic()
+#endif
 
         switch displayMode {
         case .history:
@@ -204,7 +216,24 @@ class KeyboardViewController: UIInputViewController {
         }
     }
 
+#if DEBUG
+    private func addContextDiagnostic() {
+        let label = UILabel()
+        let proxy = textDocumentProxy
+        let before = proxy.documentContextBeforeInput.map { String($0.count) } ?? "nil"
+        let after = proxy.documentContextAfterInput.map { String($0.count) } ?? "nil"
+        let selected = proxy.selectedText.map { String($0.count) } ?? "nil"
+        label.text = "before=\(before) after=\(after) selected=\(selected) fullAccess=\(hasFullAccess)"
+        label.accessibilityIdentifier = "keyboard.contextDiagnostic"
+        label.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
+        label.numberOfLines = 0
+        label.widthAnchor.constraint(equalToConstant: 130).isActive = true
+        stackView.addArrangedSubview(label)
+    }
+#endif
+
     private func refreshHistoryCards() {
+        guard showHistoryLoadStateIfNeeded() == false else { return }
         if clipboardItems.isEmpty {
             let label = UILabel()
             label.text = String(localized: "keyboard.history.empty")
@@ -226,6 +255,7 @@ class KeyboardViewController: UIInputViewController {
     // MARK: - Input-related URL / image suggestions
 
     private func refreshRelatedCards() {
+        guard showHistoryLoadStateIfNeeded() == false else { return }
         // Read only the selection or nearby preceding fragment supplied by the host.
         // Do not persist, log or transmit any proxy text. No full-document access is assumed.
         let selected = textDocumentProxy.selectedText
@@ -249,6 +279,7 @@ class KeyboardViewController: UIInputViewController {
 
     private func showRelatedMessage(_ message: String) {
         let label = UILabel()
+        label.accessibilityIdentifier = "keyboard.message"
         label.text = message
         label.textColor = .secondaryLabel
         label.font = .preferredFont(forTextStyle: .caption1)
@@ -601,19 +632,54 @@ class KeyboardViewController: UIInputViewController {
     // MARK: - Clipboard History Load
 
     private func loadClipboardHistory() {
+        let generation = UUID()
+        historyLoadGeneration = generation
+        historyLoadState = .loading
+        if displayMode != .snippets { refreshCards() }
         Task {
             do {
+#if DEBUG && targetEnvironment(simulator)
+                if ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"]?.hasPrefix("ClipKit-Growth") == true,
+                   SharedConstants.sharedDefaults?.bool(forKey: "keyboardVerification.forceHistoryFailure") == true {
+                    throw CocoaError(.fileReadUnknown)
+                }
+#endif
+                // A missing App Group must not silently open an empty private store.
+                guard FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: SharedConstants.appGroupID) != nil else {
+                    throw CocoaError(.fileReadNoPermission)
+                }
                 let items = try await ClipboardStorageManager.shared.load()
                 await MainActor.run {
+                    guard self.historyLoadGeneration == generation else { return }
                     self.clipboardItems = items
+                    self.historyLoadState = .loaded
                     if self.displayMode != .snippets {
                         self.refreshCards()
                     }
                 }
             } catch {
-                KeyboardLogger.log(.error, "履歴読込失敗: \(error.localizedDescription)")
+                await MainActor.run {
+                    guard self.historyLoadGeneration == generation else { return }
+                    self.clipboardItems = []
+                    self.historyLoadState = .failed
+                    KeyboardLogger.log(.error, "履歴読込失敗: \(error.localizedDescription)")
+                    if self.displayMode != .snippets { self.refreshCards() }
+                }
             }
         }
+    }
+
+    /// Keep load failure distinct from an empty history or a valid query with no match.
+    private func showHistoryLoadStateIfNeeded() -> Bool {
+        switch historyLoadState {
+        case .loaded:
+            return false
+        case .loading:
+            showRelatedMessage(String(localized: "keyboard.history.loading", defaultValue: "履歴を読み込んでいます…"))
+        case .failed:
+            showRelatedMessage(String(localized: "keyboard.history.loadFailed", defaultValue: "履歴を読み込めません。アプリとフルアクセス設定を確認し、履歴または関連タブを選び直してください。"))
+        }
+        return true
     }
 
     private func loadSnippets() {
