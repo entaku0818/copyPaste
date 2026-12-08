@@ -2,6 +2,45 @@ import XCTest
 @testable import ClipKit
 
 final class ContentCatalogTests: XCTestCase {
+    private func catalogBundle(_ language: String) throws -> Bundle {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: language, withExtension: "lproj"))
+        return try XCTUnwrap(Bundle(url: url))
+    }
+
+    func testBuiltInDisplayNamesTranslateWithoutChangingPersistedCategory() throws {
+        let english = try catalogBundle("en")
+        let japanese = try catalogBundle("ja")
+        let category = try XCTUnwrap(ContentCatalog.initialCategories.first { $0.id == "places" })
+        let before = try JSONEncoder().encode(category)
+        XCTAssertEqual(category.localizedDisplayName(bundle: english), "Shops and places")
+        XCTAssertEqual(category.localizedDisplayName(bundle: japanese), "お店・場所")
+        XCTAssertEqual(category.name, "お店・場所")
+        XCTAssertEqual(try JSONDecoder().decode(ContentCategory.self, from: before), category)
+    }
+
+    func testCustomAndRenamedBuiltInNamesRemainUserOwnedAcrossLanguages() throws {
+        let english = try catalogBundle("en")
+        let japanese = try catalogBundle("ja")
+        for category in [
+            ContentCategory(id: "custom", name: "旅行メモ", keywords: []),
+            ContentCategory(id: "places", name: "いつものお店", keywords: [])
+        ] {
+            XCTAssertEqual(category.localizedDisplayName(bundle: english), category.name)
+            XCTAssertEqual(category.localizedDisplayName(bundle: japanese), category.name)
+            XCTAssertEqual(category.nameAfterEditing(category.name, bundle: english), category.name)
+        }
+    }
+
+    func testSavingUneditedTranslatedNameKeepsCanonicalValueAndExplicitRenamePersists() throws {
+        let english = try catalogBundle("en")
+        var catalog = ContentCatalog()
+        let category = try XCTUnwrap(catalog.categories.first { $0.id == "places" })
+        catalog.renameCategory(id: category.id, name: category.nameAfterEditing(category.localizedDisplayName(bundle: english), bundle: english))
+        XCTAssertEqual(catalog.categories.first { $0.id == category.id }?.name, "お店・場所")
+        catalog.renameCategory(id: category.id, name: category.nameAfterEditing("My places", bundle: english))
+        XCTAssertEqual(catalog.categories.first { $0.id == category.id }?.name, "My places")
+    }
+
     func testUnknownRemainsUnclassifiedAndFormatDoesNotImplyMeaning() {
         let catalog = ContentCatalog()
         XCTAssertNil(catalog.category(for: ClipboardItem(url: URL(string: "https://example.com/abc")!)))

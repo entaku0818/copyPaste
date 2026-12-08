@@ -171,7 +171,7 @@ private struct ContentCategoryEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "catalog.save", defaultValue: "Save", table: "ContentCatalog")) {
                         model.update(event: { .category(action: category == nil ? .added : .edited, level: parentID == nil ? .root : .subcategory, outcome: $0) }) {
-                            if let category { $0.renameCategory(id: category.id, name: name == category.displayName ? category.name : name, keywords: catalogKeywords(keywords)) }
+                            if let category { $0.renameCategory(id: category.id, name: category.nameAfterEditing(name), keywords: catalogKeywords(keywords)) }
                             else { $0.addCategory(name: name, parentID: parentID, keywords: catalogKeywords(keywords)) }
                         }
                         if model.errorMessage == nil { dismiss() }

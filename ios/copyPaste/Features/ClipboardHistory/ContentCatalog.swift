@@ -9,21 +9,28 @@ struct ContentCategory: Codable, Equatable, Identifiable {
 
     /// Translate untouched built-ins at display time. Custom names remain user-owned data.
     /// Persistence and matching keep the original stable category IDs and canonical names.
-    var displayName: String {
+    var displayName: String { localizedDisplayName() }
+
+    func localizedDisplayName(bundle: Bundle = .main) -> String {
         switch (id, name) {
-        case ("places", "お店・場所"): return String(localized: "catalog.category.places", defaultValue: "Shops and places", table: "ContentCatalog")
-        case ("cafe", "カフェ"): return String(localized: "catalog.category.cafe", defaultValue: "Cafés", table: "ContentCatalog")
-        case ("restaurant", "レストラン"): return String(localized: "catalog.category.restaurant", defaultValue: "Restaurants", table: "ContentCatalog")
-        case ("products", "商品"): return String(localized: "catalog.category.products", defaultValue: "Products", table: "ContentCatalog")
-        case ("appliances", "家電"): return String(localized: "catalog.category.appliances", defaultValue: "Appliances", table: "ContentCatalog")
-        case ("articles", "記事・資料"): return String(localized: "catalog.category.articles", defaultValue: "Articles and resources", table: "ContentCatalog")
-        case ("technology", "技術記事"): return String(localized: "catalog.category.technology", defaultValue: "Technology articles", table: "ContentCatalog")
-        case ("works", "作品・イベント"): return String(localized: "catalog.category.works", defaultValue: "Works and events", table: "ContentCatalog")
-        case ("movies", "映画"): return String(localized: "catalog.category.movies", defaultValue: "Movies", table: "ContentCatalog")
-        case ("templates", "定型情報"): return String(localized: "catalog.category.templates", defaultValue: "Reusable information", table: "ContentCatalog")
-        case ("contact", "連絡先"): return String(localized: "catalog.category.contact", defaultValue: "Contacts", table: "ContentCatalog")
+        case ("places", "お店・場所"): return String(localized: "catalog.category.places", defaultValue: "Shops and places", table: "ContentCatalog", bundle: bundle)
+        case ("cafe", "カフェ"): return String(localized: "catalog.category.cafe", defaultValue: "Cafés", table: "ContentCatalog", bundle: bundle)
+        case ("restaurant", "レストラン"): return String(localized: "catalog.category.restaurant", defaultValue: "Restaurants", table: "ContentCatalog", bundle: bundle)
+        case ("products", "商品"): return String(localized: "catalog.category.products", defaultValue: "Products", table: "ContentCatalog", bundle: bundle)
+        case ("appliances", "家電"): return String(localized: "catalog.category.appliances", defaultValue: "Appliances", table: "ContentCatalog", bundle: bundle)
+        case ("articles", "記事・資料"): return String(localized: "catalog.category.articles", defaultValue: "Articles and resources", table: "ContentCatalog", bundle: bundle)
+        case ("technology", "技術記事"): return String(localized: "catalog.category.technology", defaultValue: "Technology articles", table: "ContentCatalog", bundle: bundle)
+        case ("works", "作品・イベント"): return String(localized: "catalog.category.works", defaultValue: "Works and events", table: "ContentCatalog", bundle: bundle)
+        case ("movies", "映画"): return String(localized: "catalog.category.movies", defaultValue: "Movies", table: "ContentCatalog", bundle: bundle)
+        case ("templates", "定型情報"): return String(localized: "catalog.category.templates", defaultValue: "Reusable information", table: "ContentCatalog", bundle: bundle)
+        case ("contact", "連絡先"): return String(localized: "catalog.category.contact", defaultValue: "Contacts", table: "ContentCatalog", bundle: bundle)
         default: return name
         }
+    }
+
+    /// Opening and saving an unchanged translated built-in must not rename it.
+    func nameAfterEditing(_ editedName: String, bundle: Bundle = .main) -> String {
+        editedName == localizedDisplayName(bundle: bundle) ? name : editedName
     }
 
 }
