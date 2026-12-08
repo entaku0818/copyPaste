@@ -1,0 +1,37 @@
+{
+  "source_commit": "79a896c8269bebb9f49bf9773934ff6ae4a16929",
+  "ipa_sha256": "ab541c08ebddf4b01b6e8b7039f912d07091a983a2c1e1749ea0819dbcd35dfb",
+  "codesign_verify_deep_strict": "passed",
+  "bundles": [
+    {
+      "bundle": "com.entaku.clipkit",
+      "version": "1.8.0",
+      "build": "49",
+      "app_groups": [
+        "group.com.entaku.clipkit"
+      ],
+      "get_task_allow": false,
+      "team": "4YZQY4C47E"
+    },
+    {
+      "bundle": "com.entaku.clipkit.ClipboardWidget",
+      "version": "1.8.0",
+      "build": "49",
+      "app_groups": [
+        "group.com.entaku.clipkit"
+      ],
+      "get_task_allow": false,
+      "team": "4YZQY4C47E"
+    },
+    {
+      "bundle": "com.entaku.clipkit.ClipboardKeyboard",
+      "version": "1.8.0",
+      "build": "49",
+      "app_groups": [
+        "group.com.entaku.clipkit"
+      ],
+      "get_task_allow": false,
+      "team": "4YZQY4C47E"
+    }
+  ]
+}

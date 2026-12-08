@@ -147,3 +147,17 @@ OSのキーボード選択メニューから起動した実際のClipboardKeyboa
 - AppleスクショreadbackのsourceFileChecksumとローカル画像のMD5は20/20一致。
 - 配布ソースのtracked iOSファイル366件が `79a896c` と完全一致、既存55 tracked差分の保存パッチも完全一致。配布アーカイブ中の展開更新で署名入力mtimeが変わったため途中ビルドを破棄し、ソースを固定して再実行（署名検査を緩和する設定は使用せず）。
 - 最新通常CI `48091867836` success。最新iOS CI `48091867746` pending、継続中の `48089408718` はBuild success / Test in progress。途中の待機runはGitHub concurrencyの待機入替でcancelled、実行中runは停止していない。機能・計測版 `84ef4ed` の全体成功と、最新翻訳版の待機状態は区別する。
+
+### 配布ビルドアップロード完了（2026-12-09 00:29 JST）
+
+固定ソース `79a896c` のRelease archive/export成功。IPAのdeep/strict codesign検証成功。本体・キーボード・ウィジェットはいずれも1.8.0 (49)、team 4YZQY4C47E、get-task-allow=false、共通App Group一致。アーカイブ済み実拡張のja/en/英語地域別4種の辞書を読み「関連」/「Related」を確認。altoolのUPLOAD SUCCEEDED（エラーなし）、Delivery UUID `397f4f2c-fa90-4ccb-b29e-47fc1bbd0c24`。Apple側のbuild一覧への出現/処理完了を待ち、未提出の状態。
+
+### Apple処理待ちで未提出（2026-12-09 00:48 JST）
+
+ビルド49はアップロード後約20分、Apple `buildUploads/397f4f2c-fa90-4ccb-b29e-47fc1bbd0c24` の正式状態が `PROCESSING` のまま（errors/warnings/infosいずれも空）。`/builds?filter[app]=6759832862&filter[version]=49` は0件で、審査版に選択できない。**審査提出は未完了**。アップロード成功を提出成功と扱わない。二重アップロードやビルド差替えはしない。
+
+完了済み: 1.8.0 MANUAL版作成、JA/EN等リリースノート/正確な審査手順、JA/EN×iPhone/iPadスクショ20枚COMPLETEかつchecksum一致、本人承認後のポリシー公開、現行App Privacy照合、日英ローカライズ修正、署名付きarchive/export/upload、既存55差分保全、main反映。残る外部条件はAppleのビルド処理完了。処理完了後、VALIDビルド49を版 `170666d5-614f-45e3-a574-c20d36291f77` に関連付け、MANUAL/画像COMPLETE/審査メモを再確認してreviewSubmissionへ提出し、WAITING_FOR_REVIEW等を読み戻す。
+
+通常CI最新 `79a896c` /48091867836 success。iOS全体は機能/計測版84ef4edと1.8.0番号更新版266558b（48089408718）がsuccess。最新翻訳版79a896c /48091867746はBuild success / Test in progressで、全体成功と断言しない。最新全体CIは状態記録で可という本人条件に従い、長時間の完了待ちは最終結果返却の条件にしない。App Store公開は未実行。
+
+補助提出スクリプト `/private/tmp/clipkit_submit_growth.py` は作成済みだが未実行。ビルドVALID/手動公開/画像20件COMPLETEの前提検査後に関連付け・提出を行う。再開時にはApple状態と最新CI失敗有無を再取得し、既存未完了reviewSubmissionがあれば重複作成しない。

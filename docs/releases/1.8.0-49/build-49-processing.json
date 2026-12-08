@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds?filter%5Bapp%5D=6759832862&filter%5Bversion%5D=49&limit=10"
+  },
+  "meta": {
+    "paging": {
+      "total": 0,
+      "limit": 10
+    }
+  }
+}

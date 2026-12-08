@@ -12,7 +12,7 @@
     "run": 48081414986,
     "result": "success"
   },
-  "submission": "not_submitted",
+  "submission": "not_submitted: Apple build upload still PROCESSING; build 49 is not yet selectable",
   "apple_api": "Recovered; 1.8.0 MANUAL created",
   "apple_ui": "Signed in; distribution/privacy displays 問題が発生しました。もう一度お試しください。",
   "privacy_hosting": "Explicit user approval obtained; deployed; public URL verified",
@@ -22,18 +22,21 @@
   "screenshot_count": 20,
   "screenshots_state": "COMPLETE",
   "privacy_declaration": "Product Interaction and Device ID analytics observed in current declaration",
-  "archive": "Rebuilding with corrected SPM cache path; final keyboard translation refresh still required",
+  "archive": "ARCHIVE SUCCEEDED",
   "normal_ci_latest": {
     "run": 48091867836,
     "result": "success"
   },
   "full_ios_ci_latest": {
     "run": 48091867746,
-    "result": "pending"
+    "result": "in_progress",
+    "build_step": "success",
+    "test_step": "in_progress"
   },
   "full_ios_ci_ongoing": {
     "run": 48089408718,
-    "state": "Test step in progress, Build passed"
+    "source_commit": "266558b",
+    "result": "success"
   },
   "screenshots_checksum_matches": 20,
   "category_regression_tests": {
@@ -46,5 +49,27 @@
   "ios_source_tree_matches_commit": {
     "files": 366,
     "mismatches": 0
-  }
+  },
+  "export": "EXPORT SUCCEEDED",
+  "upload": {
+    "result": "UPLOAD SUCCEEDED with no errors",
+    "delivery_uuid": "397f4f2c-fa90-4ccb-b29e-47fc1bbd0c24",
+    "completed_jst": "2026-12-09 00:28:57"
+  },
+  "apple_build_processing": {
+    "errors": [],
+    "warnings": [],
+    "infos": [],
+    "state": "PROCESSING"
+  },
+  "signature": {
+    "deep_strict_verify": "passed",
+    "app_group": "group.com.entaku.clipkit",
+    "all_three_bundles": "1.8.0 (49), distribution signing, get-task-allow false"
+  },
+  "keyboard_archived_resource_lookup": {
+    "ja": "関連",
+    "en/en-US/en-GB/en-CA/en-AU": "Related"
+  },
+  "processing_checked_at": "2026-12-08T15:48:16.894392+00:00"
 }
