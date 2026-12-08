@@ -30,3 +30,17 @@
 
 /* 長押し変換のPro限定（issue #117） */
 "keyboard.transform.proOnly" = "Pro限定・タップでアップグレード";
+
+/* Content-related suggestions and explicit image copy (growth MVP). */
+"keyboard.tab.related" = "関連";
+"keyboard.related.noContext" = "入力文脈を取得できません。単語を入力・選択して関連候補を開いてください。";
+"keyboard.related.empty" = "関連するURL・画像はありません。アプリでカテゴリやキーワードを編集できます。";
+"keyboard.related.loadFailed" = "カテゴリを読み込めません。アプリで確認してください。";
+"keyboard.image.copy" = "画像をコピー";
+"keyboard.image.hint" = "コピー後、対応アプリの貼り付け操作が必要です";
+"keyboard.history.loading" = "履歴を読み込んでいます…";
+"keyboard.history.loadFailed" = "履歴を読み込めません。アプリとフルアクセス設定を確認し、履歴または関連タブを選び直してください。";
+"keyboard.image.fullAccess" = "画像のコピーには設定でフルアクセスの許可が必要です。";
+"keyboard.image.unavailable" = "画像を読み込めません。アプリで確認してください。";
+"keyboard.image.copyFailed" = "画像をコピーできませんでした。アプリで確認してください。";
+"keyboard.image.copied" = "画像をコピーしました。入力先で「貼り付け」を選んでください。画像非対応の入力欄には貼れません。";
