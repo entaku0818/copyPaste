@@ -161,3 +161,15 @@ OSのキーボード選択メニューから起動した実際のClipboardKeyboa
 通常CI最新 `79a896c` /48091867836 success。iOS全体は機能/計測版84ef4edと1.8.0番号更新版266558b（48089408718）がsuccess。最新翻訳版79a896c /48091867746はBuild success / Test in progressで、全体成功と断言しない。最新全体CIは状態記録で可という本人条件に従い、長時間の完了待ちは最終結果返却の条件にしない。App Store公開は未実行。
 
 補助提出スクリプト `/private/tmp/clipkit_submit_growth.py` は作成済みだが未実行。ビルドVALID/手動公開/画像20件COMPLETEの前提検査後に関連付け・提出を行う。再開時にはApple状態と最新CI失敗有無を再取得し、既存未完了reviewSubmissionがあれば重複作成しない。
+
+## 審査提出完了（2026-12-09 朝）
+
+本人「審査提出して」で再開。Apple uploadはCOMPLETE、ビルド49はVALID/APP_STORE_ELIGIBLEへ進んでいた。
+- 1.8.0 (49)、App Store version `170666d5-614f-45e3-a574-c20d36291f77` を審査へ提出。
+- reviewSubmission `59f1da94-257e-42fd-ba8c-28f9440e3e03`。
+- 提出後の別GETで `WAITING_FOR_REVIEW` / `MANUAL` / 関連付けbuild49を確認。**公開は未実行**。
+- JA/ENスクショ20件COMPLETEを提出直前にも再確認。
+- 再開時に最新iOS全体CI48091867746のfailureを発見。ログ取得で失敗は旧ScreenshotRenderTestsの2件、Native NavigationStackをImageRendererで直接flattenする経路のSwiftUI fatal（`no current update to enqueue action to`）と特定。UI全体・カテゴリUIテストは0失敗。プロダクト修正ではなく旧撮影テストをnative UIWindow/UIHostingController snapshot→ImageRendererの方式へ修正。
+- 修正後ScreenshotRenderTests 2件＋GrowthScreenshotRenderTests 2件=4件すべて成功。ログ `/private/tmp/clipkit-screenshot-regression-fix.log`、xcresult `/private/tmp/clipkit-growth-build/Logs/Test/Test-ClipKit-2026.12.09_08-51-27-+0900.xcresult`。
+- テスト修正main `3f79b84`、配布ビルド49の製品コードは79a896cのままで変更なし。新通常CI48190940084/iOS全体CI48190939954は開始済み。全体再実行完了とは扱わず、本人の最新全体CIは状態記録で可という条件に従い結果返却。既存55ファイル差分の完全一致も再確認。
+- 提出証拠は `docs/releases/1.8.0-49/version-submitted.json`、`submitted-build.json`、`review-submission-readback.json`。

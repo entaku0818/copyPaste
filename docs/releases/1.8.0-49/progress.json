@@ -12,7 +12,7 @@
     "run": 48081414986,
     "result": "success"
   },
-  "submission": "not_submitted: Apple build upload still PROCESSING; build 49 is not yet selectable",
+  "submission": "WAITING_FOR_REVIEW",
   "apple_api": "Recovered; 1.8.0 MANUAL created",
   "apple_ui": "Signed in; distribution/privacy displays 問題が発生しました。もう一度お試しください。",
   "privacy_hosting": "Explicit user approval obtained; deployed; public URL verified",
@@ -29,9 +29,10 @@
   },
   "full_ios_ci_latest": {
     "run": 48091867746,
-    "result": "in_progress",
-    "build_step": "success",
-    "test_step": "in_progress"
+    "result": "failure",
+    "cause": "Old ScreenshotRenderTests flattened native SwiftUI view; two renderer crashes",
+    "fix_commit": "3f79b84",
+    "targeted_retest": "4 screenshot rendering tests passed; full rerun pending/in progress"
   },
   "full_ios_ci_ongoing": {
     "run": 48089408718,
@@ -57,10 +58,8 @@
     "completed_jst": "2026-12-09 00:28:57"
   },
   "apple_build_processing": {
-    "errors": [],
-    "warnings": [],
-    "infos": [],
-    "state": "PROCESSING"
+    "state": "COMPLETE",
+    "processingState": "VALID"
   },
   "signature": {
     "deep_strict_verify": "passed",
@@ -71,5 +70,8 @@
     "ja": "関連",
     "en/en-US/en-GB/en-CA/en-AU": "Related"
   },
-  "processing_checked_at": "2026-12-08T15:48:16.894392+00:00"
+  "processing_checked_at": "2026-12-08T15:48:16.894392+00:00",
+  "review_submission_id": "59f1da94-257e-42fd-ba8c-28f9440e3e03",
+  "submitted_checked_at": "2026-12-08T23:54:05.927803+00:00",
+  "published": false
 }

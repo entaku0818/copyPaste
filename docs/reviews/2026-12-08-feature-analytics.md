@@ -65,3 +65,7 @@ Apple一時障害解消後の認証済みApp Privacy画面では製品の操作�
 ### 1.8.0 (49) の配布ビルド
 
 署名付きarchive/export、IPA深い署名検証、App Group一致、App Store Connectアップロード成功。2026-12-09 00:48 JST時点でApple upload正式状態PROCESSING（エラー/警告0）、ビルド一覧49は未出現で**審査未提出**。追加計測の本番受信は依然未確認。最新通常CI success、最新版全体iOS CIはテスト実行中（それ以前の機能/計測・番号更新版は全体success）。
+
+### 審査提出完了（2026-12-09 朝）
+
+1.8.0 (49)を提出し、Apple APIでWAITING_FOR_REVIEW/MANUALを再取得。reviewSubmission `59f1da94-257e-42fd-ba8c-28f9440e3e03`。公開は未実行、Firebase新イベント実受信も未確認のまま。再開時の全体CI失敗は旧スクショ生成テスト2件の描画クラッシュで、テスト方式修正後4件の撮影テストが成功。計測/製品コードの配布ビルドは変更せず、新全体CI48190939954は再実行中として区別する。
