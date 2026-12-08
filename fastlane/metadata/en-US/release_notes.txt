@@ -1,1 +1,3 @@
-Improved clipboard history capture when copying multiple text items.
+Organize saved content with categories and subcategories. Add or edit categories and adjust classifications manually.
+After typing with your regular keyboard, switch to ClipKit to see related URL and image suggestions. Tap a URL to insert it, or copy an image and paste it into a supported app.
+Optional usage analytics now includes feature interactions without sending your saved or typed content.
