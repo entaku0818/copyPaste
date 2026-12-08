@@ -2,7 +2,8 @@ import Foundation
 import Darwin
 
 /// Content-free, opt-in diagnostics shared with the keyboard. Never accepts user text.
-/// A locked transaction owns consent + pending count; no per-user IDs or timestamps.
+/// A locked transaction owns consent + pending diagnostics; no user content or IDs.
+/// The occurrence minute stays local and only a coarse queue-age bucket is uploaded.
 final class KeyboardUsageCounter: @unchecked Sendable {
     static let shared = KeyboardUsageCounter(directory: FileManager.default
         .containerURL(forSecurityApplicationGroupIdentifier: SharedConstants.appGroupID))

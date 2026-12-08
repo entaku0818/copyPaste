@@ -46,4 +46,9 @@
 - `lp/privacy-policy.html` のローカル日英説明を更新。公開していない。将来配布前にASC申告と公開ポリシーを照合する。
 
 ## CIと反映
-既存全体CIは停止しない。現在のworkflowは新pushで実行中CIをキャンセルする設定だったため、iOS CIの `cancel-in-progress` をfalseにし、既存実行を残して後続を待機させる。テスト内容・ゲート・self-hosted条件は維持。長時間完了待ちは今回しない。SHAとpush後の状態を追記する。
+既存全体CIは停止しない。現在のworkflowは新pushで実行中CIをキャンセルする設定だったため、iOS CIの `cancel-in-progress` をfalseにし、既存実行を残して後続を待機させる。テスト内容・ゲート・self-hosted条件は維持。長時間完了待ちは今回しない。今回の実装SHAは `84ef4ed7f09ac27aee5f46a221b2e9bd528cee04`。既存差分55ファイルは完全一致で保全。
+
+
+- 実装commit [84ef4ed](https://github.com/entaku0818/copyPaste/commit/84ef4ed7f09ac27aee5f46a221b2e9bd528cee04) をmainへpush済み。
+- push後の[通常CI](https://github.com/entaku0818/copyPaste/actions/runs/48081414933)はin_progress、[新iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48081414986)はpending。既存 [7ac5c64 iOS CI](https://github.com/entaku0818/copyPaste/actions/runs/48077290565) はin_progressのまま保持され、キャンセルされていないことを23:26 JSTに確認。完了待ちは本人指示に従い行わない。
+- 検証抜粋: [feature-analytics-verification.log](2026-12-08-feature-analytics-verification.log)。後続のSHA/状態記録とコメント明確化だけのcommitは `[skip ci]` とし、既に待機中の実装CIを置き換えない。

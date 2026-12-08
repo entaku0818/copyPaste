@@ -23,3 +23,15 @@ Test Suite 'ClipKitUITests.xctest' passed at 2026-12-08 23:20:49.535.
 Test Suite 'Selected tests' passed at 2026-12-08 23:20:49.535.
 	 Executed 1 test, with 0 failures (0 unexpected) in 151.339 (151.344) seconds
 ** TEST SUCCEEDED **
+
+Real extension functional regression, diagnostics collection disabled by default:
+REAL_KEYBOARD_PROBE: normal input and real extension: before=8 after=nil selected=nil fullAccess=true queue=disabled, normalChars=8 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: history read failure clears stale candidates: before=47 after=nil selected=nil fullAccess=true queue=disabled, normalChars=47 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: 400 character host context: before=300 after=nil selected=nil fullAccess=true queue=disabled, normalChars=400 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: selected cafe: before=7 after=7 selected=4 fullAccess=true queue=disabled, normalChars=18 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: empty host context: before=nil after=nil selected=nil fullAccess=true queue=disabled, normalChars=0 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: extension copy and rich host manual paste: before=4 after=nil selected=nil fullAccess=true queue=suppressed, normalChars=0 richChars=4 richAttachments=1 secureHost=false
+REAL_KEYBOARD_PROBE: Full Access denied: before=3 after=nil selected=nil fullAccess=false queue=fullAccessDenied, normalChars=3 richChars=3 richAttachments=0 secureHost=false
+REAL_KEYBOARD_PROBE: secure host uses system keyboard: extension absent, normalChars=3 richChars=3 richAttachments=0 secureHost=true
+
+SDK live receipt: not verified; injected bridge/session spies verified.

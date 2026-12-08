@@ -113,3 +113,5 @@ OSのキーボード選択メニューから起動した実際のClipboardKeyboa
 - 計測実装・イベント表・ファネル・同意移行・受信確認範囲は [feature-analytics](2026-12-08-feature-analytics.md)。新SDKなし、拡張Firebaseなし、自由文/URL/画像/カテゴリ名/タグ/キーワード/保存UUIDなし。
 - 最新ローカル検証は関連単体36件＋実拡張UI1件成功。SDK bridge spyと実受信は区別し、DebugView受信は未確認。
 - 本人の優先指示により長時間の全体CI完了待ちは終了し、既存runは停止せず状態を記録。7ac5c64の通常CIはsuccess、iOS CIはbuild success・test in_progress（23:22〜時点）。追加pushで既存CIを自動キャンセルしないようiOS concurrencyを待機方式へ変更、テスト内容/ゲートは維持。
+
+- 計測追加SHA `84ef4ed7f09ac27aee5f46a221b2e9bd528cee04` をmainへ反映。旧7ac5c64 iOS CIは継続、新計測iOS CIはpending、通常CIはin_progress（23:26 JST）。本人指示どおり全体完了待ちをせず結果を返却。イベント表・検証・未確認事項はfeature-analytics記録を参照。
