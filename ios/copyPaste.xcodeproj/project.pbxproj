@@ -91,6 +91,7 @@
 				CoreData/PersistenceController.swift,
 				CoreData/SnippetEntity.swift,
 				Features/ClipboardHistory/ClipboardItem.swift,
+				Features/ClipboardHistory/ContentCatalog.swift,
 				Features/ClipboardHistory/ClipboardStorageManager.swift,
 				Features/ClipboardHistory/ItemCategory.swift,
 				Features/ClipboardHistory/SharedConstants.swift,

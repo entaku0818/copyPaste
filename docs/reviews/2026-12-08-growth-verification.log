@@ -1,0 +1,63 @@
+Final build and unit tests
+Test Suite 'Selected tests' started at 2026-12-08 22:27:08.498.
+Test Suite 'ClipKitTests.xctest' started at 2026-12-08 22:27:08.499.
+Test Suite 'ClipboardHistoryFeatureTests' started at 2026-12-08 22:27:08.499.
+Test Suite 'ClipboardHistoryFeatureTests' passed at 2026-12-08 22:27:09.636.
+	 Executed 66 tests, with 0 failures (0 unexpected) in 1.116 (1.137) seconds
+Test Suite 'ClipboardStorageManagerTests' started at 2026-12-08 22:27:09.636.
+Test Suite 'ClipboardStorageManagerTests' passed at 2026-12-08 22:27:09.678.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.040 (0.042) seconds
+Test Suite 'ContentCatalogHistoryPreservationTests' started at 2026-12-08 22:27:09.678.
+Test Suite 'ContentCatalogHistoryPreservationTests' passed at 2026-12-08 22:27:09.692.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Suite 'ContentCatalogTests' started at 2026-12-08 22:27:09.692.
+Test Suite 'ContentCatalogTests' passed at 2026-12-08 22:27:09.710.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.016 (0.018) seconds
+Test Suite 'KeyboardHostCapabilityTests' started at 2026-12-08 22:27:09.711.
+KEYBOARD_HOST_PROBE: image paste canPaste(itemProviders): UITextField=false, plain UITextView=false, rich UITextView=true; OS=27.0
+KEYBOARD_HOST_PROBE: window-attached rich UITextView paste: firstResponder=true, attachmentCount=1, attributedLength=1; OS=27.0; UIKit test host only, not a keyboard extension or third-party app
+KEYBOARD_HOST_PROBE: unattached proxy only: beforeIsNil=true, afterIsNil=true, selectionIsNil=false; OS=27.0; no real extension/host connection, no supported context-length claim
+Test Suite 'KeyboardHostCapabilityTests' passed at 2026-12-08 22:27:10.280.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.569 (0.570) seconds
+Test Suite 'ClipKitTests.xctest' passed at 2026-12-08 22:27:10.280.
+	 Executed 87 tests, with 0 failures (0 unexpected) in 1.753 (1.782) seconds
+Test Suite 'Selected tests' passed at 2026-12-08 22:27:10.281.
+	 Executed 87 tests, with 0 failures (0 unexpected) in 1.753 (1.782) seconds
+** TEST SUCCEEDED **
+Category UI verification before final keyword refinement
+Test Suite 'Selected tests' started at 2026-12-08 22:25:14.456.
+Test Suite 'ClipKitTests.xctest' started at 2026-12-08 22:25:14.456.
+Test Suite 'ClipboardHistoryFeatureTests' started at 2026-12-08 22:25:14.457.
+Test Suite 'ClipboardHistoryFeatureTests' passed at 2026-12-08 22:25:15.723.
+	 Executed 66 tests, with 0 failures (0 unexpected) in 1.244 (1.266) seconds
+Test Suite 'ClipboardStorageManagerTests' started at 2026-12-08 22:25:15.723.
+Test Suite 'ClipboardStorageManagerTests' passed at 2026-12-08 22:25:15.792.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.066 (0.068) seconds
+Test Suite 'ContentCatalogHistoryPreservationTests' started at 2026-12-08 22:25:15.792.
+Test Suite 'ContentCatalogHistoryPreservationTests' passed at 2026-12-08 22:25:15.810.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.017 (0.018) seconds
+Test Suite 'ContentCatalogTests' started at 2026-12-08 22:25:15.810.
+Test Suite 'ContentCatalogTests' passed at 2026-12-08 22:25:15.829.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds
+Test Suite 'KeyboardHostCapabilityTests' started at 2026-12-08 22:25:15.829.
+KEYBOARD_HOST_PROBE: image paste canPaste(itemProviders): UITextField=false, plain UITextView=false, rich UITextView=true; OS=27.0
+KEYBOARD_HOST_PROBE: window-attached rich UITextView paste: firstResponder=true, attachmentCount=1, attributedLength=1; OS=27.0; UIKit test host only, not a keyboard extension or third-party app
+KEYBOARD_HOST_PROBE: unattached proxy only: beforeIsNil=true, afterIsNil=true, selectionIsNil=false; OS=27.0; no real extension/host connection, no supported context-length claim
+Test Suite 'KeyboardHostCapabilityTests' passed at 2026-12-08 22:25:16.500.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.670 (0.671) seconds
+Test Suite 'ClipKitTests.xctest' passed at 2026-12-08 22:25:16.500.
+	 Executed 86 tests, with 0 failures (0 unexpected) in 2.014 (2.044) seconds
+Test Suite 'Selected tests' passed at 2026-12-08 22:25:16.501.
+	 Executed 86 tests, with 0 failures (0 unexpected) in 2.014 (2.045) seconds
+Test Suite 'Selected tests' started at 2026-12-08 22:25:21.739.
+Test Suite 'ClipKitUITests.xctest' started at 2026-12-08 22:25:21.740.
+Test Suite 'ContentCatalogUITests' started at 2026-12-08 22:25:21.740.
+Test Suite 'ContentCatalogUITests' passed at 2026-12-08 22:25:53.933.
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.171 (32.193) seconds
+Test Suite 'ClipKitUITests.xctest' passed at 2026-12-08 22:25:53.943.
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.171 (32.203) seconds
+Test Suite 'Selected tests' passed at 2026-12-08 22:25:53.945.
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.171 (32.207) seconds
+** TEST SUCCEEDED **
+
+SwiftLint: 0 errors, 20 warnings. UI launch matrix: all 53 app localizations. git diff --check: passed.

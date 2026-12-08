@@ -20,6 +20,7 @@ class KeyboardViewController: UIInputViewController {
     private let modeSegmentedControl = UISegmentedControl(items: [
         String(localized: "keyboard.tab.history", defaultValue: "履歴"),
         String(localized: "keyboard.tab.snippets", defaultValue: "定型文"),
+        String(localized: "keyboard.tab.related", defaultValue: "関連"),
     ])
 
     // MARK: - State
@@ -28,6 +29,7 @@ class KeyboardViewController: UIInputViewController {
     private enum DisplayMode {
         case history
         case snippets
+        case related
     }
 
     private var displayMode: DisplayMode = .history
@@ -52,6 +54,20 @@ class KeyboardViewController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         updatePrimaryLanguage()
+        checkProStatus()
+        loadClipboardHistory()
+        loadSnippets()
+        refreshCards()
+    }
+
+    override func textDidChange(_ textInput: UITextInput?) {
+        super.textDidChange(textInput)
+        if displayMode == .related { refreshCards() }
+    }
+
+    override func selectionDidChange(_ textInput: UITextInput?) {
+        super.selectionDidChange(textInput)
+        if displayMode == .related { refreshCards() }
     }
 
     /// The extension serves users in many languages, so report the host text
@@ -159,7 +175,11 @@ class KeyboardViewController: UIInputViewController {
     }
 
     @objc private func modeChanged(_ sender: UISegmentedControl) {
-        displayMode = sender.selectedSegmentIndex == 0 ? .history : .snippets
+        switch sender.selectedSegmentIndex {
+        case 1: displayMode = .snippets
+        case 2: displayMode = .related
+        default: displayMode = .history
+        }
         refreshCards()
     }
 
@@ -179,6 +199,8 @@ class KeyboardViewController: UIInputViewController {
             refreshHistoryCards()
         case .snippets:
             refreshSnippetCards()
+        case .related:
+            refreshRelatedCards()
         }
     }
 
@@ -199,6 +221,42 @@ class KeyboardViewController: UIInputViewController {
         if !isProUser && clipboardItems.count > maxVisibleItems {
             stackView.addArrangedSubview(makeUpgradeCard())
         }
+    }
+
+    // MARK: - Input-related URL / image suggestions
+
+    private func refreshRelatedCards() {
+        // Read only the selection or nearby preceding fragment supplied by the host.
+        // Do not persist, log or transmit any proxy text. No full-document access is assumed.
+        let selected = textDocumentProxy.selectedText
+        let context = selected?.isEmpty == false ? selected : textDocumentProxy.documentContextBeforeInput
+        guard let context, !context.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            showRelatedMessage(String(localized: "keyboard.related.noContext", defaultValue: "入力文脈を取得できません。単語を入力・選択して関連候補を開いてください。"))
+            return
+        }
+        do {
+            let catalog = try ContentCatalogStore().load()
+            let matches = catalog.relatedItems(context: context, items: clipboardItems, limit: maxVisibleItems)
+            guard !matches.isEmpty else {
+                showRelatedMessage(String(localized: "keyboard.related.empty", defaultValue: "関連するURL・画像はありません。アプリでカテゴリやキーワードを編集できます。"))
+                return
+            }
+            matches.forEach { stackView.addArrangedSubview(makeHistoryCard($0)) }
+        } catch {
+            showRelatedMessage(String(localized: "keyboard.related.loadFailed", defaultValue: "カテゴリを読み込めません。アプリで確認してください。"))
+        }
+    }
+
+    private func showRelatedMessage(_ message: String) {
+        let label = UILabel()
+        label.text = message
+        label.textColor = .secondaryLabel
+        label.font = .preferredFont(forTextStyle: .caption1)
+        label.adjustsFontForContentSizeCategory = true
+        label.numberOfLines = 0
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.widthAnchor.constraint(equalToConstant: 240).isActive = true
+        stackView.addArrangedSubview(label)
     }
 
     // MARK: - 定型文ビュー
@@ -342,7 +400,9 @@ class KeyboardViewController: UIInputViewController {
         case .image:
             iconImageView.image = UIImage(systemName: "photo")
             iconImageView.tintColor = KeyboardColor.badgeAmberFg
-            textLabel.text = String(localized: "item.image")
+            textLabel.text = String(localized: "keyboard.image.copy", defaultValue: "画像をコピー")
+            card.accessibilityHint = String(localized: "keyboard.image.hint", defaultValue: "コピー後、対応アプリの貼り付け操作が必要です")
+            if let thumbnail = item.thumbnail { iconImageView.image = thumbnail }
         case .file:
             iconImageView.image = UIImage(systemName: "doc")
             iconImageView.tintColor = .secondaryLabel
@@ -546,7 +606,7 @@ class KeyboardViewController: UIInputViewController {
                 let items = try await ClipboardStorageManager.shared.load()
                 await MainActor.run {
                     self.clipboardItems = items
-                    if self.displayMode == .history {
+                    if self.displayMode != .snippets {
                         self.refreshCards()
                     }
                 }
@@ -572,6 +632,12 @@ class KeyboardViewController: UIInputViewController {
         }
     }
 
+    private func showImageCopyNotice(_ message: String) {
+        stackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        showRelatedMessage(message)
+        UIAccessibility.post(notification: .announcement, argument: message)
+    }
+
     // MARK: - Insert
 
     private func insertItem(_ item: ClipboardItem) {
@@ -592,7 +658,18 @@ class KeyboardViewController: UIInputViewController {
                 textDocumentProxy.insertText(url.absoluteString)
             }
         case .image:
-            break
+            // UITextDocumentProxy has no image insertion API. Copy only, then let
+            // the user invoke Paste in a host that supports image attachments.
+            guard hasFullAccess else {
+                showImageCopyNotice(String(localized: "keyboard.image.fullAccess", defaultValue: "画像のコピーには設定でフルアクセスの許可が必要です。"))
+                return
+            }
+            guard let source = item.imageData, let data = UIImage(data: source)?.pngData() else {
+                showImageCopyNotice(String(localized: "keyboard.image.unavailable", defaultValue: "画像を読み込めません。アプリで確認してください。"))
+                return
+            }
+            UIPasteboard.general.setItems([["public.png": data]], options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(300)])
+            showImageCopyNotice(String(localized: "keyboard.image.copied", defaultValue: "画像をコピーしました。入力先で「貼り付け」を選んでください。画像非対応の入力欄には貼れません。"))
         case .file:
             if let fileName = item.fileName {
                 KeyboardLogger.log(.paste, "file")

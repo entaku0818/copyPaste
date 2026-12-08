@@ -4,9 +4,25 @@ import ComposableArchitecture
 struct ClipboardHistoryView: View {
     let store: StoreOf<ClipboardHistoryFeature>
     @State private var selectedItem: ClipboardItem?
+    @StateObject private var catalogModel = ContentCatalogViewModel()
+    @State private var showingCatalog = false
+    @State private var classifyingItem: ClipboardItem?
+    @State private var contentFilter: String?
+
+    private var visibleItems: [ClipboardItem] {
+        store.filteredItems.filter { item in
+            guard let contentFilter else { return true }
+            let category = catalogModel.catalog.category(for: item)
+            if contentFilter == "unclassified" { return category == nil }
+            return category?.id == contentFilter || category?.parentID == contentFilter
+        }
+    }
 
     var body: some View {
         List {
+            contentCategoryFilter
+                .listRowInsets(EdgeInsets())
+                .listRowSeparator(.hidden)
             // カテゴリフィルタ
             // NOTE: .safeAreaInset(edge: .top) + .searchable() の組み合わせは
             // 特定のiOSバージョンでnavigationTitleが描画されなくなる不具合があるため、
@@ -22,7 +38,7 @@ struct ClipboardHistoryView: View {
             // 検索結果件数
             if !store.searchText.isEmpty {
                 HStack {
-                    Text(String(format: String(localized: "search.results %lld"), Int64(store.filteredItems.count)))
+                    Text(String(format: String(localized: "search.results %lld"), Int64(visibleItems.count)))
                         .font(ClipKitFont.meta)
                         .foregroundColor(ClipKitColor.textSecondary)
                     Spacer()
@@ -36,9 +52,19 @@ struct ClipboardHistoryView: View {
                 .listRowSeparator(.hidden)
             }
 
-            ForEach(Array(store.filteredItems.enumerated()), id: \.element.id) { index, item in
-                ClipboardItemRow(item: item)
-                    .clipKitCardRow(.at(index, count: store.filteredItems.count))
+            ForEach(Array(visibleItems.enumerated()), id: \.element.id) { index, item in
+                VStack(alignment: .leading, spacing: 4) {
+                    ClipboardItemRow(item: item)
+                    Text(catalogModel.catalog.category(for: item)?.name ?? String(localized: "catalog.unclassified", defaultValue: "未分類"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                    .contextMenu {
+                        Button { classifyingItem = item } label: {
+                            Label(String(localized: "catalog.classify", defaultValue: "分類・キーワード"), systemImage: "folder")
+                        }
+                    }
+                    .clipKitCardRow(.at(index, count: visibleItems.count))
                     .onTapGesture {
                         if item.type == .image {
                             store.send(.showImagePreview(item))
@@ -58,6 +84,9 @@ struct ClipboardHistoryView: View {
                         .tint(item.isFavorite ? .gray : ClipKitColor.favorite)
                     }
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button { classifyingItem = item } label: {
+                            Label(String(localized: "catalog.classify", defaultValue: "分類・キーワード"), systemImage: "folder")
+                        }.tint(ClipKitColor.indigo)
                         Button(role: .destructive) {
                             if let index = store.items.firstIndex(where: { $0.id == item.id }) {
                                 store.send(.removeItems(IndexSet(integer: index)))
@@ -110,6 +139,11 @@ struct ClipboardHistoryView: View {
         .onAppear {
             store.send(.onAppear)
         }
+        .sheet(isPresented: $showingCatalog) { ContentCatalogView(model: catalogModel) }
+        .sheet(item: $classifyingItem) { ContentAssignmentView(model: catalogModel, item: $0) }
+        .onChange(of: catalogModel.catalog.categories) { _, categories in
+            if let contentFilter, contentFilter != "unclassified", !categories.contains(where: { $0.id == contentFilter }) { self.contentFilter = nil }
+        }
         .sheet(item: $selectedItem) { sheetItem in
             // store.items から最新の item を取得してDetail に渡す
             // （let item のままだと toggleFavorite 後に isFavorite が更新されない）
@@ -153,6 +187,28 @@ struct ClipboardHistoryView: View {
             }
         }
     }
+
+    private var contentCategoryFilter: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(String(localized: "catalog.title", defaultValue: "内容カテゴリ")).font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                Button(String(localized: "catalog.manage", defaultValue: "編集")) { showingCatalog = true }
+                    .accessibilityIdentifier("catalog.manage")
+            }.padding(.horizontal, ClipKitSpacing.screenPadding)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    CategoryChip(label: String(localized: "category.all"), icon: "tray.2", isSelected: contentFilter == nil) { contentFilter = nil }
+                    CategoryChip(label: String(localized: "catalog.unclassified", defaultValue: "未分類"), icon: "questionmark.folder", isSelected: contentFilter == "unclassified") { contentFilter = "unclassified" }
+                    ForEach(catalogModel.catalog.categories) { category in
+                        CategoryChip(label: category.name, icon: category.parentID == nil ? "folder" : "folder.badge.plus", isSelected: contentFilter == category.id) { contentFilter = contentFilter == category.id ? nil : category.id }
+                    }
+                }.padding(.horizontal, ClipKitSpacing.screenPadding).padding(.vertical, 8)
+            }
+            Text(String(localized: "catalog.format_filter", defaultValue: "形式・種類で絞り込み")).font(.caption).foregroundStyle(.secondary).padding(.horizontal, ClipKitSpacing.screenPadding)
+        }
+    }
+
 }
 
 // MARK: - Item Detail View
