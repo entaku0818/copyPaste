@@ -944,12 +944,15 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
     func testRequestReview_waitsForOverlayDismissalBeforeCallingSystemDialog() async {
         let clock = TestClock()
         let requested = LockIsolated(false)
+        let startedAt = clock.now
+        let requestedAfter = LockIsolated<Duration?>(nil)
         let store = TestStore(initialState: ClipboardHistoryFeature.State()) {
             ClipboardHistoryFeature()
         } withDependencies: {
             $0.continuousClock = clock
             $0.systemReview = SystemReviewClient(
                 request: {
+                    requestedAfter.setValue(startedAt.duration(to: clock.now))
                     requested.setValue(true)
                     return true
                 }
@@ -981,7 +984,9 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
 
         // 待ち時間を過ぎたら呼ばれること
         await clock.advance(by: .milliseconds(1))
+        await clock.run(timeout: .seconds(5))
         await store.finish()
+        XCTAssertEqual(requestedAfter.value, AppReview.Config.systemDialogDelay, "SDK呼出は仮想時刻600msちょうどで行われること")
         XCTAssertTrue(requested.value, "待ち時間の経過後はシステムダイアログを呼ぶこと")
     }
 
@@ -1009,7 +1014,14 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
         // .requestReview の effect が clock.sleep に入る前に advance すると、sleep の期限が
         // 進めた後の時刻から数えられて永久に起きない（CI で1件578秒かかった）。受信してから進める
         await store.receive(\.requestReview)
+        var sleepRegistered = false
+        for _ in 0..<100 {
+            do { try await clock.checkSuspension() }
+            catch { sleepRegistered = true; break }
+        }
+        XCTAssertTrue(sleepRegistered, "systemReview effectのsleepを登録してから時刻を進める")
         await clock.advance(by: AppReview.Config.systemDialogDelay)
+        await clock.run(timeout: .seconds(5))
         await store.finish()
 
         XCTAssertTrue(

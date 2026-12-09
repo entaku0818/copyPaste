@@ -105,6 +105,13 @@ enum AppReview {
     static func incrementLaunchCount(defaults: UserDefaults = .standard, now: Date = Date()) -> Int {
         incrementLock.lock()
         defer { incrementLock.unlock() }
+        #if DEBUG && targetEnvironment(simulator)
+        // UI tests use a fresh review-age fixture instead of inheriting unit-test dates.
+        if ProcessInfo.processInfo.environment["CLIPKIT_REVIEW_TEST_FRESH_USE"] == "1" {
+            defaults.removeObject(forKey: Key.firstUseDate)
+            defaults.removeObject(forKey: Key.lastPromptDate)
+        }
+        #endif
         if defaults.bool(forKey: "hasCompletedOnboarding"),
            defaults.object(forKey: Key.firstUseDate) as? Date == nil {
             defaults.set(now, forKey: Key.firstUseDate)

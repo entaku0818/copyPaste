@@ -4,6 +4,7 @@ final class ReviewPromptUITests: XCTestCase {
     @MainActor
     func testNoRatingOrSatisfactionPromptDuringOnboardingOrLaterLaunches() {
         let app = XCUIApplication()
+        app.launchEnvironment["CLIPKIT_REVIEW_TEST_FRESH_USE"] = "1"
         for (launchCount, onboardingComplete) in [(0, false), (1, false), (100, true)] {
             app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
                 "-clipkit.launchCount", String(launchCount),
