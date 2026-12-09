@@ -958,6 +958,19 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
         store.exhaustivity = .off
 
         await store.send(.requestReview)
+        // Prove that the effect registered its sleep before moving virtual time.
+        // checkSuspension yields to pending tasks and throws while a sleep is active.
+        var sleepRegistered = false
+        for _ in 0..<100 {
+            do { try await clock.checkSuspension() }
+            catch { sleepRegistered = true; break }
+        }
+        XCTAssertTrue(sleepRegistered, "遅延effectのsleep登録を確認してから時刻を進める")
+        guard sleepRegistered else {
+            await clock.run()
+            await store.finish()
+            return
+        }
 
         // 待ち時間の直前まで進めても、まだ呼ばれていないこと
         await clock.advance(by: AppReview.Config.systemDialogDelay - .milliseconds(1))
