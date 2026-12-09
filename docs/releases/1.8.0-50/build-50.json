@@ -1,0 +1,110 @@
+{
+  "data": [
+    {
+      "type": "builds",
+      "id": "1d09a2f0-a4a9-4de4-877c-e806b1a4c09f",
+      "attributes": {
+        "version": "50",
+        "uploadedDate": "2026-12-09T08:06:36-08:00",
+        "expirationDate": "2027-03-09T08:06:36-08:00",
+        "expired": false,
+        "minOsVersion": "18.0",
+        "lsMinimumSystemVersion": null,
+        "computedMinMacOsVersion": "15.0",
+        "computedMinVisionOsVersion": "2.0",
+        "iconAssetToken": {
+          "templateUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/69/3d/f3/693df3c6-3022-8aad-f27f-75f1e2b4ad51/AppIcon76x76@2x_U007eipad.png/{w}x{h}bb.{f}",
+          "width": 152,
+          "height": 152
+        },
+        "processingState": "VALID",
+        "buildAudienceType": "APP_STORE_ELIGIBLE",
+        "usesNonExemptEncryption": null
+      },
+      "relationships": {
+        "preReleaseVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/preReleaseVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/preReleaseVersion"
+          }
+        },
+        "individualTesters": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/individualTesters",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/individualTesters"
+          }
+        },
+        "betaGroups": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/betaGroups"
+          }
+        },
+        "betaBuildLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/betaBuildLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/betaBuildLocalizations"
+          }
+        },
+        "appEncryptionDeclaration": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/appEncryptionDeclaration",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/appEncryptionDeclaration"
+          }
+        },
+        "betaAppReviewSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/betaAppReviewSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/betaAppReviewSubmission"
+          }
+        },
+        "app": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/app",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/app"
+          }
+        },
+        "buildBetaDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/buildBetaDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/buildBetaDetail"
+          }
+        },
+        "appStoreVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/appStoreVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/appStoreVersion"
+          }
+        },
+        "icons": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/icons",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/icons"
+          }
+        },
+        "perfPowerMetrics": {
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/perfPowerMetrics"
+          }
+        },
+        "diagnosticSignatures": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/diagnosticSignatures",
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/diagnosticSignatures"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds?filter%5Bversion%5D=50&filter%5Bapp%5D=6759832862&limit=10"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 10
+    }
+  }
+}

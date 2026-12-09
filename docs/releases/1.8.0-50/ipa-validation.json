@@ -1,0 +1,34 @@
+{
+  "source_commit": "2301cb6",
+  "deep_strict_signature": "passed",
+  "ipa_sha256": "829cca5e4ad268bc8c021dc1e4909236406953427cbc8b2ebce17d9a5af73271",
+  "bundles": [
+    {
+      "bundle": "com.entaku.clipkit",
+      "version": "1.8.0",
+      "build": "50",
+      "app_group": [
+        "group.com.entaku.clipkit"
+      ],
+      "debuggable": false
+    },
+    {
+      "bundle": "com.entaku.clipkit.ClipboardWidget",
+      "version": "1.8.0",
+      "build": "50",
+      "app_group": [
+        "group.com.entaku.clipkit"
+      ],
+      "debuggable": false
+    },
+    {
+      "bundle": "com.entaku.clipkit.ClipboardKeyboard",
+      "version": "1.8.0",
+      "build": "50",
+      "app_group": [
+        "group.com.entaku.clipkit"
+      ],
+      "debuggable": false
+    }
+  ]
+}

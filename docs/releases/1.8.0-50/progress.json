@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-09T16:09:43.858818+00:00",
+  "source_commit": "2301cb6",
+  "version": "1.8.0",
+  "build": "50",
+  "reason": "App Review: rating request too early during first launch/onboarding",
+  "policy": {
+    "first_post_onboarding_use_age_hours": 72,
+    "minimum_launch_count": 2,
+    "onboarding_completed": true,
+    "minimum_days_between_prompts": 90,
+    "existing_unrecorded_users": "record first post-onboarding use now; wait 72 hours",
+    "manual_write_review_link": "unchanged"
+  },
+  "submission": "WAITING_FOR_REVIEW",
+  "review_submission_id": "59f1da94-257e-42fd-ba8c-28f9440e3e03",
+  "release_type": "MANUAL",
+  "published": false,
+  "apple_upload": {
+    "delivery_uuid": "1d09a2f0-a4a9-4de4-877c-e806b1a4c09f",
+    "state": "COMPLETE",
+    "build_processing_state": "VALID"
+  },
+  "tests": {
+    "related_unit": {
+      "passed": 107,
+      "failed": 0,
+      "log": "/private/tmp/clipkit-review-three-day-unit-final.log"
+    },
+    "ui": {
+      "passed": 1,
+      "failed": 0,
+      "launch_scenarios": 3,
+      "log": "/private/tmp/clipkit-review-three-day-ui-isolated.log"
+    }
+  },
+  "latest_normal_ci": {
+    "run": 48344887560,
+    "result": "success"
+  },
+  "latest_full_ios_ci": {
+    "run": 48344887780,
+    "state": "pending"
+  },
+  "test_fixture_commits": [
+    "c93c8c8",
+    "6580afd"
+  ]
+}

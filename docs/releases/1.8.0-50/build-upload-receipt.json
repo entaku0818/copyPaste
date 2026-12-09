@@ -1,0 +1,33 @@
+{
+  "data": {
+    "type": "buildUploads",
+    "id": "1d09a2f0-a4a9-4de4-877c-e806b1a4c09f",
+    "attributes": {
+      "cfBundleShortVersionString": "1.8.0",
+      "cfBundleVersion": "50",
+      "createdDate": "2026-12-09T08:02:37-08:00",
+      "state": {
+        "errors": [],
+        "warnings": [],
+        "infos": [],
+        "state": "COMPLETE"
+      },
+      "platform": "IOS",
+      "uploadedDate": "2026-12-09T08:05:05-08:00"
+    },
+    "relationships": {
+      "buildUploadFiles": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/buildUploads/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/relationships/buildUploadFiles",
+          "related": "https://api.appstoreconnect.apple.com/v1/buildUploads/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f/buildUploadFiles"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/buildUploads/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f"
+    }
+  },
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/buildUploads/1d09a2f0-a4a9-4de4-877c-e806b1a4c09f"
+  }
+}

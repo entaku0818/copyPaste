@@ -173,3 +173,33 @@ OSのキーボード選択メニューから起動した実際のClipboardKeyboa
 - 修正後ScreenshotRenderTests 2件＋GrowthScreenshotRenderTests 2件=4件すべて成功。ログ `/private/tmp/clipkit-screenshot-regression-fix.log`、xcresult `/private/tmp/clipkit-growth-build/Logs/Test/Test-ClipKit-2026.12.09_08-51-27-+0900.xcresult`。
 - テスト修正main `3f79b84`、配布ビルド49の製品コードは79a896cのままで変更なし。新通常CI48190940084/iOS全体CI48190939954は開始済み。全体再実行完了とは扱わず、本人の最新全体CIは状態記録で可という条件に従い結果返却。既存55ファイル差分の完全一致も再確認。
 - 提出証拠は `docs/releases/1.8.0-49/version-submitted.json`、`submitted-build.json`、`review-submission-readback.json`。
+
+## 2026-12-10 評価依頼のタイミングに関する却下対応
+
+本人が共有したApple指摘は、価値を十分体験する前の初回起動/オンボーディングで評価依頼が出る点。1.8.0 (49) はREJECTED、既存reviewSubmissionはUNRESOLVED_ISSUESを確認。
+
+本人の指定「三日後」「2回目以降」に従い、全停止案は採用せず、次のAND条件を実装した。
+- オンボーディング完了済み。
+- 初回のオンボーディング後利用の記録から72時間以上。
+- 起動回数2回以上。
+- 従来の前回表示から90日・foreground/PiP・App Open広告の制限も維持。
+
+新規日付 `clipkit.firstReviewEligibleUseDate` はローカルのみ。オンボーディング中は日付を記録せず、数日前に開始して未完了だった人へ完了直後に出る抜け道を防ぐ。既存ユーザーで日付がない場合も更新後に記録し72時間待つ。過去の起動回数から日付を推測/遡及しない。システムダイアログ呼出し直前にも日付・起動回数・完了フラグを再検査。設定からの明示的なレビュー投稿は維持。
+
+製品修正 `2301cb6`、ビルド50。署名付きarchive/export成功、IPAのdeep/strict署名検証成功。本体/キーボード/ウィジェットは1.8.0 (50)、App Group一致、get-task-allow=false。UPLOAD SUCCEEDED、Delivery UUID `1d09a2f0-a4a9-4de4-877c-e806b1a4c09f`。Apple uploadはPROCESSING・errors/warnings空、まだ再提出していない。
+
+日付判定等の39 tests成功（3日直前/ちょうど、未来/欠落、既存起動回数、オンボーディング未完了/復帰）。初回UIテストはunitの3日前fixtureが残っていてeligibleになって失敗したため、テストデータを分離。DEBUGかつsimulator限定のfixture初期化を追加しReleaseには含めない。修正版UI1件/0失敗、3起動（初回/2回目相当/高起動回数でも当日）で非表示を確認。証拠 `/private/tmp/clipkit-review-three-day-ui-isolated.log` と同名xcresult。
+
+既存のレビュー待機時間テスト2件にsleep登録前advanceの競合があり、登録との同期・仮想時刻検証を追加。対象2件pass（599ms非呼出/600ms呼出維持）。テスト修正 `c93c8c8` / `6580afd`。製品の600ms待機は変更なし。関連4unitclassesの最終一括runは継続中。既存55 tracked差分は保存パッチ一致で保全。
+
+再提出は既存の却下項目を修正済みとして更新し、同じsubmissionを再送する経路を準備。Apple公式: https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues/ 、API属性 https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitemupdaterequest/data-data.dictionary/attributes-data.dictionary 。外部メッセージ返信はしていない。
+
+### 3日条件の修正版を再提出完了（2026-12-10 01:09 JST）
+
+- 本人の最終条件「3日後、2回目以降」を採用。関連4unitclassesは107件/0失敗、UIは1件/0失敗（3起動ケース）。最終証拠 `/private/tmp/clipkit-review-three-day-unit-final.log` と `.xcresult`、`/private/tmp/clipkit-review-three-day-ui-isolated.log` と `.xcresult`。
+- テスト中の既存Clock競合は2箇所ともsleep登録同期と厳密600msチェックを追加して最終suite内でも成功。製品の待機時間は変更していない。
+- Appleのビルド50はCOMPLETE/VALID。1.8.0へ50を関連付け、既存の却下項目をresolvedに更新して同じreviewSubmissionを再提出。
+- 再取得したversion/buildで **1.8.0 (50) / WAITING_FOR_REVIEW / MANUAL** を確認。reviewSubmission `59f1da94-257e-42fd-ba8c-28f9440e3e03`。App Store公開は未実行。
+- JA/ENスクショ20枚は再提出直前に全COMPLETEを再確認し維持。更新説明と審査メモも3日・2回目以降・オンボーディング完了・既存日付未記録時の待機を説明済み。
+- 配布製品コードは2301cb6。以後の6580afd等はテスト同期/fixture（DEBUG+simulator限定、Release除外）と更新説明の修正。最新通常CI48344887560 success、最新全体iOS CI48344887780 pendingとして区別。旧実行中CIを手動停止せず、状態記録で結果返却を優先。
+- 既存55 tracked差分は最終時点でも保存パッチと完全一致。結果・提出証拠は `docs/releases/1.8.0-50/` に保管。
