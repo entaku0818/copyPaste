@@ -22,6 +22,8 @@ final class AppReviewTriggerBoundaryTests: XCTestCase {
         suiteName = "AppReviewTriggerBoundaryTests.\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suiteName)
         AppReview.resetProcessStateForTesting()
+        defaults.set(now.addingTimeInterval(-Double(AppReview.Config.minimumDaysSinceFirstLaunch) * 86400), forKey: "clipkit.firstReviewEligibleUseDate")
+        defaults.set(true, forKey: "hasCompletedOnboarding")
     }
 
     override func tearDown() {
@@ -55,6 +57,7 @@ final class AppReviewTriggerBoundaryTests: XCTestCase {
 
     /// 定数を変えたらこのテストが落ちる。以下の境界テストは全てこの値が前提。
     func testConfigValues() {
+        XCTAssertEqual(AppReview.Config.minimumDaysSinceFirstLaunch, 3, "初回記録から3日経過が必要")
         XCTAssertEqual(AppReview.Config.launchTrigger, 2, "トリガーは「2回目以降の起動」")
         XCTAssertEqual(AppReview.Config.minimumDaysBetweenPrompts, 90, "前回表示から90日")
     }
@@ -223,6 +226,53 @@ final class AppReviewTriggerBoundaryTests: XCTestCase {
 
         XCTAssertEqual(defaults.integer(forKey: "clipkit.reviewPromptCount"), 1)
         XCTAssertEqual(defaults.object(forKey: "clipkit.lastReviewPromptDate") as? Date, now)
+    }
+
+    func testThreeDayElapsedBoundaryAndOnboardingGate() {
+        let delay = 3.0 * 86_400
+        defaults.set(now.addingTimeInterval(-delay + 1), forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertEqual(decide(.launch, launchCount: 2), .skip(.firstUseTooRecent))
+        defaults.set(now.addingTimeInterval(-delay), forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertEqual(decide(.launch, launchCount: 2), .prompt)
+        XCTAssertEqual(decide(.launch, launchCount: 1), .skip(.launchCountBelowThreshold))
+        defaults.set(false, forKey: "hasCompletedOnboarding")
+        XCTAssertEqual(decide(.launch, launchCount: 100), .skip(.onboardingIncomplete))
+    }
+
+    func testFirstMainUseRecordsAgeWithoutPromptingOrBackdating() {
+        defaults.removeObject(forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertEqual(decide(.launch, launchCount: 1), .skip(.launchCountBelowThreshold))
+        XCTAssertEqual(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate") as? Date, now)
+        XCTAssertEqual(decide(.launch, launchCount: 2), .skip(.firstUseTooRecent))
+        XCTAssertEqual(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate") as? Date, now)
+    }
+
+    func testMissingOrFutureFirstUseCannotBorrowHistoricalLaunchCount() {
+        defaults.removeObject(forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertEqual(decide(.launch, launchCount: 100), .skip(.firstUseTooRecent))
+        XCTAssertEqual(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate") as? Date, now)
+        defaults.set(now.addingTimeInterval(1), forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertEqual(decide(.launch, launchCount: 100), .skip(.firstUseTooRecent))
+        XCTAssertNil(defaults.object(forKey: "clipkit.lastReviewPromptDate"))
+        XCTAssertEqual(defaults.integer(forKey: "clipkit.reviewPromptCount"), 0)
+    }
+
+    @MainActor
+    func testDirectSystemRequestRechecksAgeOnboardingAndLaunchCount() {
+        defaults.set(2, forKey: "clipkit.launchCount")
+        defaults.set(now, forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertFalse(AppReview.requestSystemReview(defaults: defaults, now: now))
+        defaults.set(now.addingTimeInterval(-3 * 86_400), forKey: "clipkit.firstReviewEligibleUseDate")
+        defaults.set(false, forKey: "hasCompletedOnboarding")
+        XCTAssertFalse(AppReview.requestSystemReview(defaults: defaults, now: now))
+        defaults.set(true, forKey: "hasCompletedOnboarding")
+        defaults.set(1, forKey: "clipkit.launchCount")
+        XCTAssertFalse(AppReview.requestSystemReview(defaults: defaults, now: now))
+        defaults.set(2, forKey: "clipkit.launchCount")
+        defaults.removeObject(forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertFalse(AppReview.requestSystemReview(defaults: defaults, now: now))
+        defaults.set(now.addingTimeInterval(1), forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertFalse(AppReview.requestSystemReview(defaults: defaults, now: now))
     }
 
     // MARK: - システムダイアログの提示先シーン（issue #106）

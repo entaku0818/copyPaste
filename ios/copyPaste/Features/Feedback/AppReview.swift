@@ -1,25 +1,7 @@
-//
-//  AppReview.swift
-//  ClipKit
-//
-//  レビュー依頼まわりの発火条件・頻度制御・記録を一箇所に集約する。
-//  「満足していますか？」という事前確認シートを経てから
-//  AppStore.requestReview を呼ぶ2段階フローを維持し、
-//  「不満」を選んだユーザーはFeedbackFormViewに誘導する。
-//
-//  旧実装（captureCountの5/20/50マイルストーン）は .addItem =
-//  クリップボードの自動キャプチャから発火していたため、PiPでの
-//  バックグラウンド監視中にマイルストーンだけが消費され、シートが
-//  一度も表示されないまま二度と出なくなる問題があった。
-//  そのため以下2点を設計で担保する:
-//    1. 発火判定は必ずフォアグラウンドのユーザー操作を起点にする
-//    2. 「表示した」記録は実際にシートが画面に出た時点で行う（markShown）
-//
-//  発火条件は読み上げナレーター（VoiceYourText の ReviewRequestPrompt）と同じ方式にそろえている:
-//  「2回目以降の起動ごとに判定し、前回表示から90日空いていれば出す」。
-//  コピー10回ごと・Pro購入直後のトリガーと、launchトリガーの使い切り・
-//  「満足」回答者への永久停止は廃止した（entaku判断 2026-10-07）。
-//
+// Rating requests require at least 72 hours since first recorded post-onboarding use,
+// a second or later launch, and completed onboarding. Existing users without
+// an installation-age record start their waiting period on this update.
+// The explicit Settings > Write a review link remains available.
 
 import Foundation
 import OSLog
@@ -35,6 +17,8 @@ enum AppReview {
     /// アプリ側の役割は「ポジティブ体験の直後」に事前確認を出すタイミングを選ぶことと、
     /// 同じユーザーに何度も事前確認シートを見せすぎないよう独自に間隔を空けることの2点。
     enum Config {
+        static let minimumDaysSinceFirstLaunch = 3
+
         /// 何回目の起動から事前確認を検討するか（以降は毎起動が判定対象）。
         /// 起動イベントは必ずフォアグラウンドで起きるため、バックグラウンド発火で
         /// 条件が焼き切れる心配がない。
@@ -64,6 +48,8 @@ enum AppReview {
     /// 事前確認を見送った理由。ログとAnalyticsに出して「なぜ出なかったか」を
     /// 実機のログだけで切り分けられるようにする（issue #105）。
     enum SkipReason: String, Equatable, Sendable {
+        case onboardingIncomplete = "onboarding_incomplete"
+        case firstUseTooRecent = "first_use_too_recent"
         /// バックグラウンドまたはPiP中で、そもそも画面に出せない
         case notForeground = "not_foreground"
         /// この起動でApp Open広告を出した。全画面広告の上に被せない（ナレーターと同じ）
@@ -86,6 +72,7 @@ enum AppReview {
     private static let logger = Logger(subsystem: "com.entaku.clipkit", category: "AppReview")
 
     private enum Key {
+        static let firstUseDate = "clipkit.firstReviewEligibleUseDate"
         static let launchCount = "clipkit.launchCount"
         static let lastPromptDate = "clipkit.lastReviewPromptDate"
         static let promptCount = "clipkit.reviewPromptCount"
@@ -115,9 +102,13 @@ enum AppReview {
     private static var hasIncrementedThisProcess = false
 
     @discardableResult
-    static func incrementLaunchCount(defaults: UserDefaults = .standard) -> Int {
+    static func incrementLaunchCount(defaults: UserDefaults = .standard, now: Date = Date()) -> Int {
         incrementLock.lock()
         defer { incrementLock.unlock() }
+        if defaults.bool(forKey: "hasCompletedOnboarding"),
+           defaults.object(forKey: Key.firstUseDate) as? Date == nil {
+            defaults.set(now, forKey: Key.firstUseDate)
+        }
         let current = defaults.integer(forKey: Key.launchCount)
         guard !hasIncrementedThisProcess else {
             // ここに来る＝1プロセス内で2回目以降の呼び出し。二重計上を握り潰した記録を残す。
@@ -226,6 +217,10 @@ enum AppReview {
         // 画面に出せない状況では判定自体を行わない。
         // ここで見送っても何も記録しないので、次の機会にそのまま持ち越される。
         guard context.isForeground else { return .skip(.notForeground) }
+        if defaults.bool(forKey: "hasCompletedOnboarding"),
+           defaults.object(forKey: Key.firstUseDate) as? Date == nil {
+            defaults.set(context.now, forKey: Key.firstUseDate)
+        }
 
         // App Open広告を出した起動では被せない。何も記録しないので次の起動に持ち越される
         guard !context.didShowAppOpenAd else { return .skip(.appOpenAdShown) }
@@ -246,8 +241,19 @@ enum AppReview {
             guard launchCount >= Config.launchTrigger else {
                 return .skip(.launchCountBelowThreshold)
             }
+            guard defaults.bool(forKey: "hasCompletedOnboarding") else {
+                return .skip(.onboardingIncomplete)
+            }
+            guard hasReachedMinimumAge(defaults: defaults, now: context.now) else {
+                return .skip(.firstUseTooRecent)
+            }
             return .prompt
         }
+    }
+
+    static func hasReachedMinimumAge(defaults: UserDefaults = .standard, now: Date = Date()) -> Bool {
+        guard let firstUse = defaults.object(forKey: Key.firstUseDate) as? Date else { return false }
+        return now.timeIntervalSince(firstUse) >= Double(Config.minimumDaysSinceFirstLaunch) * 86_400
     }
 
     /// 前回の表示から指定日数以上経っていなければtrue（頻度制御）
@@ -344,7 +350,10 @@ enum AppReview {
     /// （Appleが年3回までに制限しており、アプリ側からは検知できない）。
     @MainActor
     @discardableResult
-    static func requestSystemReview() -> Bool {
+    static func requestSystemReview(defaults: UserDefaults = .standard, now: Date = Date()) -> Bool {
+        guard launchCount(defaults: defaults) >= Config.launchTrigger,
+              defaults.bool(forKey: "hasCompletedOnboarding"),
+              hasReachedMinimumAge(defaults: defaults, now: now) else { return false }
         guard let scene = presentationScene(from: Array(UIApplication.shared.connectedScenes)) else {
             logger.error("requestSystemReview: foregroundActiveなUIWindowSceneが無く呼び出せなかった")
             Analytics.logEvent(

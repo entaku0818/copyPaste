@@ -648,6 +648,8 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
         "clipkit.captureCount",
         "clipkit.copyCount",
         "clipkit.launchCount",
+        "clipkit.firstReviewEligibleUseDate",
+        "hasCompletedOnboarding",
         "clipkit.lastReviewPromptDate",
         "clipkit.reviewPromptCount",
         // 以下は旧実装のキー。残っていても新しい判定に影響しないことを担保するため掃除する
@@ -659,6 +661,8 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
     override func setUp() {
         super.setUp()
         Self.reviewKeys.forEach { UserDefaults.standard.removeObject(forKey: $0) }
+        UserDefaults.standard.set(Date().addingTimeInterval(-Double(AppReview.Config.minimumDaysSinceFirstLaunch) * 86400), forKey: "clipkit.firstReviewEligibleUseDate")
+        UserDefaults.standard.set(true, forKey: "hasCompletedOnboarding")
     }
 
     override func tearDown() {
@@ -685,6 +689,29 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
             $0.pendingReviewTrigger = .launch
             $0.showSatisfactionPrompt = true
         }
+    }
+
+    func testReturningFromOnboardingWithinThreeDaysDoesNotShowReview() async {
+        UserDefaults.standard.set(Date(), forKey: "clipkit.firstReviewEligibleUseDate")
+        var state = foregroundState()
+        state.launchCount = 100
+        let store = TestStore(initialState: state) { ClipboardHistoryFeature() }
+        await store.send(.appDidEnterBackground) { $0.isAppActive = false }
+        await store.send(.appDidBecomeActive) { $0.isAppActive = true }
+        await store.receive(\.flushPendingPiPItems)
+        await store.send(.checkReviewTrigger(.launch))
+        XCTAssertFalse(store.state.showSatisfactionPrompt)
+        XCTAssertNil(store.state.pendingReviewTrigger)
+    }
+
+    func testIncompleteOnboardingBlocksReviewAfterThreeDays() async {
+        UserDefaults.standard.set(false, forKey: "hasCompletedOnboarding")
+        var state = foregroundState()
+        state.launchCount = 2
+        let store = TestStore(initialState: state) { ClipboardHistoryFeature() }
+        await store.send(.checkReviewTrigger(.launch))
+        XCTAssertFalse(store.state.showSatisfactionPrompt)
+        XCTAssertNil(store.state.pendingReviewTrigger)
     }
 
     func testCheckReviewTrigger_doesNotShowOnFirstLaunch() async {

@@ -19,6 +19,8 @@ final class AppReviewLaunchTriggerTests: XCTestCase {
         suiteName = "AppReviewLaunchTriggerTests.\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suiteName)
         AppReview.resetProcessStateForTesting()
+        defaults.set(Date().addingTimeInterval(-Double(AppReview.Config.minimumDaysSinceFirstLaunch) * 86400), forKey: "clipkit.firstReviewEligibleUseDate")
+        defaults.set(true, forKey: "hasCompletedOnboarding")
     }
 
     override func tearDown() {
@@ -50,6 +52,37 @@ final class AppReviewLaunchTriggerTests: XCTestCase {
             AppReview.launchCount(defaults: defaults), 1,
             "読み取り用のlaunchCountは値を変えないこと"
         )
+    }
+
+    func testLegacyLaunchCountStartsNewDateGateWithoutBackdatingOrResettingIt() {
+        let firstRun = Date(timeIntervalSince1970: 1_750_000_000)
+        defaults.set(100, forKey: "clipkit.launchCount")
+        defaults.removeObject(forKey: "clipkit.firstReviewEligibleUseDate")
+        XCTAssertEqual(AppReview.incrementLaunchCount(defaults: defaults, now: firstRun), 101)
+        XCTAssertEqual(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate") as? Date, firstRun)
+        XCTAssertFalse(AppReview.shouldPrompt(trigger: .launch, launchCount: 101, isForeground: true, defaults: defaults, now: firstRun))
+        AppReview.resetProcessStateForTesting()
+        let thirdDay = firstRun.addingTimeInterval(3 * 86_400)
+        XCTAssertEqual(AppReview.incrementLaunchCount(defaults: defaults, now: thirdDay), 102)
+        XCTAssertEqual(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate") as? Date, firstRun)
+        XCTAssertTrue(AppReview.shouldPrompt(trigger: .launch, launchCount: 102, isForeground: true, defaults: defaults, now: thirdDay))
+    }
+
+    func testThreeDayClockStartsOnlyAfterOnboardingCompleted() {
+        let installedAt = Date(timeIntervalSince1970: 1_750_000_000)
+        defaults.removeObject(forKey: "clipkit.firstReviewEligibleUseDate")
+        defaults.set(false, forKey: "hasCompletedOnboarding")
+        let initialCount = AppReview.incrementLaunchCount(defaults: defaults, now: installedAt)
+        XCTAssertEqual(initialCount, 1)
+        XCTAssertNil(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate"))
+        AppReview.resetProcessStateForTesting()
+        let completedAt = installedAt.addingTimeInterval(3 * 86_400)
+        defaults.set(true, forKey: "hasCompletedOnboarding")
+        let count = AppReview.incrementLaunchCount(defaults: defaults, now: completedAt)
+        XCTAssertEqual(count, 2)
+        XCTAssertEqual(defaults.object(forKey: "clipkit.firstReviewEligibleUseDate") as? Date, completedAt)
+        XCTAssertEqual(AppReview.decide(trigger: .launch, launchCount: count, isForeground: true, defaults: defaults, now: completedAt), .skip(.firstUseTooRecent))
+        XCTAssertTrue(AppReview.shouldPrompt(trigger: .launch, launchCount: count, isForeground: true, defaults: defaults, now: completedAt.addingTimeInterval(3 * 86_400)))
     }
 
     // MARK: - 発火タイミング
