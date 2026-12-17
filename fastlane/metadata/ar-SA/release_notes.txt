@@ -1,1 +1,1 @@
-أضفنا في إعدادات ClipKit دليلاً لإعداد ميزة «الضغط من الخلف» لاستخدام اختصار «Save to ClipKit». عند حفظ نص أو رابط باستخدام الاختصار، لن تظهر رسالة منفصلة تؤكد الحفظ.
+Added a banner ad to the snippets screen in the free version.

@@ -1,1 +1,1 @@
-בהגדרות של ClipKit נוסף מדריך לשימוש בהקשה מאחור עם קיצור הדרך ״Save to ClipKit״. לאחר שמירת טקסט או קישורים באמצעות קיצור הדרך לא תוצג עוד הודעת הצלחה נפרדת.
+Added a banner ad to the snippets screen in the free version.

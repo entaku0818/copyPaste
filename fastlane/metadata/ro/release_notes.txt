@@ -1,1 +1,1 @@
-În configurările ClipKit găsești acum un ghid de configurare a funcției Atingere spate cu scurtătura „Save to ClipKit”. Când salvezi text sau linkuri folosind scurtătura, nu mai apare un mesaj separat de confirmare a salvării.
+Added a banner ad to the snippets screen in the free version.

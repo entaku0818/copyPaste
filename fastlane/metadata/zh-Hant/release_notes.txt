@@ -1,1 +1,1 @@
-ClipKit 的設定新增了操作指南，說明如何使用「背面輕點」執行「Save to ClipKit」捷徑。透過捷徑儲存文字或連結後，不再另外顯示儲存成功的提示。
+Added a banner ad to the snippets screen in the free version.

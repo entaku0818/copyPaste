@@ -1,1 +1,1 @@
-Hem afegit a la configuració del ClipKit una guia per configurar el toc posterior amb la drecera «Save to ClipKit». En desar text o enllaços amb la drecera, ja no apareix cap missatge de confirmació del desament.
+Added a banner ad to the snippets screen in the free version.

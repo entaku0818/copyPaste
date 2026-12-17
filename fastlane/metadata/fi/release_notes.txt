@@ -1,1 +1,1 @@
-ClipKitin asetuksissa on nyt ohje takakosketuksen käyttöönottoon ”Save to ClipKit” -pikakomennon kanssa. Kun tallennat tekstiä tai linkkejä pikakomennolla, erillistä ilmoitusta onnistuneesta tallennuksesta ei enää näytetä.
+Added a banner ad to the snippets screen in the free version.

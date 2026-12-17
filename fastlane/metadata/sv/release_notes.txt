@@ -1,1 +1,1 @@
-I ClipKits inställningar finns nu en guide för att använda Tryck på baksidan med genvägen ”Save to ClipKit”. När du sparar text eller länkar med genvägen visas inte längre någon separat bekräftelse på att det har sparats.
+Added a banner ad to the snippets screen in the free version.

@@ -1,1 +1,1 @@
-ClipKit کی ترتیبات میں “Save to ClipKit” شارٹ کٹ کے ساتھ بیک ٹیپ سیٹ کرنے کی رہنمائی شامل کی گئی ہے۔ شارٹ کٹ کے ذریعے متن یا لنکس محفوظ کرنے کے بعد اب کامیابی کا الگ پیغام نہیں دکھایا جاتا۔
+Added a banner ad to the snippets screen in the free version.

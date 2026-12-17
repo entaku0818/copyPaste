@@ -1,1 +1,1 @@
-I ClipKit-innstillingene finner du nå en veiledning for hvordan du bruker Trykk på baksiden med snarveien «Save to ClipKit». Når du lagrer tekst eller lenker med snarveien, vises det ikke lenger en egen bekreftelse på at innholdet er lagret.
+Added a banner ad to the snippets screen in the free version.

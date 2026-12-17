@@ -1,1 +1,1 @@
-In den ClipKit-Einstellungen findest du jetzt eine Anleitung, um „Auf Rückseite tippen“ mit dem Kurzbefehl „Save to ClipKit“ zu verwenden. Beim Speichern von Text oder Links mit dem Kurzbefehl erscheint keine separate Erfolgsmeldung mehr.
+Added a banner ad to the snippets screen in the free version.

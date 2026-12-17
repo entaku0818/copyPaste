@@ -1,1 +1,1 @@
-W ustawieniach ClipKit znajdziesz teraz instrukcję korzystania z funkcji Stuknięcie w tył ze skrótem „Save to ClipKit”. Gdy zapiszesz tekst lub łącze za pomocą skrótu, nie pojawi się już osobny komunikat o pomyślnym zapisie.
+Added a banner ad to the snippets screen in the free version.

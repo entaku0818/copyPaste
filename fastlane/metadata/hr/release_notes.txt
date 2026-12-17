@@ -1,1 +1,1 @@
-U postavkama ClipKita sada se nalaze upute za postavljanje dodira stražnje strane uz prečac „Save to ClipKit”. Kad prečacem spremite tekst ili poveznicu, više se ne prikazuje zasebna potvrda uspješnog spremanja.
+Added a banner ad to the snippets screen in the free version.

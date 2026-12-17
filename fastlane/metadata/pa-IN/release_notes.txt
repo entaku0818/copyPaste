@@ -1,1 +1,1 @@
-ClipKit ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ “Save to ClipKit” ਸ਼ਾਰਟਕੱਟ ਨਾਲ ਬੈਕ ਟੈਪ ਸੈੱਟ ਕਰਨ ਲਈ ਗਾਈਡ ਜੋੜੀ ਗਈ ਹੈ। ਸ਼ਾਰਟਕੱਟ ਨਾਲ ਟੈਕਸਟ ਜਾਂ ਲਿੰਕ ਸੇਵ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੁਣ ਸਫਲਤਾ ਦਾ ਵੱਖਰਾ ਸੁਨੇਹਾ ਨਹੀਂ ਦਿਖਦਾ।
+Added a banner ad to the snippets screen in the free version.

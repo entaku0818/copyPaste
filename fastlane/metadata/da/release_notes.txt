@@ -1,1 +1,1 @@
-I ClipKits indstillinger finder du nu en guide til at konfigurere Tryk på bagsiden med genvejen “Save to ClipKit”. Når du gemmer tekst eller links med genvejen, vises der ikke længere en særskilt bekræftelse på, at det er gemt.
+Added a banner ad to the snippets screen in the free version.

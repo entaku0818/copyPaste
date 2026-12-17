@@ -1,1 +1,1 @@
-Melhorámos a captura do histórico da área de transferência ao copiar vários itens de texto.
+Added a banner ad to the snippets screen in the free version.

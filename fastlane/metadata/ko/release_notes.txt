@@ -1,1 +1,1 @@
-ClipKit 설정에 ‘Save to ClipKit’ 단축어를 뒷면 탭으로 사용하는 방법을 추가했습니다. 단축어로 텍스트나 링크를 저장하면 별도의 저장 완료 메시지가 표시되지 않습니다.
+Added a banner ad to the snippets screen in the free version.

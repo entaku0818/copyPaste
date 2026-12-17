@@ -1,1 +1,1 @@
-V nastavitvah aplikacije ClipKit je zdaj na voljo vodnik za uporabo dotika hrbtne strani z bližnjico »Save to ClipKit«. Pri shranjevanju besedila ali povezav z bližnjico ni več ločenega obvestila o uspešnem shranjevanju.
+Added a banner ad to the snippets screen in the free version.

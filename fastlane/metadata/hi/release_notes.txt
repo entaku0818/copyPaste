@@ -1,1 +1,1 @@
-ClipKit की सेटिंग में “Save to ClipKit” शॉर्टकट के साथ बैक टैप सेट करने की गाइड जोड़ी गई है। शॉर्टकट से टेक्स्ट या लिंक सेव करने पर अब अलग से सफलता का संदेश नहीं दिखता।
+Added a banner ad to the snippets screen in the free version.

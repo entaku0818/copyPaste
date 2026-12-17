@@ -1,1 +1,1 @@
-V nastavení aplikace ClipKit najdete nový návod, jak nastavit klepnutí na zadní stranu s akcí „Save to ClipKit“. Při uložení textu nebo odkazu pomocí zkratky se už nezobrazuje samostatné potvrzení o dokončení.
+Added a banner ad to the snippets screen in the free version.

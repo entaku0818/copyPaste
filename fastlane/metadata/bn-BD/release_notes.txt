@@ -1,1 +1,1 @@
-ClipKit-এর সেটিংসে “Save to ClipKit” শর্টকাটের জন্য ব্যাক ট্যাপ সেট আপ করার নির্দেশিকা যোগ করা হয়েছে। শর্টকাট দিয়ে টেক্সট বা লিংক সেভ করার পর আর আলাদা সফলতার বার্তা দেখানো হয় না।
+Added a banner ad to the snippets screen in the free version.

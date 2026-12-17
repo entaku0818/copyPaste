@@ -1,1 +1,1 @@
-Nelle impostazioni di ClipKit trovi una guida per usare “Tocco posteriore” con il comando rapido “Save to ClipKit”. Quando salvi testo o link con il comando rapido, non compare più un messaggio separato di conferma del salvataggio.
+Added a banner ad to the snippets screen in the free version.

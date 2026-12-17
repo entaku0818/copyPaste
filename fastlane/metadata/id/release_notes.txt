@@ -1,1 +1,1 @@
-Pengaturan ClipKit kini menyertakan panduan menggunakan Ketuk Bagian Belakang dengan pintasan “Save to ClipKit”. Saat Anda menyimpan teks atau tautan dengan pintasan, pesan terpisah yang mengonfirmasi penyimpanan tidak lagi ditampilkan.
+Added a banner ad to the snippets screen in the free version.

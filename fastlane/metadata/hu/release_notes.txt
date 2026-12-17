@@ -1,1 +1,1 @@
-A ClipKit beállításaiban új útmutató segít beállítani a koppintást a hátlapon a „Save to ClipKit” parancshoz. Ha a paranccsal szöveget vagy linket mentesz, a sikeres mentésről már nem jelenik meg külön üzenet.
+Added a banner ad to the snippets screen in the free version.
