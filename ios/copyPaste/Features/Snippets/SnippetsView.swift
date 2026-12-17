@@ -65,15 +65,23 @@ struct SnippetsView: View {
         }
         .safeAreaInset(edge: .bottom) {
             if !store.isProUser {
-                Text(String(
-                    format: String(localized: "snippets.freeLimit %lld"),
-                    Int64(ClipboardHistoryFeature.State.freeSnippetLimit)
-                ))
-                .font(.caption)
-                .foregroundColor(ClipKitColor.textSecondary)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background(.regularMaterial)
+                VStack(spacing: 0) {
+                    Text(String(
+                        format: String(localized: "snippets.freeLimit %lld"),
+                        Int64(ClipboardHistoryFeature.State.freeSnippetLimit)
+                    ))
+                    .font(.caption)
+                    .foregroundColor(ClipKitColor.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .background(.regularMaterial)
+
+                    BannerAdView()
+                        .frame(height: BannerAdView.adaptiveHeight)
+                        .padding(.vertical, 12)
+                        .frame(maxWidth: .infinity)
+                        .background(ClipKitColor.canvas)
+                }
             }
         }
         .onAppear {
