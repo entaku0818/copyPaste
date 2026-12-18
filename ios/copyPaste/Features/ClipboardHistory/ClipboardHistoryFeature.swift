@@ -12,8 +12,12 @@ struct ClipboardHistoryFeature {
         var items: [ClipboardItem] = []
         let maxItems: Int = Int.max
         var isMonitoring: Bool = false
+        /// Initial capture starts after persisted history loads, on any initial tab.
+        var hasInitializedMonitoring: Bool = false
+        var startMonitoringAfterInitialLoad: Bool = false
         // 起動前のコピーも初回の監視で取り込む。
         var lastChangeCount: Int = -1
+        // No readable payload; this is a retry marker, not proof of permission denial.
         var clipboardReadFailed: Bool = false
         var isAppActive: Bool = true
         var isPiPActive: Bool = false
@@ -360,6 +364,7 @@ struct ClipboardHistoryFeature {
                     break
                 }
                 state.lastChangeCount = UIPasteboard.general.changeCount
+                state.clipboardReadFailed = false
                 // 履歴の先頭に移動（タイムスタンプ更新）
                 if let index = state.items.firstIndex(where: { $0.id == item.id }) {
                     var updated = state.items[index]
@@ -472,32 +477,38 @@ struct ClipboardHistoryFeature {
                 // PiPは手動で起動する
                 // PiPManager.shared.startPiP()
 
-                return .run { send in
-                    await withTaskGroup(of: Void.self) { group in
-                        // アプリの状態変化を監視
-                        group.addTask {
-                            for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
-                                await send(.appDidBecomeActive)
+                return .merge(
+                    .send(.checkClipboard),
+                    .run { send in
+                        await withTaskGroup(of: Void.self) { group in
+                            // アプリの状態変化を監視
+                            group.addTask {
+                                for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
+                                    await send(.appDidBecomeActive)
+                                }
                             }
-                        }
 
-                        group.addTask {
-                            for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification) {
-                                await send(.appDidEnterBackground)
+                            group.addTask {
+                                for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification) {
+                                    await send(.appDidEnterBackground)
+                                }
                             }
-                        }
 
-                        // 1秒ごとにクリップボードをチェック
-                        group.addTask {
-                            for await _ in clock.timer(interval: .seconds(1)) {
-                                await send(.checkClipboard)
+                            // 1秒ごとにクリップボードをチェック
+                            group.addTask {
+                                for await _ in clock.timer(interval: .seconds(1)) {
+                                    await send(.checkClipboard)
+                                }
                             }
                         }
                     }
-                }
-                .cancellable(id: CancelID.monitoring)
+                    .cancellable(id: CancelID.monitoring)
+                )
                 
             case .stopMonitoring:
+                // An explicit stop also wins over an in-flight initial history load.
+                state.hasInitializedMonitoring = true
+                state.startMonitoringAfterInitialLoad = false
                 guard state.isMonitoring else { return .none }
                 state.isMonitoring = false
                 return .merge(
@@ -590,19 +601,24 @@ struct ClipboardHistoryFeature {
                     return .send(.addItem(item))
                 }
 
-                // iOS 16+: hasStringsでアクセス可否を確認
-                if UIPasteboard.general.hasStrings || UIPasteboard.general.hasImages || UIPasteboard.general.hasURLs {
-                    state.clipboardReadFailed = true
-                    Self.logger.warning("Clipboard has strings but access denied")
-                } else {
-                    Self.logger.debug("No content in clipboard")
-                }
+                // A nil payload does not prove that this copy is empty: permission or
+                // background restrictions may also hide its type metadata. Consume the
+                // count for this session, but allow one retry after a real background trip.
+                state.clipboardReadFailed = true
+                Self.logger.debug("No readable clipboard payload; awaiting foreground retry")
 
                 return .none
                 
             case .appDidBecomeActive:
+                if !state.isAppActive && state.clipboardReadFailed {
+                    state.lastChangeCount = -1
+                    state.clipboardReadFailed = false
+                }
                 state.isAppActive = true
-                return .send(.flushPendingPiPItems)
+                return .concatenate(
+                    .send(.flushPendingPiPItems),
+                    state.isMonitoring ? .send(.checkClipboard) : .none
+                )
                 
             case .appDidEnterBackground:
                 state.isAppActive = false
@@ -615,6 +631,10 @@ struct ClipboardHistoryFeature {
                 return .none
                 
             case .onAppear:
+                if !state.hasInitializedMonitoring {
+                    state.hasInitializedMonitoring = true
+                    state.startMonitoringAfterInitialLoad = true
+                }
                 var effects: [Effect<Action>] = [
                     .send(.updateProStatus),
                     .send(.loadItems),
@@ -762,6 +782,8 @@ struct ClipboardHistoryFeature {
 
 
             case let .itemsLoaded(items):
+                let shouldStartMonitoring = state.startMonitoringAfterInitialLoad
+                state.startMonitoringAfterInitialLoad = false
                 state.items = items.sorted(by: Self.isEarlierInHistory)
                 Self.logger.info("Loaded \(items.count) items from storage")
 
@@ -773,7 +795,8 @@ struct ClipboardHistoryFeature {
                 return .merge(
                     .run { _ in await pip.updateItems(latestItems) },
                     // 前回起動時にPiP中で本保存できず退避されたアイテムがあれば復旧する
-                    .send(.flushPendingPiPItems)
+                    .send(.flushPendingPiPItems),
+                    shouldStartMonitoring ? .send(.startMonitoring) : .none
                 )
 
             case .saveItems:

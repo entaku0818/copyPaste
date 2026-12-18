@@ -836,7 +836,9 @@ final class ClipboardHistoryFeatureTests: XCTestCase {
     /// onAppear は App Open広告の結果を待ってから起動時判定を送ること。
     func testOnAppear_passesAppOpenAdResultToLaunchCheck() async {
         UserDefaults.standard.set(AppReview.Config.launchTrigger, forKey: "clipkit.launchCount")
-        let store = TestStore(initialState: foregroundState()) {
+        var state = foregroundState()
+        state.hasInitializedMonitoring = true
+        let store = TestStore(initialState: state) {
             ClipboardHistoryFeature()
         } withDependencies: {
             $0.appOpenAd = AppOpenAdClient(coldStartDidShowAd: { true })

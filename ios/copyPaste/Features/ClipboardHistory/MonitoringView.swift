@@ -104,7 +104,6 @@ struct MonitoringView: View {
         .navigationTitle("monitoring.title")
         .onAppear {
             store.send(.onAppear)
-            store.send(.startMonitoring)
         }
         .alert(
             "permission.title",

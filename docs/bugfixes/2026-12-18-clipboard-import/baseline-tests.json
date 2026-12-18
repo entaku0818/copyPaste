@@ -1,0 +1,47 @@
+{
+  "source": "8da4774 / v1.8.1 product source, new regression tests only",
+  "xcodebuild_exit_code": 65,
+  "cases": [
+    {
+      "test": "testBackgroundReadWithoutPayloadOrTypesIsRetriedOnReturn",
+      "result": "failed"
+    },
+    {
+      "test": "testCopyingExistingHistoryClearsOldRetryFlag",
+      "result": "failed"
+    },
+    {
+      "test": "testExplicitStopIsNotUndoneByHistoryReload",
+      "result": "passed"
+    },
+    {
+      "test": "testForegroundImportsImmediatelyWithoutWaitingForTimer",
+      "result": "failed"
+    },
+    {
+      "test": "testInitialHistoryLoadStartsCaptureWithoutVisitingMonitoringTab",
+      "result": "failed"
+    },
+    {
+      "test": "testNoPayloadRetainsRetryEvenWithoutForegroundTypeMetadata",
+      "result": "failed"
+    },
+    {
+      "test": "testNoPiPBackgroundCaptureAndNoImportAfterExplicitStop",
+      "result": "passed"
+    },
+    {
+      "test": "testPermissionDialogReactivationDoesNotResetFailedRead",
+      "result": "failed"
+    },
+    {
+      "test": "testUnavailablePiPReadRetriesSameChangeCountOnForegroundOnlyOnce",
+      "result": "failed"
+    }
+  ],
+  "passed": 2,
+  "failed_cases": 7,
+  "assertion_failures": 29,
+  "note": "Includes expected action-flow assertions for new immediate check; not 29 independent defects.",
+  "initial_load_test_note": "Baseline initial-load case drove itemsLoaded directly. Final regression was strengthened to drive onAppear through repository load into itemsLoaded."
+}

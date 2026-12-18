@@ -1,0 +1,82 @@
+{
+  "xcodebuild_exit_code": 0,
+  "runtime": "iOS 27.0 Simulator",
+  "sdk": "iOS Simulator 27.1",
+  "cases": [
+    {
+      "class": "ClipboardCaptureRegressionTests",
+      "test": "testCapturesAllMessagesFromMultiplePasteboardItemsOnlyOnce",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardCaptureRegressionTests",
+      "test": "testCapturesTextCopiedBeforeStateWasCreatedOnlyOnce",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardCaptureRegressionTests",
+      "test": "testDifferentImagesOfSameSizeAreCaptured",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardCaptureRegressionTests",
+      "test": "testFailedReadIsRetriedAfterReturningFromSettings",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardCaptureRegressionTests",
+      "test": "testPermissionRequestCapturesAllMessages",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testBackgroundReadWithoutPayloadOrTypesIsRetriedOnReturn",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testCopyingExistingHistoryClearsOldRetryFlag",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testExplicitStopIsNotUndoneByHistoryReload",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testForegroundImportsImmediatelyWithoutWaitingForTimer",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testInitialHistoryLoadStartsCaptureWithoutVisitingMonitoringTab",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testNoPayloadRetainsRetryEvenWithoutForegroundTypeMetadata",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testNoPiPBackgroundCaptureAndNoImportAfterExplicitStop",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testPermissionDialogReactivationDoesNotResetFailedRead",
+      "result": "passed"
+    },
+    {
+      "class": "ClipboardImportLifecycleTests",
+      "test": "testUnavailablePiPReadRetriesSameChangeCountOnForegroundOnlyOnce",
+      "result": "passed"
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "new_lifecycle_tests": 9,
+  "existing_capture_tests": 5,
+  "source": "git archive 8da4774 + only this task patch, excluding pre-existing drafts"
+}

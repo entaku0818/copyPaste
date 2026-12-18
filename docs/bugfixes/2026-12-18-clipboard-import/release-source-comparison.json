@@ -1,0 +1,12 @@
+{
+  "ios/copyPaste/Features/ClipboardHistory/ClipboardHistoryFeature.swift": {
+    "16090b2": "247f8f984c031df90c11a4c073ac789195f9b16f420393e88ecfe03e55a57195",
+    "v1.8.1": "247f8f984c031df90c11a4c073ac789195f9b16f420393e88ecfe03e55a57195",
+    "HEAD": "247f8f984c031df90c11a4c073ac789195f9b16f420393e88ecfe03e55a57195"
+  },
+  "ios/copyPaste/Features/ClipboardHistory/MonitoringView.swift": {
+    "16090b2": "e4732cffb4e4d898cb8b4fbd69e027e2f9ebd7ce718801db324a7a6452b9709b",
+    "v1.8.1": "e4732cffb4e4d898cb8b4fbd69e027e2f9ebd7ce718801db324a7a6452b9709b",
+    "HEAD": "e4732cffb4e4d898cb8b4fbd69e027e2f9ebd7ce718801db324a7a6452b9709b"
+  }
+}

@@ -67,7 +67,11 @@ struct ClipKitApp: App {
         WindowGroup {
             Group {
             #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("--screenshots") {
+            // Unit tests mutate shared defaults (including onboarding). Do not let the
+            // host UI start a second live monitoring store alongside TestStore fixtures.
+            if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+                Color.clear
+            } else if ProcessInfo.processInfo.arguments.contains("--screenshots") {
                 let args = ProcessInfo.processInfo.arguments
                 let screenIndex = args.firstIndex(of: "--screen").flatMap { Int(args[$0 + 1]) } ?? 0
                 let screens = ScreenshotScreen.allCases

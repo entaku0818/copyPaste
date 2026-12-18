@@ -1,0 +1,23 @@
+{
+  "debug_build": "BUILD SUCCEEDED",
+  "targeted_unit_tests": {
+    "passed": 14,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "ui_smoke": {
+    "passed": 1,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "full_unit_suite": "incomplete: system wait, interrupted; not a pass",
+  "ios_26_5": "test runner launch incomplete, no test results",
+  "ios_26_6_2_device": "not verified",
+  "test_source_sha256": {
+    "ios/copyPaste/Features/ClipboardHistory/ClipboardHistoryFeature.swift": "1aa7d5be24c9b48a5d200ed229a0eb68bd1d759220f5dbc3f26d798c44e00718",
+    "ios/copyPaste/Features/ClipboardHistory/MonitoringView.swift": "68e6daf9239f8ed7ca0ec119afd1d242e66030bf5bde67cc5e42d95a58639c39",
+    "ios/copyPasteTests/ClipboardHistoryFeatureTests.swift": "6e8b84f1771bbc569392ad6fc3b03d571e9ced4dd05520b0c119a930925398cf",
+    "ios/copyPaste/copyPasteApp.swift": "27ad00479a0cd2c60bbddea386a3c6bfa7e4ce409e914dfeda5f21a99590445f",
+    "ios/copyPasteTests/ClipboardImportLifecycleTests.swift": "f1737bd1037bf4340cd3f98e258cc051698a9ac92ed128b43e34f345bfddad2f"
+  }
+}
