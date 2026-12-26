@@ -14,6 +14,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
     FirebaseApp.configure()
+    ConversionAnalytics.shared.launch()
     Analytics.logEvent(AnalyticsEventAppOpen, parameters: nil)
     // 起動回数はここで数える。プロセス起動につき必ず1回しか呼ばれないため。
     // 以前はViewの .onAppear を起点にしていたが、TabViewが複数タブの onAppear を
@@ -102,8 +103,13 @@ struct ClipKitApp: App {
             }
             .tint(ClipKitColor.indigo)
             .task { flushKeyboardUsage() }
-            .onChange(of: scenePhase) { _, phase in
-                if phase == .active { flushKeyboardUsage() }
+            .onChange(of: scenePhase, initial: true) { old, phase in
+                if phase == .active {
+                    ConversionAnalytics.shared.foreground()
+                    if old != phase { flushKeyboardUsage() }
+                } else if phase == .background {
+                    ConversionAnalytics.shared.background()
+                }
             }
         }
     }

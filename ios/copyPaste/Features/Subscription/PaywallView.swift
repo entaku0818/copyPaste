@@ -243,6 +243,7 @@ struct PaywallView: View {
             }
         }
         .presentationDetents([.large])
+        .onAppear { ConversionAnalytics.shared.log("paywall_viewed", eventParameters.dictionary) }
         .task {
             await loadOfferings()
         }

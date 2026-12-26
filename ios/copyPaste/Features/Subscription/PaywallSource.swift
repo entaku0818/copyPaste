@@ -60,7 +60,7 @@ struct PaywallAnalyticsClient {
 extension PaywallAnalyticsClient: DependencyKey {
     static let liveValue = PaywallAnalyticsClient(
         logShown: { source in
-            Analytics.logEvent("show_paywall", parameters: ["source": source.rawValue])
+            ConversionAnalytics.shared.log("show_paywall", ["source": source.rawValue])
         }
     )
 
@@ -135,6 +135,6 @@ struct PaywallEventParameters: Equatable {
 extension PaywallAnalyticsClient {
     /// ペイウォール内のイベントを送る（View から直接呼ぶ）
     static func log(_ event: PaywallEvent, _ parameters: PaywallEventParameters) {
-        Analytics.logEvent(event.rawValue, parameters: parameters.dictionary)
+        ConversionAnalytics.shared.log(event.rawValue, parameters.dictionary)
     }
 }

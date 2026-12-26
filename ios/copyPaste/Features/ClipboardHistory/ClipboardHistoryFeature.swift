@@ -52,6 +52,7 @@ struct ClipboardHistoryFeature {
         }
 
         // スニペット件数制限（無料: 3件、Pro: 無制限）
+        static let freeFavoriteLimit = 10
         static let freeSnippetLimit = 3
         var maxSnippetCount: Int {
             return isProUser ? Int.max : Self.freeSnippetLimit
@@ -121,7 +122,7 @@ struct ClipboardHistoryFeature {
         case showImagePreview(ClipboardItem)
         case dismissImagePreview
         case loadItems
-        case itemsLoaded([ClipboardItem])
+        case itemsLoaded([ClipboardItem]?)
         case saveItems
         /// CloudKitのリモート変更通知の購読を開始する（issue #102）
         case observeRemoteChanges
@@ -151,7 +152,7 @@ struct ClipboardHistoryFeature {
         case permanentlyDeleteItem(ClipboardItem)
         case emptyTrash
         case loadSnippets
-        case snippetsLoaded([Snippet])
+        case snippetsLoaded([Snippet]?)
         case saveSnippets
         case saveCreatedSnippet
         case addSnippet(title: String, content: String)
@@ -221,6 +222,31 @@ struct ClipboardHistoryFeature {
     
     var body: some ReducerOf<Self> {
         Reduce { state, action in
+            defer {
+                switch action {
+                case .itemsLoaded(nil):
+                    ConversionAnalytics.shared.invalidate(history: true)
+                case .snippetsLoaded(nil):
+                    ConversionAnalytics.shared.invalidate(history: false)
+                case .flushPendingPiPItems where state.items.isEmpty:
+                    break
+                case .itemsLoaded, .addItem, .sharedItemSaved, .removeItems, .restoreItem,
+                     .toggleFavorite, .flushPendingPiPItems, .clearAll:
+                    ConversionAnalytics.shared.inventory(
+                        history: state.items.count, favorites: state.items.lazy.filter(\.isFavorite).count,
+                        oldest: state.items.lazy.map(\.timestamp).min(), snippets: nil, free: !state.isProUser
+                    )
+                case .snippetsLoaded, .addSnippet, .deleteSnippets:
+                    ConversionAnalytics.shared.inventory(
+                        history: nil, favorites: nil, oldest: nil, snippets: state.snippets.count, free: !state.isProUser
+                    )
+                case .updateProStatus:
+                    ConversionAnalytics.shared.inventory(
+                        history: nil, favorites: nil, oldest: nil, snippets: nil, free: !state.isProUser
+                    )
+                default: break
+                }
+            }
             switch action {
             case let .addItem(item):
                 state.items.insert(item, at: 0)
@@ -237,6 +263,9 @@ struct ClipboardHistoryFeature {
                     let overflowCount = state.items.count - limit
                     overflowItems = Array(state.items.suffix(overflowCount))
                     state.items.removeLast(overflowCount)
+                }
+                if !overflowItems.isEmpty {
+                    ConversionAnalytics.shared.log("free_limit_overflow", ["ck_limit": "history"])
                 }
                 state.captureCount += 1
                 UserDefaults.standard.set(state.captureCount, forKey: "clipkit.captureCount")
@@ -422,7 +451,7 @@ struct ClipboardHistoryFeature {
                     let currentFavoriteCount = state.items.filter { $0.isFavorite }.count
                     let isCurrentlyFavorite = state.items.first(where: { $0.id == item.id })?.isFavorite ?? false
                     // 解除は常に可能。追加は10件未満のときのみ
-                    if !isCurrentlyFavorite && currentFavoriteCount >= 10 {
+                    if !isCurrentlyFavorite && currentFavoriteCount >= State.freeFavoriteLimit {
                         return .send(.showPaywall(.favoriteLimit))
                     }
                 }
@@ -776,12 +805,13 @@ struct ClipboardHistoryFeature {
                         await send(.itemsLoaded(items))
                     } catch {
                         Self.logger.error("Failed to load items: \(error.localizedDescription)")
-                        await send(.itemsLoaded([]))
+                        await send(.itemsLoaded(nil))
                     }
                 }
 
 
-            case let .itemsLoaded(items):
+            case let .itemsLoaded(loaded):
+                let items = loaded ?? []
                 let shouldStartMonitoring = state.startMonitoringAfterInitialLoad
                 state.startMonitoringAfterInitialLoad = false
                 state.items = items.sorted(by: Self.isEarlierInHistory)
@@ -831,6 +861,11 @@ struct ClipboardHistoryFeature {
                 .cancellable(id: CancelID.remoteChangeReload, cancelInFlight: true)
 
             case let .showPaywall(source):
+                if source == .favoriteLimit || source == .snippetLimit || source == .snippetsAddButton {
+                    ConversionAnalytics.shared.log("free_limit_blocked", [
+                        "ck_limit": source == .favoriteLimit ? "favorite" : "snippet", "source": source.rawValue
+                    ])
+                }
                 paywallAnalytics.logShown(source)
                 state.paywallSource = source
                 state.showPaywall = true
@@ -987,11 +1022,12 @@ struct ClipboardHistoryFeature {
                         await send(.snippetsLoaded(snippets))
                     } catch {
                         Self.logger.error("Failed to load snippets: \(error.localizedDescription)")
-                        await send(.snippetsLoaded([]))
+                        await send(.snippetsLoaded(nil))
                     }
                 }
 
-            case let .snippetsLoaded(snippets):
+            case let .snippetsLoaded(loaded):
+                let snippets = loaded ?? []
                 state.snippets = snippets.sorted { $0.sortOrder < $1.sortOrder }
                 return .none
 

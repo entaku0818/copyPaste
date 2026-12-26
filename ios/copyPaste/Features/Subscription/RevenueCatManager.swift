@@ -9,7 +9,9 @@ private let logger = Logger(subsystem: "com.entaku.clipkit", category: "RevenueC
 final class RevenueCatManager: NSObject, ObservableObject {
     static let shared = RevenueCatManager()
 
-    @Published private(set) var customerInfo: CustomerInfo?
+    @Published private(set) var customerInfo: CustomerInfo? {
+        didSet { ConversionAnalytics.shared.updateAccess(ConversionAnalytics.status(customerInfo)) }
+    }
     @Published private(set) var offerings: Offerings?
     @Published private(set) var isProUser = false
     /// 商品ID → 導入オファー（無料トライアル）の適格状態
