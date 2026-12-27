@@ -30,7 +30,7 @@ final class KeyboardUsageCounterTests: XCTestCase {
         XCTAssertEqual(received, [3])
         let data = try Data(contentsOf: directory.appendingPathComponent("keyboard-usage.json"))
         let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(Set(payload.keys), ["schema_version", "consent", "count"])
+        XCTAssertEqual(Set(payload.keys), ["schema_version", "consent", "count", "lastAction"])
         XCTAssertEqual(payload["count"] as? Int, 0)
     }
 

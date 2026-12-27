@@ -506,6 +506,7 @@ class KeyboardViewController: UIInputViewController {
                     self.measureFeature(.relatedURL(action: .selected, outcome: .requested))
                 }
                 self.textDocumentProxy.insertText(transform.apply(to: sourceText))
+                KeyboardUsageCounter.shared.recordAction(hasFullAccess: self.hasFullAccess)
                 if self.displayMode == .related && item.type == .url {
                     self.measureFeature(.relatedURL(action: .insertRequested, outcome: .requested))
                 }
@@ -772,11 +773,13 @@ class KeyboardViewController: UIInputViewController {
             if let text = item.textContent {
                 KeyboardLogger.log(.paste, "text(\(text.count)chars)")
                 textDocumentProxy.insertText(text)
+                KeyboardUsageCounter.shared.recordAction(hasFullAccess: hasFullAccess)
             }
         case .url:
             if let url = item.url {
                 KeyboardLogger.log(.paste, "url")
                 textDocumentProxy.insertText(url.absoluteString)
+                KeyboardUsageCounter.shared.recordAction(hasFullAccess: hasFullAccess)
                 if displayMode == .related {
                     // insertText returns void. This measures the request only,
                     // never a successful insertion observed in the host.
@@ -807,6 +810,7 @@ class KeyboardViewController: UIInputViewController {
                 showImageCopyNotice(String(localized: "keyboard.image.copyFailed", defaultValue: "Could not copy this image. Open ClipKit to check it."))
                 return
             }
+            KeyboardUsageCounter.shared.recordAction(hasFullAccess: hasFullAccess)
             // A verified pasteboard write is not an observed host paste.
             if displayMode == .related { measureFeature(.relatedImage(.success)) }
             showImageCopyNotice(String(localized: "keyboard.image.copied", defaultValue: "Image copied. Choose Paste in the destination app. Fields that do not support images cannot paste it."))
@@ -814,6 +818,7 @@ class KeyboardViewController: UIInputViewController {
             if let fileName = item.fileName {
                 KeyboardLogger.log(.paste, "file")
                 textDocumentProxy.insertText(fileName)
+                KeyboardUsageCounter.shared.recordAction(hasFullAccess: hasFullAccess)
             }
         }
     }

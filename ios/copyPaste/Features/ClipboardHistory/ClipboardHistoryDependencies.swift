@@ -315,7 +315,7 @@ struct SnippetSaveTelemetryClient {
 }
 extension SnippetSaveTelemetryClient: DependencyKey {
     static let liveValue = Self(completed: {
-        FirebaseAnalytics.Analytics.logEvent("snippet_save_completed", parameters: nil)
+        ConversionAnalytics.shared.log("snippet_save_completed")
     })
     static let testValue = Self(completed: {})
 }

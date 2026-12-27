@@ -10,7 +10,13 @@ final class RevenueCatManager: NSObject, ObservableObject {
     static let shared = RevenueCatManager()
 
     @Published private(set) var customerInfo: CustomerInfo? {
-        didSet { ConversionAnalytics.shared.updateAccess(ConversionAnalytics.status(customerInfo)) }
+        didSet {
+            let pro = customerInfo?.entitlements["pro"]
+            ConversionAnalytics.shared.updateAccess(
+                ConversionAnalytics.status(customerInfo), original: pro?.originalPurchaseDate,
+                end: pro?.expirationDate, purchase: pro?.latestPurchaseDate
+            )
+        }
     }
     @Published private(set) var offerings: Offerings?
     @Published private(set) var isProUser = false

@@ -4,7 +4,7 @@ import RevenueCat
 
 /// Only aggregate values enter this recorder. Day boundaries match the GA property (JST).
 final class ConversionAnalytics: @unchecked Sendable {
-    static let shared = ConversionAnalytics(defaults: .standard) { name, fields in
+    static let shared = ConversionAnalytics(defaults: .standard, keyboard: .shared) { name, fields in
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
         Analytics.logEvent(name, parameters: fields)
     }
@@ -16,6 +16,7 @@ final class ConversionAnalytics: @unchecked Sendable {
 
     private let lock = NSLock()
     private let defaults: UserDefaults
+    private let keyboard: KeyboardUsageCounter?
     private let emit: (String, [String: String]) -> Void
     private let prefix = "clipkit.conversion."
     private var history: Int?
@@ -23,12 +24,25 @@ final class ConversionAnalytics: @unchecked Sendable {
     private var snippets: Int?
     private var oldest: Date?
     private var access = "unknown"
+    private var trial: TrialObservation? {
+        didSet {
+            if let trial, let data = try? JSONEncoder().encode(trial) {
+                defaults.set(data, forKey: prefix + "trial")
+            } else {
+                defaults.removeObject(forKey: prefix + "trial")
+            }
+        }
+    }
     private var freeRules = false
     private var active = false
 
-    init(defaults: UserDefaults, emit: @escaping (String, [String: String]) -> Void) {
+    init(defaults: UserDefaults, keyboard: KeyboardUsageCounter? = nil, emit: @escaping (String, [String: String]) -> Void) {
         self.defaults = defaults
+        self.keyboard = keyboard
         self.emit = emit
+        if let data = defaults.data(forKey: prefix + "trial") {
+            trial = try? JSONDecoder().decode(TrialObservation.self, from: data)
+        }
     }
 
     private func day(_ date: Date) -> Int {
@@ -56,7 +70,7 @@ final class ConversionAnalytics: @unchecked Sendable {
             if !days.contains(today) {
                 days.append(today)
                 defaults.set(days, forKey: prefix + "days")
-                if access != "unknown" { emit("pro_access_observed", fields(today)) }
+                if access != "unknown" { emitAccess(now) }
                 for limit in Limit.allCases {
                     if let first = firstDay(limit), first < today {
                         emit("free_limit_return", fields(today).merging(["ck_limit": limit.rawValue]) { _, new in new })
@@ -87,13 +101,40 @@ final class ConversionAnalytics: @unchecked Sendable {
         }
     }
 
-    func updateAccess(_ value: String, now: Date = Date()) {
+    func updateAccess(_ value: String, original: Date? = nil, end: Date? = nil,
+                      purchase: Date? = nil, now: Date = Date()) {
         lock.withLock {
-            guard access != value else { return }
+            let changed = access != value
             access = value
+            if let previous = trial, now.timeIntervalSince(previous.end) > 30 * 86400 {
+                trial = nil
+            }
+            if value == "trial", let original, let end, original <= now, now < end,
+               trial?.original != original || trial?.end != end {
+                trial = TrialObservation(original: original, end: end)
+                emit("trial_observed", fields(day(now)))
+            } else if value == "paid", trial?.follow(original: original, purchase: purchase, now: now) == true {
+                var params = fields(day(now))
+                if let trial {
+                    params["ck_trial_actions"] = trial.actions
+                    params["ck_keyboard_use"] = keyboard?.trialUse(start: trial.original, end: trial.end, at: now)
+                }
+                emit("trial_paid_observed", params)
+            }
+            guard changed else { return }
             observe(now)
-            if active { emit("pro_access_observed", fields(day(now))) }
+            if active { emitAccess(now) }
         }
+    }
+
+    private func emitAccess(_ now: Date) {
+        var params = fields(day(now))
+        if access == "trial", let trial, trial.original <= now, now < trial.end, !trial.followed {
+            params["ck_keyboard_use"] = keyboard?.trialUse(start: trial.original, end: trial.end, at: now)
+        } else if access == "trial" {
+            params["ck_access"] = "unknown"
+        }
+        emit("pro_access_observed", params)
     }
 
     func invalidate(history failedHistory: Bool) {
@@ -172,7 +213,15 @@ final class ConversionAnalytics: @unchecked Sendable {
 
     func log(_ name: String, _ params: [String: String] = [:]) {
         lock.withLock {
-            var result = fields(day(Date()))
+            let now = Date()
+            var result = fields(day(now))
+            if access == "trial" {
+                if let prior = trial, prior.original <= now, now < prior.end, !prior.followed {
+                    trial?.record(name, now: now)
+                } else {
+                    result["ck_access"] = "unknown"
+                }
+            }
             result["ck_trigger"] = params["source"]
             emit(name, result.merging(params) { _, new in new })
         }

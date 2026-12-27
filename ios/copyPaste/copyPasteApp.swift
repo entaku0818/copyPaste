@@ -106,6 +106,13 @@ struct ClipKitApp: App {
             .onChange(of: scenePhase, initial: true) { old, phase in
                 if phase == .active {
                     ConversionAnalytics.shared.foreground()
+                    if FeatureMeasurementAnalytics.live.collectionAllowed() {
+                        KeyboardRetention(defaults: .standard, counter: .shared).observe(
+                            now: Date(), setting: .read(UserDefaults.standard.stringArray(forKey: "AppleKeyboards"))
+                        ) { name, params in
+                            Analytics.logEvent(name, parameters: params)
+                        }
+                    }
                     if old != phase { flushKeyboardUsage() }
                 } else if phase == .background {
                     ConversionAnalytics.shared.background()

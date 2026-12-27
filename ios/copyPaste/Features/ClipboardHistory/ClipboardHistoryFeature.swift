@@ -408,7 +408,7 @@ struct ClipboardHistoryFeature {
                 }
                 state.copyCount += 1
                 UserDefaults.standard.set(state.copyCount, forKey: "clipkit.copyCount")
-                Analytics.logEvent("copy_item", parameters: ["item_type": item.type.rawValue])
+                ConversionAnalytics.shared.log("copy_item", ["item_type": item.type.rawValue])
                 let afterCopy = Array(state.items.prefix(5))
                 let isProUser = state.isProUser
                 let pipEffect: Effect<Action> = .run { _ in await pip.updateItems(afterCopy) }
@@ -431,6 +431,7 @@ struct ClipboardHistoryFeature {
                 state.lastChangeCount = UIPasteboard.general.changeCount
                 state.clipboardReadFailed = false
                 state.copiedSnippetID = id
+                ConversionAnalytics.shared.log("snippet_copy")
                 // Do not send titles, content, IDs, or expanded variables to Analytics.
                 // Existing copy_item means history reuse; this is a distinct local operation.
                 return .run { send in

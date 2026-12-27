@@ -23,13 +23,18 @@ final class KeyboardUsageCounter: @unchecked Sendable {
         var consent = false
         var count = 0
         var featureQueue: [FeatureRecord] = []
-        enum CodingKeys: String, CodingKey { case schema_version, consent, count, featureQueue }
+        // Local-only evidence. Reset together with consent on opt-out or re-consent.
+        var lastAction: Date?
+        var observedDays: [Int: Bool] = [:]
+        enum CodingKeys: String, CodingKey { case schema_version, consent, count, featureQueue, lastAction, observedDays }
         init(consent: Bool = false) { self.consent = consent }
         init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             schema_version = try c.decode(Int.self, forKey: .schema_version)
             consent = try c.decode(Bool.self, forKey: .consent)
             count = try c.decode(Int.self, forKey: .count)
+            lastAction = try c.decodeIfPresent(Date.self, forKey: .lastAction)
+            observedDays = try c.decodeIfPresent([Int: Bool].self, forKey: .observedDays) ?? [:]
             featureQueue = try c.decodeIfPresent([FeatureRecord].self, forKey: .featureQueue) ?? []
         }
         func encode(to encoder: Encoder) throws {
@@ -37,6 +42,8 @@ final class KeyboardUsageCounter: @unchecked Sendable {
             try c.encode(schema_version, forKey: .schema_version)
             try c.encode(consent, forKey: .consent)
             try c.encode(count, forKey: .count)
+            try c.encodeIfPresent(lastAction, forKey: .lastAction)
+            if !observedDays.isEmpty { try c.encode(observedDays, forKey: .observedDays) }
             if !featureQueue.isEmpty { try c.encode(featureQueue, forKey: .featureQueue) }
         }
     }
@@ -59,11 +66,43 @@ final class KeyboardUsageCounter: @unchecked Sendable {
     }
 
     func recordInsertRequested(hasFullAccess: Bool) {
+        recordAction(hasFullAccess: hasFullAccess, snippet: true)
+    }
+
+    /// No input kind, host, or payload. Only the existing snippet counter is incremented.
+    func recordAction(hasFullAccess: Bool, snippet: Bool = false) {
         guard hasFullAccess else { return }
         _ = transaction(nonblocking: true) { state in
             guard state.consent else { return }
-            state.count = min(state.count + 1, limit)
+            if snippet { state.count = min(state.count + 1, limit) }
+            state.lastAction = now()
         }
+    }
+
+    /// Called by the main app only. Freeze the signal at first foreground, never backfill
+    /// it with an action on a return day. A missing signal cannot establish non-use.
+    func usageSnapshot(day: Int, date: Date) -> [Int: String] {
+        transaction { state -> [Int: String] in
+            guard state.consent else { return [:] }
+            if let action = state.lastAction, !(0..<604800).contains(date.timeIntervalSince(action)) {
+                state.lastAction = nil
+            }
+            state.observedDays = state.observedDays.filter { (day - 7...day).contains($0.key) }
+            if state.observedDays[day] == nil {
+                state.observedDays[day] = state.lastAction != nil
+            }
+            return state.observedDays.mapValues { $0 ? "observed" : "no_signal" }
+        } ?? [:]
+    }
+
+    /// A newer action can obscure earlier activity. Never treat a missing match as non-use.
+    func trialUse(start: Date, end: Date, at date: Date) -> String {
+        transaction { state in
+            guard state.consent, let action = state.lastAction,
+                  (0..<604800).contains(date.timeIntervalSince(action)),
+                  action >= start, action < end else { return "unknown" }
+            return "observed"
+        } ?? "unknown"
     }
 
     /// Claims before emitting: at-most-once best effort, with possible crash loss.
@@ -158,6 +197,7 @@ final class KeyboardUsageCounter: @unchecked Sendable {
             guard let data = try? Data(contentsOf: url), data.count < 64 * 1024,
                   let saved = try? JSONDecoder().decode(State.self, from: data),
                   (1...2).contains(saved.schema_version), (0...limit).contains(saved.count),
+                  saved.observedDays.count <= 8,
                   saved.featureQueue.count <= 100, saved.featureQueue.allSatisfy({ (0...3).contains($0.attempts) && $0.minute >= 0 }) else {
                 _ = write(state)
                 return nil
