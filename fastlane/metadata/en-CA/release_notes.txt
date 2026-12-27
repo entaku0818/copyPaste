@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Copy snippets directly from the list. Date and time placeholders are filled in when you copy.

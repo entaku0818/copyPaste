@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+जतन केलेला मजकूर थेट यादीतून कॉपी करा. कॉपी करताना तारीख आणि वेळेच्या व्हेरिएबल्सच्या जागी सध्याची तारीख आणि वेळ भरली जाते.

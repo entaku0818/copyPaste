@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Kopiera textutdrag direkt från listan. När du kopierar ersätts variablerna för datum och tid med dagens datum och aktuellt klockslag.

@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Copiază textele salvate direct din listă. La copiere, variabilele pentru dată și oră sunt înlocuite cu valorile curente.

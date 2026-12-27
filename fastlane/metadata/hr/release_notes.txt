@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Kopirajte spremljene tekstove izravno s popisa. Pri kopiranju se varijable datuma i vremena zamjenjuju trenutačnim vrijednostima.

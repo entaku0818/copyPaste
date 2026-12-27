@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+సేవ్ చేసిన వచనాన్ని జాబితా నుంచి నేరుగా కాపీ చేయండి. కాపీ చేసేటప్పుడు తేదీ, సమయ వేరియబుల్స్ స్థానంలో ప్రస్తుత తేదీ, సమయం చేర్చబడతాయి.

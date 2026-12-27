@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+คัดลอกข้อความที่บันทึกไว้จากรายการได้โดยตรง เมื่อคัดลอก ระบบจะแทนที่ตัวแปรวันที่และเวลาด้วยวันที่และเวลาปัจจุบัน

@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+सेव किए गए टेक्स्ट को सीधे सूची से कॉपी करें। कॉपी करते समय तारीख और समय के वेरिएबल की जगह मौजूदा तारीख और समय भर जाते हैं।

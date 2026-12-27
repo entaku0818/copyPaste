@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Копіюйте збережені тексти прямо зі списку. Під час копіювання змінні дати й часу замінюються поточними значеннями.

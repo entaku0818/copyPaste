@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Copia els textos desats directament de la llista. En copiar, les variables de data i hora se substitueixen pels valors actuals.

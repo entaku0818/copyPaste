@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Kopier tekstutdrag direkte fra listen. Når du kopierer, erstattes dato- og tidsvariablene med dagens dato og gjeldende klokkeslett.

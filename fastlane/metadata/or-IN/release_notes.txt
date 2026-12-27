@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+ତାଲିକାରୁ ସିଧାସଳଖ ସଞ୍ଚିତ ଲେଖା କପି କରନ୍ତୁ। କପି କରିବା ସମୟରେ ତାରିଖ ଓ ସମୟର ଭେରିଏବଲ୍ ବଦଳରେ ବର୍ତ୍ତମାନର ତାରିଖ ଓ ସମୟ ଭର୍ତ୍ତି ହୁଏ।

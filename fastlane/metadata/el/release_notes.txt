@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Αντιγράψτε αποθηκευμένα κείμενα απευθείας από τη λίστα. Κατά την αντιγραφή, οι μεταβλητές ημερομηνίας και ώρας παίρνουν τις τρέχουσες τιμές.

@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Salin teks tersimpan langsung dari daftar. Saat disalin, variabel tanggal dan waktu diganti dengan tanggal dan waktu saat ini.

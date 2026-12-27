@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+ಉಳಿಸಿದ ಪಠ್ಯವನ್ನು ಪಟ್ಟಿಯಿಂದ ನೇರವಾಗಿ ನಕಲಿಸಿ. ನಕಲಿಸುವಾಗ ದಿನಾಂಕ ಮತ್ತು ಸಮಯದ ವೇರಿಯೇಬಲ್‌ಗಳ ಬದಲಿಗೆ ಪ್ರಸ್ತುತ ದಿನಾಂಕ ಮತ್ತು ಸಮಯವನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ.

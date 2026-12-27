@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+現在可以直接從列表複製常用語。複製時，日期和時間變數會替換為目前的日期和時間。

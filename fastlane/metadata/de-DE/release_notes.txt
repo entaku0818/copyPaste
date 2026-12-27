@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Kopiere Textbausteine direkt aus der Liste. Platzhalter für Datum und Uhrzeit werden beim Kopieren mit den aktuellen Werten ausgefüllt.

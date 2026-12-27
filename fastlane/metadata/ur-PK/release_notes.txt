@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+محفوظ کردہ متن براہ راست فہرست سے کاپی کریں۔ کاپی کرتے وقت تاریخ اور وقت کے متغیرات کی جگہ موجودہ تاریخ اور وقت درج ہو جاتے ہیں۔

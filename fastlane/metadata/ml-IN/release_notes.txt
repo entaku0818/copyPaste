@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+പട്ടികയിൽ നിന്ന് നേരിട്ട് സംരക്ഷിച്ച ടെക്സ്റ്റ് പകർത്താം. പകർത്തുമ്പോൾ തീയതിയുടെയും സമയത്തിന്റെയും വേരിയബിളുകൾക്ക് പകരം നിലവിലെ തീയതിയും സമയവും ചേർക്കും.

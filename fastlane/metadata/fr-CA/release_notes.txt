@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Copiez vos extraits directement depuis la liste. La date et l’heure actuelles remplacent les variables lors de la copie.

@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+A mentett szövegeket közvetlenül a listából másolhatja. Másoláskor a dátum és az idő változóit az aktuális értékek váltják fel.

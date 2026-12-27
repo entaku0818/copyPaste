@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+சேமித்த உரையைப் பட்டியலிலிருந்து நேரடியாக நகலெடுக்கலாம். நகலெடுக்கும்போது தேதி மற்றும் நேர மாறிகளுக்குப் பதிலாக தற்போதைய தேதியும் நேரமும் நிரப்பப்படும்.

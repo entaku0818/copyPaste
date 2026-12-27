@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Salin teks yang disimpan terus daripada senarai. Semasa menyalin, pemboleh ubah tarikh dan masa digantikan dengan tarikh dan masa semasa.

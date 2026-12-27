@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Kopioi tekstikatkelmia suoraan luettelosta. Päivämäärän ja kellonajan muuttujat korvataan kopioitaessa nykyisillä arvoilla.

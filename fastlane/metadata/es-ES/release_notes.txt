@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+Copia textos guardados directamente desde la lista. Las variables de fecha y hora se sustituyen por los valores actuales al copiar.

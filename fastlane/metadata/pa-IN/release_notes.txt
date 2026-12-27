@@ -1,1 +1,1 @@
-Fixed an issue where copied items could be missing from history when opening ClipKit or returning from another app.
+ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਟੈਕਸਟ ਸਿੱਧਾ ਸੂਚੀ ਤੋਂ ਕਾਪੀ ਕਰੋ। ਕਾਪੀ ਕਰਨ ਵੇਲੇ ਤਾਰੀਖ ਅਤੇ ਸਮੇਂ ਦੇ ਵੇਰੀਏਬਲਾਂ ਦੀ ਥਾਂ ਮੌਜੂਦਾ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ ਭਰਿਆ ਜਾਂਦਾ ਹੈ।
