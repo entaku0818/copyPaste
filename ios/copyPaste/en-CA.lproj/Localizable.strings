@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Select Language";
 "debug.keyboardLog.empty" = "No Logs";
 "debug.keyboardLog.emptyDescription" = "Logs will appear here after you launch the keyboard extension.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Copy %@";
+"snippets.copy.hint" = "Copies the text, replacing date and time variables with current values.";
+"snippets.edit.hint" = "Edit this snippet.";

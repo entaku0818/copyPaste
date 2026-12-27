@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "选择语言";
 "debug.keyboardLog.empty" = "暂无日志";
 "debug.keyboardLog.emptyDescription" = "启动键盘扩展后，日志会显示在这里。";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "复制%@";
+"snippets.copy.hint" = "复制文本，并将日期和时间变量替换为当前值。";
+"snippets.edit.hint" = "编辑此常用文本。";

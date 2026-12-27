@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Selectează limba";
 "debug.keyboardLog.empty" = "Nu există jurnale";
 "debug.keyboardLog.emptyDescription" = "Jurnalele vor apărea aici după pornirea extensiei de tastatură.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Copiază %@";
+"snippets.copy.hint" = "Copiază textul și înlocuiește variabilele de dată și oră cu valorile curente.";
+"snippets.edit.hint" = "Editează acest fragment.";

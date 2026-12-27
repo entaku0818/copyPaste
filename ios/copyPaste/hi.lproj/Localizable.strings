@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "भाषा चुनें";
 "debug.keyboardLog.empty" = "कोई लॉग नहीं";
 "debug.keyboardLog.emptyDescription" = "कीबोर्ड एक्सटेंशन शुरू करने पर लॉग यहाँ दिखेंगे।";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ कॉपी करें";
+"snippets.copy.hint" = "पाठ कॉपी करता है और तारीख व समय के वेरिएबल को वर्तमान मानों से बदलता है।";
+"snippets.edit.hint" = "इस सहेजे गए पाठ को संपादित करें।";

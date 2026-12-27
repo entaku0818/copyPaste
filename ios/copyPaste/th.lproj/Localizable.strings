@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "เลือกภาษา";
 "debug.keyboardLog.empty" = "ไม่มีบันทึก";
 "debug.keyboardLog.emptyDescription" = "บันทึกจะแสดงที่นี่เมื่อเปิดส่วนขยายแป้นพิมพ์";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "คัดลอก %@";
+"snippets.copy.hint" = "คัดลอกข้อความและแทนตัวแปรวันที่และเวลาด้วยค่าปัจจุบัน";
+"snippets.edit.hint" = "แก้ไขข้อความที่บันทึกไว้นี้";

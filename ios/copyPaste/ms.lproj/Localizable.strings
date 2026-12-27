@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Pilih Bahasa";
 "debug.keyboardLog.empty" = "Belum Ada Log";
 "debug.keyboardLog.emptyDescription" = "Log akan muncul di sini setelah ekstensi papan kekunci dibuka.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Salin %@";
+"snippets.copy.hint" = "Menyalin teks dan menggantikan pemboleh ubah tarikh serta masa dengan nilai semasa.";
+"snippets.edit.hint" = "Edit petikan teks ini.";

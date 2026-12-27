@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "భాషను ఎంచుకోండి";
 "debug.keyboardLog.empty" = "లాగ్‌లు లేవు";
 "debug.keyboardLog.emptyDescription" = "కీబోర్డ్ ఎక్స్‌టెన్షన్ ప్రారంభించిన తర్వాత లాగ్‌లు ఇక్కడ కనిపిస్తాయి.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ కాపీ చేయండి";
+"snippets.copy.hint" = "వచనాన్ని కాపీ చేసి తేదీ మరియు సమయ వేరియబుల్స్‌ను ప్రస్తుత విలువలతో భర్తీ చేస్తుంది.";
+"snippets.edit.hint" = "ఈ సేవ్ చేసిన వచనాన్ని సవరించండి.";

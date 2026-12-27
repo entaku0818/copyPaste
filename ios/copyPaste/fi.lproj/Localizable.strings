@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Valitse kieli";
 "debug.keyboardLog.empty" = "Ei lokeja";
 "debug.keyboardLog.emptyDescription" = "Lokit näkyvät täällä, kun näppäimistölaajennus käynnistetään.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopioi %@";
+"snippets.copy.hint" = "Kopioi tekstin ja korvaa päivämäärän ja ajan muuttujat nykyisillä arvoilla.";
+"snippets.edit.hint" = "Muokkaa tätä tekstikatkelmaa.";

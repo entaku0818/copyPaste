@@ -34,6 +34,7 @@ struct ClipboardHistoryFeature {
         var isProUser: Bool = false
         var trashedItems: [ClipboardItem] = []
         var snippets: [Snippet] = []
+        var copiedSnippetID: UUID?
         var copyCount: Int = UserDefaults.standard.integer(forKey: "clipkit.copyCount")
         var captureCount: Int = UserDefaults.standard.integer(forKey: "clipkit.captureCount")
         var showSatisfactionPrompt: Bool = false
@@ -157,6 +158,8 @@ struct ClipboardHistoryFeature {
         case saveCreatedSnippet
         case addSnippet(title: String, content: String)
         case updateSnippet(Snippet)
+        case copySnippet(UUID)
+        case clearSnippetCopyFeedback
         case deleteSnippets(IndexSet)
         case moveSnippets(IndexSet, Int)
         /// タブが切り替わった。全画面広告を出すならこの自然な遷移点で出す
@@ -177,7 +180,9 @@ struct ClipboardHistoryFeature {
     @Dependency(\.paywallAnalytics) var paywallAnalytics
     @Dependency(\.autoPaywall) var autoPaywall
     @Dependency(\.date) var date
-    private enum CancelID { case monitoring, remoteChangeObservation, remoteChangeReload }
+    @Dependency(\.locale) var locale
+    @Dependency(\.timeZone) var timeZone
+    private enum CancelID { case monitoring, remoteChangeObservation, remoteChangeReload, snippetCopyFeedback }
 
     /// CloudKitの初期インポート時はリモート変更通知がバースト的に飛ぶため、
     /// 最後の通知からこの時間だけ待ってから1回だけ再読込する。
@@ -412,6 +417,31 @@ struct ClipboardHistoryFeature {
                     pipEffect,
                     .run { _ in await interstitialAd.onItemPasted(isProUser) }
                 )
+
+            case let .copySnippet(id):
+                // Resolve the current item by identity so stale/deleted rows cannot copy old text.
+                guard let snippet = state.snippets.first(where: { $0.id == id }),
+                      !snippet.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    return .none
+                }
+                UIPasteboard.general.string = SnippetVariableExpander.expand(
+                    snippet.content, date: date.now, locale: locale, timeZone: timeZone
+                )
+                // Our own copy must not be re-imported as a new captured history item.
+                state.lastChangeCount = UIPasteboard.general.changeCount
+                state.clipboardReadFailed = false
+                state.copiedSnippetID = id
+                // Do not send titles, content, IDs, or expanded variables to Analytics.
+                // Existing copy_item means history reuse; this is a distinct local operation.
+                return .run { send in
+                    try await clock.sleep(for: .seconds(2))
+                    await send(.clearSnippetCopyFeedback)
+                }
+                .cancellable(id: CancelID.snippetCopyFeedback, cancelInFlight: true)
+
+            case .clearSnippetCopyFeedback:
+                state.copiedSnippetID = nil
+                return .none
 
             case let .copyTransformedText(text, transform):
                 // 変換後テキストをクリップボードへ。lastChangeCount は更新せず、

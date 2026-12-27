@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Välj språk";
 "debug.keyboardLog.empty" = "Inga loggar";
 "debug.keyboardLog.emptyDescription" = "Loggar visas här när du startar tangentbordstillägget.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopiera %@";
+"snippets.copy.hint" = "Kopierar texten och ersätter datum- och tidsvariabler med aktuella värden.";
+"snippets.edit.hint" = "Redigera detta textutdrag.";

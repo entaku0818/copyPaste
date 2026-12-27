@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Vybrat jazyk";
 "debug.keyboardLog.empty" = "Žádné protokoly";
 "debug.keyboardLog.emptyDescription" = "Protokoly se zobrazí po spuštění rozšíření klávesnice.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopírovat %@";
+"snippets.copy.hint" = "Zkopíruje text a nahradí proměnné data a času aktuálními hodnotami.";
+"snippets.edit.hint" = "Upravit tento úryvek.";

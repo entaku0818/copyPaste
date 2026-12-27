@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Επιλογή γλώσσας";
 "debug.keyboardLog.empty" = "Δεν υπάρχουν αρχεία καταγραφής";
 "debug.keyboardLog.emptyDescription" = "Τα αρχεία καταγραφής θα εμφανιστούν εδώ όταν ξεκινήσει η επέκταση πληκτρολογίου.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Αντιγραφή %@";
+"snippets.copy.hint" = "Αντιγράφει το κείμενο και αντικαθιστά τις μεταβλητές ημερομηνίας και ώρας με τις τρέχουσες τιμές.";
+"snippets.edit.hint" = "Επεξεργασία αυτού του αποσπάσματος.";

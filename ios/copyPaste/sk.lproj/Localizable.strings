@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Vybrať jazyk";
 "debug.keyboardLog.empty" = "Žiadne záznamy";
 "debug.keyboardLog.emptyDescription" = "Záznamy sa zobrazia po spustení rozšírenia klávesnice.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopírovať %@";
+"snippets.copy.hint" = "Skopíruje text a nahradí premenné dátumu a času aktuálnymi hodnotami.";
+"snippets.edit.hint" = "Upraviť tento úryvok.";

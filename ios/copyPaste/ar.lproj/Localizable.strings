@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "اختيار اللغة";
 "debug.keyboardLog.empty" = "لا توجد سجلات";
 "debug.keyboardLog.emptyDescription" = "ستظهر السجلات هنا بعد تشغيل امتداد لوحة المفاتيح.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "نسخ %@";
+"snippets.copy.hint" = "ينسخ النص مع استبدال متغيرات التاريخ والوقت بالقيم الحالية.";
+"snippets.edit.hint" = "تعديل هذا النص المحفوظ.";

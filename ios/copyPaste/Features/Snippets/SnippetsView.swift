@@ -18,24 +18,12 @@ struct SnippetsView: View {
             } else {
                 List {
                     ForEach(Array(store.snippets.enumerated()), id: \.element.id) { index, snippet in
-                        Button {
-                            editingSnippet = snippet
-                        } label: {
-                            HStack(spacing: ClipKitSpacing.rowGap) {
-                                IconBadge(systemImage: "text.quote", colors: ClipKitColor.badgeIndigo, size: 40)
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(snippet.displayTitle)
-                                        .font(ClipKitFont.rowTitleEmphasized)
-                                        .foregroundColor(ClipKitColor.textPrimary)
-                                        .lineLimit(1)
-                                    Text(snippet.content)
-                                        .font(ClipKitFont.meta)
-                                        .foregroundColor(ClipKitColor.textTertiary)
-                                        .lineLimit(2)
-                                }
-                                Spacer()
-                            }
-                        }
+                        SnippetListRow(
+                            snippet: snippet,
+                            copied: store.copiedSnippetID == snippet.id,
+                            onEdit: { editingSnippet = snippet },
+                            onCopy: { store.send(.copySnippet(snippet.id)) }
+                        )
                         .clipKitCardRow(.at(index, count: store.snippets.count))
                     }
                     .onDelete { store.send(.deleteSnippets($0)) }
@@ -99,6 +87,71 @@ struct SnippetsView: View {
                 updated.title = title
                 updated.content = content
                 store.send(.updateSnippet(updated))
+            }
+        }
+    }
+}
+
+/// Separate borderless buttons prevent a copy tap from also opening the editor in a List.
+private struct SnippetListRow: View {
+    let snippet: Snippet
+    let copied: Bool
+    let onEdit: () -> Void
+    let onCopy: () -> Void
+    @Environment(\.editMode) private var editMode
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        HStack(spacing: ClipKitSpacing.rowGap) {
+            Button(action: onEdit) {
+                HStack(spacing: ClipKitSpacing.rowGap) {
+                    IconBadge(systemImage: "text.quote", colors: ClipKitColor.badgeIndigo, size: 40)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(snippet.displayTitle)
+                            .font(ClipKitFont.rowTitleEmphasized)
+                            .foregroundColor(ClipKitColor.textPrimary)
+                            .lineLimit(1)
+                        Text(snippet.content)
+                            .font(ClipKitFont.meta)
+                            .foregroundColor(ClipKitColor.textTertiary)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("snippet.edit.\(snippet.id)")
+            .accessibilityHint(Text("snippets.edit.hint"))
+
+            Button(action: onCopy) {
+                Group {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        Image(systemName: copied ? "checkmark" : "doc.on.doc")
+                    } else {
+                        Label(copied ? String(localized: "copy.done") : String(localized: "copy.action"),
+                              systemImage: copied ? "checkmark" : "doc.on.doc")
+                            .lineLimit(1)
+                    }
+                }
+                .font(.callout)
+                .foregroundStyle(copied ? ClipKitColor.success : ClipKitColor.indigo)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .tint(copied ? ClipKitColor.success : ClipKitColor.indigo)
+            .disabled(editMode?.wrappedValue.isEditing == true ||
+                      snippet.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .accessibilityLabel(String(format: String(localized: "snippets.copy.label %@"), snippet.displayTitle))
+            .accessibilityValue(copied ? String(localized: "copy.done") : "")
+            .accessibilityHint(Text("snippets.copy.hint"))
+            .accessibilityIdentifier("snippet.copy.\(snippet.id)")
+            .onChange(of: copied) { _, didCopy in
+                if didCopy {
+                    UIAccessibility.post(notification: .announcement, argument: String(localized: "copy.done"))
+                }
             }
         }
     }

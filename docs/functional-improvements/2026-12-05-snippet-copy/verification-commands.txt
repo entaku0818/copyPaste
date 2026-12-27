@@ -1,0 +1,17 @@
+xcodebuild test -project ios/copyPaste.xcodeproj -scheme ClipKit -configuration Debug -destination 'platform=iOS Simulator,id=E7B084C4-1ED3-4A1A-B7F0-E70C2A52C38C' -derivedDataPath build/snippet-copy-20261205/DerivedData -jobs 1 -parallel-testing-enabled NO -disableAutomaticPackageResolution -skipPackageUpdates -resultBundlePath build/snippet-copy-20261205/layout-final-tests.xcresult -only-testing:ClipKitTests/SnippetCopyTests -only-testing:ClipKitTests/SnippetsFeatureTests -only-testing:ClipKitTests/SnippetVariableExpanderTests -only-testing:ClipKitTests/ClipboardCaptureRegressionTests -only-testing:ClipKitUITests/SnippetCopyUITests CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-
+Result: exit 0, TEST SUCCEEDED, 29 passed / 0 failed / 0 skipped.
+
+swiftlint lint --quiet
+Result: exit 0; 0 errors, 77 warnings.
+
+plutil -lint ios/copyPaste/*.lproj/Localizable.strings
+Result: all 52 Localizable.strings OK.
+
+python3 scripts/validate_ui_test_localizations.py
+Result: UI launch matrix covers all 53 app localizations. Static configuration check only.
+
+python3 scripts/validate_localizations.py
+Result: existing measurement.keyboard.detail/title missing in 46 selected locales. New copy keys missing in 0 locale. Baseline missing set unchanged; see localization-validation.json.
+
+git diff --check
+Result: exit 0.

@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Vælg sprog";
 "debug.keyboardLog.empty" = "Ingen logfiler";
 "debug.keyboardLog.emptyDescription" = "Logfiler vises her, når tastaturudvidelsen er startet.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopiér %@";
+"snippets.copy.hint" = "Kopierer teksten og erstatter variabler for dato og klokkeslæt med aktuelle værdier.";
+"snippets.edit.hint" = "Rediger denne tekstbid.";

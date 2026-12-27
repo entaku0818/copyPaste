@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Вибрати мову";
 "debug.keyboardLog.empty" = "Журнал порожній";
 "debug.keyboardLog.emptyDescription" = "Журнал з’явиться тут після запуску розширення клавіатури.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Скопіювати %@";
+"snippets.copy.hint" = "Копіює текст, замінюючи змінні дати й часу поточними значеннями.";
+"snippets.edit.hint" = "Редагувати цей фрагмент.";

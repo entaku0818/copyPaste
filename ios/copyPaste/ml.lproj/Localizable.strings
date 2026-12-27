@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "ഭാഷ തിരഞ്ഞെടുക്കുക";
 "debug.keyboardLog.empty" = "ലോഗുകളില്ല";
 "debug.keyboardLog.emptyDescription" = "കീബോർഡ് എക്സ്റ്റൻഷൻ ആരംഭിച്ചാൽ ലോഗുകൾ ഇവിടെ കാണാം.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ പകർത്തുക";
+"snippets.copy.hint" = "വാചകം പകർത്തി തീയതിയുടെയും സമയത്തിന്റെയും വേരിയബിളുകൾ നിലവിലെ മൂല്യങ്ങൾ ഉപയോഗിച്ച് മാറ്റുന്നു.";
+"snippets.edit.hint" = "ഈ സംരക്ഷിച്ച വാചകം തിരുത്തുക.";

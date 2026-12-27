@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "ভাষা বেছে নিন";
 "debug.keyboardLog.empty" = "কোনো লগ নেই";
 "debug.keyboardLog.emptyDescription" = "কিবোর্ড এক্সটেনশন চালু করলে এখানে লগ দেখা যাবে।";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ কপি করুন";
+"snippets.copy.hint" = "লেখা কপি করে তারিখ ও সময়ের ভেরিয়েবল বর্তমান মান দিয়ে বদলে দেয়।";
+"snippets.edit.hint" = "এই সংরক্ষিত লেখাটি সম্পাদনা করুন।";

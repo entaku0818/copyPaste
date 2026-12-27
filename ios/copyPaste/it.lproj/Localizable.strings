@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Seleziona la lingua";
 "debug.keyboardLog.empty" = "Nessun registro";
 "debug.keyboardLog.emptyDescription" = "I registri verranno mostrati qui quando avvii l’estensione della tastiera.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Copia %@";
+"snippets.copy.hint" = "Copia il testo e sostituisce le variabili di data e ora con i valori attuali.";
+"snippets.edit.hint" = "Modifica questo frammento.";

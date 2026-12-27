@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "ભાષા પસંદ કરો";
 "debug.keyboardLog.empty" = "લૉગ નથી";
 "debug.keyboardLog.emptyDescription" = "કીબોર્ડ એક્સ્ટેન્શન શરૂ થયા પછી લૉગ અહીં દેખાશે.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ કૉપિ કરો";
+"snippets.copy.hint" = "લખાણ કૉપિ કરે છે અને તારીખ તથા સમયનાં ચલોને વર્તમાન મૂલ્યો સાથે બદલે છે.";
+"snippets.edit.hint" = "આ સાચવેલું લખાણ સંપાદિત કરો.";

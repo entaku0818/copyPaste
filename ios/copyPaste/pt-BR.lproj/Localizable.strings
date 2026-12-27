@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Selecionar idioma";
 "debug.keyboardLog.empty" = "Nenhum registro";
 "debug.keyboardLog.emptyDescription" = "Os registros aparecerão aqui quando você iniciar a extensão do teclado.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Copiar %@";
+"snippets.copy.hint" = "Copia o texto e substitui as variáveis de data e hora pelos valores atuais.";
+"snippets.edit.hint" = "Editar este trecho.";

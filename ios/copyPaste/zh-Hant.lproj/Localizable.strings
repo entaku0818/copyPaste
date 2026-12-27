@@ -242,3 +242,8 @@
 // Optional content-free keyboard measurement
 "measurement.keyboard.title" = "分享鍵盤操作次數";
 "measurement.keyboard.detail" = "此選項預設關閉，可自由選擇。啟用完整取用後，ClipKit只記錄常用文字的插入要求次數，並在再次開啟ClipKit時透過Firebase Analytics傳送總數。不包含文字內容、標題或輸入目標App，也不代表貼上成功。關閉後會刪除尚未傳送的次數。不分享也能使用鍵盤。 Firebase也會附帶App及裝置資訊。";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "複製%@";
+"snippets.copy.hint" = "複製文字，並將日期和時間變數替換為目前值。";
+"snippets.edit.hint" = "編輯此常用文字。";

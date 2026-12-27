@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "மொழியைத் தேர்ந்தெடு";
 "debug.keyboardLog.empty" = "பதிவுகள் இல்லை";
 "debug.keyboardLog.emptyDescription" = "விசைப்பலகை நீட்டிப்பைத் தொடங்கியதும் பதிவுகள் இங்கே தோன்றும்.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ நகலெடு";
+"snippets.copy.hint" = "உரையை நகலெடுத்து தேதி மற்றும் நேர மாறிகளை தற்போதைய மதிப்புகளால் மாற்றுகிறது.";
+"snippets.edit.hint" = "இந்தச் சேமித்த உரையைத் திருத்து.";

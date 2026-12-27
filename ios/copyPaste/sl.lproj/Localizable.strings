@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Izberite jezik";
 "debug.keyboardLog.empty" = "Ni dnevnikov";
 "debug.keyboardLog.emptyDescription" = "Dnevniki se prikažejo tukaj, ko zaženete razširitev tipkovnice.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopiraj %@";
+"snippets.copy.hint" = "Kopira besedilo in zamenja spremenljivke datuma in časa s trenutnimi vrednostmi.";
+"snippets.edit.hint" = "Uredi ta izsek.";

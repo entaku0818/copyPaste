@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ";
 "debug.keyboardLog.empty" = "ಲಾಗ್‌ಗಳಿಲ್ಲ";
 "debug.keyboardLog.emptyDescription" = "ಕೀಬೋರ್ಡ್ ಎಕ್ಸ್ಟೆನ್ಶನ್ ಪ್ರಾರಂಭಿಸಿದಾಗ ಲಾಗ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ ನಕಲಿಸಿ";
+"snippets.copy.hint" = "ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ ದಿನಾಂಕ ಮತ್ತು ಸಮಯದ ಚರಗಳನ್ನು ಪ್ರಸ್ತುತ ಮೌಲ್ಯಗಳಿಂದ ಬದಲಾಯಿಸುತ್ತದೆ.";
+"snippets.edit.hint" = "ಈ ಉಳಿಸಿದ ಪಠ್ಯವನ್ನು ಸಂಪಾದಿಸಿ.";

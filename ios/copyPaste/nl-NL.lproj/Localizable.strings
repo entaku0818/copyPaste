@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Kies een taal";
 "debug.keyboardLog.empty" = "Geen logboeken";
 "debug.keyboardLog.emptyDescription" = "Hier verschijnen logboeken zodra je de toetsenbordextensie opent.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Kopieer %@";
+"snippets.copy.hint" = "Kopieert de tekst en vervangt datum- en tijdvariabelen door de huidige waarden.";
+"snippets.edit.hint" = "Bewerk dit tekstfragment.";

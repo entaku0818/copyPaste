@@ -1,0 +1,477 @@
+{
+  "new_keys_52_bundles": true,
+  "prior_values_unchanged": true,
+  "existing_missing_keys_unchanged": {
+    "ur.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "he.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ar.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "el.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "zh-Hans.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "mr.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "en-CA.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "uk.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "gu.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "kn.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "pa.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "en-GB.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "es.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "sl.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "or.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "da.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "it.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "sk.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "fr-CA.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "es-ES.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ms.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ta.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "fr-FR.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ml.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "sv.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "te.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "cs.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "no.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "hu.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "en-AU.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "tr.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "pl.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "pt-BR.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "nl-NL.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "vi.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "es-MX.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ru.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "en-US.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "fi.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "id.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "th.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "bn.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "pt-PT.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ro.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "hr.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "hi.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    },
+    "ca.lproj": {
+      "before_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ],
+      "after_missing": [
+        "measurement.keyboard.detail",
+        "measurement.keyboard.title"
+      ]
+    }
+  },
+  "native_speaker_reviewed": false
+}

@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "ਭਾਸ਼ਾ ਚੁਣੋ";
 "debug.keyboardLog.empty" = "ਕੋਈ ਲੌਗ ਨਹੀਂ";
 "debug.keyboardLog.emptyDescription" = "ਕੀਬੋਰਡ ਐਕਸਟੈਂਸ਼ਨ ਸ਼ੁਰੂ ਕਰਨ 'ਤੇ ਲੌਗ ਇੱਥੇ ਵਿਖਾਈ ਦੇਣਗੇ।";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "%@ ਕਾਪੀ ਕਰੋ";
+"snippets.copy.hint" = "ਲਿਖਤ ਕਾਪੀ ਕਰਦਾ ਹੈ ਅਤੇ ਤਾਰੀਖ਼ ਤੇ ਸਮੇਂ ਦੇ ਵੇਰੀਏਬਲ ਮੌਜੂਦਾ ਮੁੱਲਾਂ ਨਾਲ ਬਦਲਦਾ ਹੈ।";
+"snippets.edit.hint" = "ਇਸ ਸੰਭਾਲੀ ਲਿਖਤ ਨੂੰ ਸੋਧੋ।";

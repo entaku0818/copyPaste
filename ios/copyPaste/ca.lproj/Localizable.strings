@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Selecciona la llengua";
 "debug.keyboardLog.empty" = "No hi ha registres";
 "debug.keyboardLog.emptyDescription" = "Els registres apareixeran aquí quan iniciïs l’extensió del teclat.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Copia %@";
+"snippets.copy.hint" = "Copia el text i substitueix les variables de data i hora pels valors actuals.";
+"snippets.edit.hint" = "Edita aquest fragment.";

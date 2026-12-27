@@ -307,3 +307,8 @@
 "debug.selectLanguage" = "Choisir la langue";
 "debug.keyboardLog.empty" = "Aucun journal";
 "debug.keyboardLog.emptyDescription" = "Les journaux s’afficheront ici après le lancement de l’extension clavier.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Copier %@";
+"snippets.copy.hint" = "Copie le texte et remplace les variables de date et d’heure par les valeurs actuelles.";
+"snippets.edit.hint" = "Modifier cet extrait.";

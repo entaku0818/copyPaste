@@ -238,3 +238,8 @@
 "debug.selectLanguage" = "Chọn ngôn ngữ";
 "debug.keyboardLog.empty" = "Chưa có nhật ký";
 "debug.keyboardLog.emptyDescription" = "Nhật ký sẽ xuất hiện ở đây sau khi bạn mở tiện ích bàn phím.";
+
+// Snippet list copy action
+"snippets.copy.label %@" = "Sao chép %@";
+"snippets.copy.hint" = "Sao chép văn bản và thay các biến ngày giờ bằng giá trị hiện tại.";
+"snippets.edit.hint" = "Sửa đoạn văn bản này.";
